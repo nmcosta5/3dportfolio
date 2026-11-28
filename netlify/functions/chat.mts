@@ -62,7 +62,7 @@ export default async (request: Request): Promise<Response> => {
       body: JSON.stringify({
         model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         messages: [
-          { role: "system", content: SYSTEM_PROMPT + "\\n\\n" + githubContext },
+          { role: "system", content: SYSTEM_PROMPT + "\n\n" + githubContext },
           ...messages
         ],
         reasoning_effort: "low",
@@ -107,7 +107,7 @@ export default async (request: Request): Promise<Response> => {
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         const sendEvent = (event: string, data: unknown) => {
-          controller.enqueue(encoder.encode("event: " + event + "\\ndata: " + JSON.stringify(data) + "\\n\\n"));
+          controller.enqueue(encoder.encode("event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n"));
         };
         for (let index = 0; index < answer.length; index += 42) {
           sendEvent("delta", { text: answer.slice(index, index + 42) });
