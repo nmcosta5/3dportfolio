@@ -147,7 +147,7 @@ function AssistantResponse({ avatar, children, streaming = false, copied = false
 }
 
 function isPersonalQuestion(question: string) {
-  return /(?:about yourself|about you|about merci|about nzabana|who are you|who is merci|who is nzabana|introduce yourself|your (?:bio|biography|profile|background|story|education|interests)|tell me about (?:yourself|you|merci|nzabana)|where are you from|show (?:me )?(?:your )?(?:photo|picture)|your photo)/i.test(question);
+  return /(?:about yourself|about you|about merci|about nzabana|who are you|who is merci|who is nzabana|introduce yourself|your (?:bio|biography|profile|background|story|education|interests)|tell me about (?:yourself|you|merci|nzabana)|where are you from|what (?:are you )?studying|what do you study|which college|where do you study|rp tumba|rwanda polytechnic|show (?:me )?(?:your )?(?:photo|picture)|your photo)/i.test(question);
 }
 
 function ProfileAnswer() {
@@ -162,12 +162,12 @@ function ProfileAnswer() {
       <h2>Nzabana Merci</h2>
       <p className="profile-meta">Software Developer <i/> Rwanda</p>
       <div className="profile-bio">
-        <p>I am a software developer from <strong>Rwanda</strong>. I graduated from <strong>Giheke TSS in 2026</strong> and enjoy turning ideas into practical digital experiences. I like understanding how technology works, solving problems, and creating things people can actually use.</p>
+        <p>I am a software developer from <strong>Rwanda</strong>. I graduated from <strong>Giheke TSS in 2026</strong> in Software Development and have since started studying IT at <strong>RP Tumba College</strong>. I enjoy turning ideas into practical digital experiences, solving problems, and creating things people can actually use.</p>
         <p>My main focus is <strong>full-stack web development</strong>, especially React, TypeScript, JavaScript, and Node.js. I also explore APIs, databases, and modern tools while sharpening my craft through hands-on projects.</p>
       </div>
       <div className="profile-facts">
         <div><span>EDUCATION</span><strong>Software Development</strong><small>Giheke TSS · 2026 graduate</small></div>
-        <div><span>GRADUATED</span><strong>2026</strong><small>Giheke TSS</small></div>
+        <div><span>CURRENT STUDY</span><strong>Information Technology</strong><small>RP Tumba College</small></div>
         <div><span>FOCUS</span><strong>Full-stack web</strong><small>Building useful products</small></div>
         <div><span>PERSONALITY</span><strong>Curious &amp; disciplined</strong><small>Always learning</small></div>
       </div>
@@ -184,7 +184,7 @@ function ProfileAnswer() {
 const sections: Section[] = ["Me", "Projects", "Skills", "Fun", "Contact"];
 const profile = { name: "Nzabana Merci", github: "https://github.com/nmcosta5", website: "https://nzabana.vercel.app/", whatsapp: "250794041759", whatsappLink: "https://wa.me/250794041759?text=Hello%20Merci%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." };
 const content: Record<Section, { prompt: string; intro: string; suggestions: string[] }> = {
-  Me: { prompt: "Ask me anything about Merci…", intro: "I am Merci — a software developer from Rwanda. I graduated from Giheke TSS in 2026 and focus on building practical full-stack web experiences. I learn by shipping projects, exploring new technology, and solving real problems.", suggestions: ["Tell me about yourself", "Where are you from?", "What do you build?"] },
+  Me: { prompt: "Ask me anything about Merci…", intro: "I am Merci — a software developer from Rwanda. I graduated from Giheke TSS in 2026 and have started studying IT at RP Tumba College. I focus on building practical full-stack web experiences and keep learning by shipping projects and solving real problems.", suggestions: ["Tell me about yourself", "Where are you from?", "What do you build?"] },
   Projects: { prompt: "Ask about my projects…", intro: "I build practical web experiences while learning full-stack development. Ask me about Agasobanuye Free, Sonora Lemon, Spend Wise, and other projects to explore the goals, technologies, and decisions behind them.", suggestions: ["Show me your best projects", "What did you build with React?", "Tell me about Agasobanuye Free"] },
   Skills: { prompt: "Ask about my technical skills…", intro: "My current toolkit includes JavaScript, TypeScript, React, HTML, CSS, Node.js, REST APIs, Supabase, MySQL, MongoDB, Git and GitHub. I keep strengthening these skills through coursework and hands-on projects.", suggestions: ["What are your strongest skills?", "Do you know React?", "What are you learning now?"] },
   Fun: { prompt: "Ask me something fun…", intro: "Outside the code, I'm a curious learner who enjoys gaming, exploring technology, experimenting with ideas and finding better ways to build things.", suggestions: ["What do you do for fun?", "Are you a gamer?", "What inspires you?"] },
@@ -427,7 +427,7 @@ function App() {
   const [avatarReady, setAvatarReady] = useState(false);
   const [streamingAnswer, setStreamingAnswer] = useState("");
   const [activeQuestion, setActiveQuestion] = useState("");
-  const [modelStatus, setModelStatus] = useState("ONLINE AI · CONNECTING TO GROQ");
+  const [modelStatus, setModelStatus] = useState("FREE AI · KEYLESS CONNECTION");
   const githubAvatar = "/Stylized%20Beanie-Wearing%20Memoji%20Portrait%20(1).png";
   const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
@@ -471,7 +471,7 @@ function App() {
     setActiveQuestion(clean);
     setLoading(true);
     setStreamingAnswer("");
-    setModelStatus("CONNECTING TO ONLINE AI…");
+    setModelStatus("CONNECTING TO FREE AI…");
     let answerSoFar = "";
     try {
       const history = freshConversation ? [] : messages.slice(-6).flatMap(item => [
@@ -524,12 +524,12 @@ function App() {
       if (!answer) throw new Error("The AI returned an empty response. Please try again.");
       setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer }]);
       setStreamingAnswer("");
-      setModelStatus("ONLINE AI READY · POWERED BY GROQ");
+      setModelStatus("FREE AI READY · NO API KEY");
     } catch (error) {
       const message = error instanceof Error ? error.message : "The online AI could not respond.";
       setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer: "I couldn't get a response from the online AI. " + message }]);
       setStreamingAnswer("");
-      setModelStatus("ONLINE AI UNAVAILABLE · PLEASE TRY AGAIN");
+      setModelStatus("FREE AI UNAVAILABLE · PLEASE TRY AGAIN");
     } finally {
       setLoading(false);
     }
@@ -600,7 +600,7 @@ function App() {
         <div className="suggestions">{current.suggestions.map(s => <button key={s} onClick={() => ask(s)}>{s}<ChevronRight size={12}/></button>)}</div>
         <form className="ask-form" onSubmit={e => { e.preventDefault(); ask(); }}><input value={question} onChange={e => setQuestion(e.target.value)} placeholder={current.prompt} aria-label={current.prompt} maxLength={240}/><button type="submit" disabled={!question.trim() || loading} aria-label="Send question">{loading ? <span className="loader"/> : <ArrowUp size={17}/>}</button></form>
         <div className="chat-tools">{messages.length > 0 && <button onClick={() => { setMessages([]); setQuestion(""); }}><RotateCcw size={12}/> Clear conversation</button>}</div>
-        <div className="input-note">{modelStatus} <span>·</span> ONLINE MODEL · CHAT HISTORY IS SESSION-ONLY</div>
+        <div className="input-note">{modelStatus} <span>·</span> FREE AI MODEL · CHAT HISTORY IS SESSION-ONLY</div>
       </div>}
     </section>
     <nav className="section-nav" aria-label="Portfolio sections">
