@@ -427,7 +427,7 @@ function App() {
   const [avatarReady, setAvatarReady] = useState(false);
   const [streamingAnswer, setStreamingAnswer] = useState("");
   const [activeQuestion, setActiveQuestion] = useState("");
-  const [modelStatus, setModelStatus] = useState("FREE AI · KEYLESS CONNECTION");
+  const [modelStatus, setModelStatus] = useState("GROQ AI · API KEY SETUP REQUIRED");
   const githubAvatar = "/Stylized%20Beanie-Wearing%20Memoji%20Portrait%20(1).png";
   const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
@@ -471,7 +471,7 @@ function App() {
     setActiveQuestion(clean);
     setLoading(true);
     setStreamingAnswer("");
-    setModelStatus("CONNECTING TO FREE AI…");
+    setModelStatus("CONNECTING TO GROQ AI…");
     let answerSoFar = "";
     try {
       const history = freshConversation ? [] : messages.slice(-6).flatMap(item => [
@@ -485,7 +485,7 @@ function App() {
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "The online AI service is temporarily unavailable.");
+        throw new Error(data.error || "The Groq AI service is temporarily unavailable.");
       }
       if (!response.body) throw new Error("Your browser could not open the live response stream.");
       const reader = response.body.getReader();
@@ -507,7 +507,7 @@ function App() {
           answerSoFar = payload.text;
           setStreamingAnswer(answerSoFar);
         } else if (eventName === "error") {
-          throw new Error(payload.message || "The online AI stream was interrupted.");
+          throw new Error(payload.message || "The Groq AI stream was interrupted.");
         }
       };
       let finished = false;
@@ -524,12 +524,12 @@ function App() {
       if (!answer) throw new Error("The AI returned an empty response. Please try again.");
       setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer }]);
       setStreamingAnswer("");
-      setModelStatus("FREE AI READY · NO API KEY");
+      setModelStatus("GROQ AI READY");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "The online AI could not respond.";
-      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer: "I couldn't get a response from the online AI. " + message }]);
+      const message = error instanceof Error ? error.message : "Groq AI could not respond.";
+      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer: "I couldn't get a response from Groq AI. " + message }]);
       setStreamingAnswer("");
-      setModelStatus("FREE AI UNAVAILABLE · PLEASE TRY AGAIN");
+      setModelStatus("GROQ AI UNAVAILABLE · PLEASE TRY AGAIN");
     } finally {
       setLoading(false);
     }
@@ -600,7 +600,7 @@ function App() {
         <div className="suggestions">{current.suggestions.map(s => <button key={s} onClick={() => ask(s)}>{s}<ChevronRight size={12}/></button>)}</div>
         <form className="ask-form" onSubmit={e => { e.preventDefault(); ask(); }}><input value={question} onChange={e => setQuestion(e.target.value)} placeholder={current.prompt} aria-label={current.prompt} maxLength={240}/><button type="submit" disabled={!question.trim() || loading} aria-label="Send question">{loading ? <span className="loader"/> : <ArrowUp size={17}/>}</button></form>
         <div className="chat-tools">{messages.length > 0 && <button onClick={() => { setMessages([]); setQuestion(""); }}><RotateCcw size={12}/> Clear conversation</button>}</div>
-        <div className="input-note">{modelStatus} <span>·</span> FREE AI MODEL · CHAT HISTORY IS SESSION-ONLY</div>
+        <div className="input-note">{modelStatus} <span>·</span> GROQ GPT-OSS 120B · CHAT HISTORY IS SESSION-ONLY</div>
       </div>}
     </section>
     <nav className="section-nav" aria-label="Portfolio sections">
