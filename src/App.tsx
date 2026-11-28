@@ -478,7 +478,7 @@ function App() {
         { role: "user", content: item.question },
         { role: "assistant", content: item.answer }
       ]);
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
         body: JSON.stringify({ messages: [...history, { role: "user", content: clean }] })
