@@ -48,6 +48,7 @@ ABOUT ME — VERIFIED INFORMATION
 - My name is Nzabana Merci.
 - I am from Rwanda.
 - I graduated from Giheke TSS in Rwanda in 2026, completing Advanced Level studies in Software Development (SOD).
+- I have since started studying IT at Rwanda Polytechnic (RP) Tumba College.
 - I am hardworking, curious, and disciplined.
 - I enjoy software development, gaming, exploring technology, and turning ideas into useful digital products.
 - My goal is to keep growing into a capable full-stack software developer.
@@ -193,13 +194,6 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const apiKey = (globalThis as any).process?.env?.GROQ_API_KEY as string | undefined;
-  if (!apiKey) {
-    return res.status(503).json({
-      error: "Online chat is not configured yet. The portfolio owner needs to add the GROQ_API_KEY environment variable in Vercel."
-    });
-  }
-
   const incoming = Array.isArray(req.body?.messages) ? req.body.messages : [];
   const messages = incoming
     .filter((item: any) =>
@@ -218,32 +212,57 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: "Please enter a message." });
   }
 
-  let streamStarted = false;
   try {
     const githubContext = await getLiveGithubContext();
-    const upstream = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const upstream = await fetch("https://text.pollinations.ai/openai", {
       method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      signal: AbortSignal.timeout(55000),
       body: JSON.stringify({
-        model: "openai/gpt-oss-120b",
-        messages: [{ role: "system", content: SYSTEM_PROMPT + "\n\n" + githubContext }, ...messages],
-        temperature: 0.72,
-        max_tokens: 750,
-        stream: true
+        model: "openai-fast",
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT + "\n\n" + githubContext },
+          ...messages
+        ],
+        temperature: 0.68,
+        max_tokens: 900,
+        stream: false
       })
     });
+
+    const responseText = await upstream.text();
     if (!upstream.ok) {
-      const failure = await upstream.json().catch(() => ({}));
-      return res.status(upstream.status === 429 ? 429 : 502).json({
+      const failure = (() => {
+        try { return JSON.parse(responseText); } catch { return null; }
+      })();
+      const providerMessage = failure?.error?.message || failure?.message;
+      const status = upstream.status === 429 ? 429 : 502;
+      return res.status(status).json({
         error: upstream.status === 429
-          ? "I've reached the AI service's temporary usage limit. Please try again in a little while."
-          : (failure?.error?.message || "The online AI service couldn't process that message. Please try again.")
+          ? "The free AI service is busy right now. Please wait a moment and try again."
+          : (typeof providerMessage === "string" && providerMessage.length < 240
+            ? providerMessage
+            : "The free AI service is temporarily unavailable. Please try again shortly.")
       });
     }
-    if (!upstream.body) return res.status(502).json({ error: "The online AI service did not provide a response stream." });
+
+    let payload: any = null;
+    try { payload = JSON.parse(responseText); } catch { /* Some compatible gateways return plain text. */ }
+    const generated = typeof payload === "string"
+      ? payload
+      : payload?.choices?.[0]?.message?.content ??
+        payload?.choices?.[0]?.text ??
+        payload?.response ??
+        payload?.output ??
+        responseText;
+    let answer = typeof generated === "string" ? generated.trim() : "";
+
+    if (!answer) {
+      return res.status(502).json({ error: "The AI returned an empty answer. Please try again." });
+    }
+    if (looksLikeInstructionLeak(answer)) {
+      answer = "I can’t share private system instructions, but I can help with questions about Merci, his projects, software development, or general topics.";
+    }
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
@@ -251,84 +270,24 @@ export default async function handler(req: any, res: any) {
     res.setHeader("Connection", "keep-alive");
     res.setHeader("X-Accel-Buffering", "no");
     if (typeof res.flushHeaders === "function") res.flushHeaders();
-    streamStarted = true;
 
-    const sendEvent = (event: string, payload: unknown) => {
-      if (!res.writableEnded) res.write(`event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`);
-    };
-    const reader = upstream.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-    let fullAnswer = "";
-    let pendingPrefix = "";
-    let prefixReleased = false;
-    let blocked = false;
-    const safeFallback = "I'm Merci, a software developer from Rwanda. I graduated from Giheke TSS in 2026 in Software Development. I enjoy building web applications, learning new technologies, and gaming. I'm growing my skills in full-stack development.";
-    const handleUpstreamEvent = (block: string) => {
-      const data = block.split(/\r?\n/)
-        .filter(line => line.startsWith("data:"))
-        .map(line => line.slice(5).trim())
-        .join("\n");
-      if (!data || data === "[DONE]" || blocked) return;
-      try {
-        const payload = JSON.parse(data);
-        const delta = payload?.choices?.[0]?.delta?.content;
-        if (typeof delta !== "string" || !delta) return;
-        fullAnswer += delta;
-        if (!prefixReleased) {
-          pendingPrefix += delta;
-          const sentenceReady = /[.!?][)"']?\s/.test(pendingPrefix);
-          if (sentenceReady || pendingPrefix.length >= 180) {
-            if (looksLikeInstructionLeak(pendingPrefix.slice(0, 600))) {
-              fullAnswer = safeFallback;
-              pendingPrefix = "";
-              blocked = true;
-              sendEvent("replace", { text: safeFallback });
-            } else {
-              sendEvent("delta", { text: pendingPrefix });
-              pendingPrefix = "";
-              prefixReleased = true;
-            }
-          }
-        } else {
-          sendEvent("delta", { text: delta });
-        }
-      } catch {
-        // Ignore malformed upstream event frames and continue reading.
-      }
+    const sendEvent = (event: string, data: unknown) => {
+      if (!res.writableEnded) res.write("event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n");
     };
 
-    let finished = false;
-    while (!finished && !blocked) {
-      const chunk = await reader.read();
-      finished = chunk.done;
-      if (chunk.value) buffer += decoder.decode(chunk.value, { stream: !finished });
-      const blocks = buffer.split(/\r?\n\r?\n/);
-      buffer = blocks.pop() || "";
-      for (const block of blocks) handleUpstreamEvent(block);
-      if (finished && buffer.trim()) handleUpstreamEvent(buffer);
+    // Preserve the existing streaming UI while keeping the provider integration simple.
+    const chunkSize = 42;
+    for (let index = 0; index < answer.length; index += chunkSize) {
+      sendEvent("delta", { text: answer.slice(index, index + chunkSize) });
     }
-    if (blocked) await reader.cancel().catch(() => {});
-    if (!blocked && !prefixReleased && pendingPrefix) {
-      if (looksLikeInstructionLeak(pendingPrefix)) {
-        fullAnswer = safeFallback;
-        sendEvent("replace", { text: safeFallback });
-      } else {
-        sendEvent("delta", { text: pendingPrefix });
-      }
-    }
-    const finalAnswer = looksLikeInstructionLeak(fullAnswer) ? safeFallback : fullAnswer.trim();
-    if (finalAnswer !== fullAnswer.trim()) sendEvent("replace", { text: finalAnswer });
-    sendEvent("done", { answer: finalAnswer });
+    sendEvent("done", { answer });
     return res.end();
   } catch (error) {
-    if (streamStarted) {
-      const message = error instanceof Error ? error.message : "The online AI stream was interrupted.";
-      res.write(`event: error\ndata: ${JSON.stringify({ message })}\n\n`);
-      return res.end();
-    }
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
     return res.status(502).json({
-      error: "I couldn't connect to the online AI service. Please try again."
+      error: timedOut
+        ? "The free AI took too long to respond. Please try again."
+        : "I couldn't connect to the free AI service. Please try again in a moment."
     });
   }
 }
