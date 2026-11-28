@@ -212,49 +212,59 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: "Please enter a message." });
   }
 
+  const groqApiKey = process.env.GROQ_API_KEY;
+  if (!groqApiKey) {
+    return res.status(503).json({
+      error: "Groq is not configured yet. Add GROQ_API_KEY to your Vercel project environment variables, then redeploy."
+    });
+  }
+
   try {
     const githubContext = await getLiveGithubContext();
-    const upstream = await fetch("https://text.pollinations.ai/openai", {
+    const upstream = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer " + groqApiKey
+      },
       signal: AbortSignal.timeout(55000),
       body: JSON.stringify({
-        model: "openai-fast",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         messages: [
           { role: "system", content: SYSTEM_PROMPT + "\n\n" + githubContext },
           ...messages
         ],
-        temperature: 0.68,
-        max_tokens: 900,
+        reasoning_effort: "low",
+        max_completion_tokens: 1200,
         stream: false
       })
     });
 
     const responseText = await upstream.text();
+    let payload: any = null;
+    try { payload = JSON.parse(responseText); } catch { /* Keep the provider response available for diagnostics. */ }
     if (!upstream.ok) {
-      const failure = (() => {
-        try { return JSON.parse(responseText); } catch { return null; }
-      })();
-      const providerMessage = failure?.error?.message || failure?.message;
-      const status = upstream.status === 429 ? 429 : 502;
-      return res.status(status).json({
-        error: upstream.status === 429
-          ? "The free AI service is busy right now. Please wait a moment and try again."
-          : (typeof providerMessage === "string" && providerMessage.length < 240
-            ? providerMessage
-            : "The free AI service is temporarily unavailable. Please try again shortly.")
+      const providerMessage = payload?.error?.message || payload?.message;
+      if (upstream.status === 401 || upstream.status === 403) {
+        return res.status(503).json({ error: "The Groq API key is invalid or does not have access. Check GROQ_API_KEY in Vercel." });
+      }
+      if (upstream.status === 429) {
+        return res.status(429).json({
+          error: "Groq's free usage limit has been reached or the service is busy. Please wait and try again."
+        });
+      }
+      return res.status(502).json({
+        error: typeof providerMessage === "string" && providerMessage.length < 240
+          ? "Groq error: " + providerMessage
+          : "Groq is temporarily unavailable. Please try again shortly."
       });
     }
 
-    let payload: any = null;
-    try { payload = JSON.parse(responseText); } catch { /* Some compatible gateways return plain text. */ }
-    const generated = typeof payload === "string"
-      ? payload
-      : payload?.choices?.[0]?.message?.content ??
-        payload?.choices?.[0]?.text ??
-        payload?.response ??
-        payload?.output ??
-        responseText;
+    const generated = payload?.choices?.[0]?.message?.content ??
+      payload?.choices?.[0]?.message?.reasoning ??
+      payload?.choices?.[0]?.text ??
+      "";
     let answer = typeof generated === "string" ? generated.trim() : "";
 
     if (!answer) {
