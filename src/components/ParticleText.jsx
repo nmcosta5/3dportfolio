@@ -603,7 +603,8 @@ const ParticleText = ({
         }
       }
 
-      const maxParticles = Math.max(900, Math.min(5200, Math.floor((nextWidth * nextHeight) / 90)));
+      // Preserve a dense, closely packed dot field at normal portfolio heading sizes.
+      const maxParticles = Math.max(1200, Math.min(9500, Math.floor((nextWidth * nextHeight) / 45)));
       const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
       const selected = targets.filter((_, index) => index % stride === 0);
       const intro = introPending && !reducedMotion;
@@ -743,11 +744,13 @@ const ParticleText = ({
     };
 
     motionQuery?.addEventListener?.('change', handleReduceMotionChange);
-    canvas.addEventListener('pointerenter', handlePointerEnter);
-    canvas.addEventListener('pointermove', handlePointerMove);
-    canvas.addEventListener('pointerleave', handlePointerLeave);
-    canvas.addEventListener('pointerdown', handlePointerDown);
-    canvas.addEventListener('click', handleClick);
+    // Listen on the wrapper so pointer interaction still works when the canvas
+    // itself is layered beneath the visual text surface.
+    container.addEventListener('pointerenter', handlePointerEnter);
+    container.addEventListener('pointermove', handlePointerMove);
+    container.addEventListener('pointerleave', handlePointerLeave);
+    container.addEventListener('pointerdown', handlePointerDown);
+    container.addEventListener('click', handleClick);
 
     const resizeObserver = new ResizeObserver(() => {
       if (sizeKey() !== requestedSize) queueSample(false);
@@ -778,11 +781,11 @@ const ParticleText = ({
       themeObserver.disconnect();
       schemeQuery?.removeEventListener?.('change', wake);
       motionQuery?.removeEventListener?.('change', handleReduceMotionChange);
-      canvas.removeEventListener('pointerenter', handlePointerEnter);
-      canvas.removeEventListener('pointermove', handlePointerMove);
-      canvas.removeEventListener('pointerleave', handlePointerLeave);
-      canvas.removeEventListener('pointerdown', handlePointerDown);
-      canvas.removeEventListener('click', handleClick);
+      container.removeEventListener('pointerenter', handlePointerEnter);
+      container.removeEventListener('pointermove', handlePointerMove);
+      container.removeEventListener('pointerleave', handlePointerLeave);
+      container.removeEventListener('pointerdown', handlePointerDown);
+      container.removeEventListener('click', handleClick);
       if (raf) cancelAnimationFrame(raf);
       if (sampleFrame) cancelAnimationFrame(sampleFrame);
     };
