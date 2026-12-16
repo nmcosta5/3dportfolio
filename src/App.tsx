@@ -279,11 +279,11 @@ export default function App() {
           <div className="merci-projects-carousel">
             {showProjects && <FlexCarousel
               items={[
-                { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85&auto=format&fit=crop", alt: "Dark streaming interface on a laptop screen", title: "Agasobanuye Free", subtitle: "Streaming platform" },
-                { src: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=85&auto=format&fit=crop", alt: "Audio production studio with mixing equipment", title: "Sonora", subtitle: "Music experience" },
-                { src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85&auto=format&fit=crop", alt: "Gaming setup with a glowing monitor", title: "Slingshot Game", subtitle: "Gesture-controlled game" },
-                { src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&q=85&auto=format&fit=crop", alt: "Mobile application interface displayed on a phone", title: "Nexora", subtitle: "Digital toolkit" },
-                { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1400&q=85&auto=format&fit=crop", alt: "Musician performing with a keyboard", title: "VocalPiano", subtitle: "Voice and piano" }
+                { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85&auto=format&fit=crop", alt: "Dark streaming interface on a laptop screen", title: "Agasobanuye Free", subtitle: "Streaming platform", href: "https://github.com/nmcosta5/Agsobanuye-New" },
+                { src: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=85&auto=format&fit=crop", alt: "Audio production studio with mixing equipment", title: "Sonora", subtitle: "Music experience", href: "https://github.com/nmcosta5/Sonora" },
+                { src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85&auto=format&fit=crop", alt: "Gaming setup with a glowing monitor", title: "Slingshot Game", subtitle: "Gesture-controlled game", href: "https://github.com/nmcosta5/slingshotgame" },
+                { src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&q=85&auto=format&fit=crop", alt: "Mobile application interface displayed on a phone", title: "Nexora", subtitle: "Digital toolkit", href: "https://nexora-07sj.onrender.com" },
+                { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1400&q=85&auto=format&fit=crop", alt: "Musician performing with a keyboard", title: "VocalPiano", subtitle: "Voice and piano", href: "https://github.com/nmcosta5/Vocal-Piano" }
               ]}
               preset="liquid"
               intro="rise"
@@ -294,6 +294,9 @@ export default function App() {
               focusOnClick={false}
               captureWheel={false}
               scrollProgress={projectProgress}
+              onSelect={(_, project) => {
+                if (project?.href) window.open(project.href, "_blank", "noopener,noreferrer");
+              }}
               captions
               style={{ width: "100%", height: "100%" }}
             />}
