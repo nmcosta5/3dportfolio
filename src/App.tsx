@@ -560,25 +560,25 @@ function App() {
       {active !== "Projects" && <div className={"hero hero-" + active.toLowerCase()}>
         <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
         <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText
-          text="Launch Faster"
+          text="Hello, I’m Merci"
           particleSize={2}
           density={4}
           color="currentColor"
-          highlightColor="#ff5a36"
+          highlightColor="var(--hero-particle-highlight)"
           highlightMode="motion"
           shape="circle"
           intro="gather"
-          scatter={180}
-          gatherDuration={1600}
-          stagger={420}
-          clickBurst
-          burstStrength={1}
-          pointerRepel={40}
-          repelRadius={120}
-          idleDrift={0.7}
+          scatter={115}
+          gatherDuration={1350}
+          stagger={260}
+          clickBurst={false}
+          burstStrength={0.8}
+          pointerRepel={26}
+          repelRadius={105}
+          idleDrift={0.22}
           trigger="hover"
-          fontSize="clamp(3rem, 12vw, 8rem)"
-          fontWeight={800}
+          fontSize="clamp(2.8rem, 8vw, 6.2rem)"
+          fontWeight={750}
           fontFamily="inherit"
           glow
         /></span><span className="wave">👋</span></h1>
