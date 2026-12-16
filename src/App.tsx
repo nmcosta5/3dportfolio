@@ -34,18 +34,19 @@ export default function App() {
             backImage="/profile-card-back.svg"
             imageFit="cover"
             orientation="portrait"
-            size={0.62}
-            strapLength={0.48}
+            size={0.54}
+            anchor="center"
+            strapLength={0.38}
             strapColor="#17232d"
             strapWidth={0.62}
             metal="silver"
             finish="glossy"
-            gravity={0.9}
-            damping={0.62}
-            elasticity={0.42}
-            breeze={0.12}
+            gravity={0.85}
+            damping={0.82}
+            elasticity={0.28}
+            breeze={0}
             interactive
-            intro
+            intro={false}
           />
         </div>
         <div className="merci-hero-copy">
