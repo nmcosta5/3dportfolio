@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GlassSurface from "./components/GlassSurface";
 import Lanyard from "./components/Lanyard";
 import { ArrowUpRight, Github, MessageCircle, Sun, Moon, Download, RotateCcw, Copy, Check, UserRound, FolderKanban, Code2, Gamepad2, Send } from "lucide-react";
