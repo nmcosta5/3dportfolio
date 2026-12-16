@@ -456,3 +456,30 @@ html,body,#root{width:100%;height:100%;min-height:0;overflow:hidden}
   .single-hero-stage .hero-title canvas,
   .single-hero-stage .hero-caption canvas{animation:none!important}
 }
+
+
+/* Final centered hero refinement */
+html, body, #root { width:100%; height:100%; min-height:0; overflow:hidden; }
+body { overscroll-behavior:none; }
+.single-hero-shell { height:100dvh; min-height:100dvh; padding:clamp(8px,1.6vh,18px) 16px; }
+.single-hero-stage { width:100%; height:100%; }
+.single-hero-stage .hero { justify-content:center; gap:0; width:min(100%,820px); padding:0; }
+.single-hero-stage .hero-title { margin:0; line-height:1; }
+.single-hero-stage .role-title { margin-top:9px; }
+.single-hero-stage .hero-lanyard-frame { width:min(600px,100%); height:clamp(230px,39vh,350px); margin:5px auto 0; }
+.single-hero-stage .hero-lanyard-hint { bottom:2px; }
+.single-hero-stage .hero-caption { margin-top:9px; max-width:440px; }
+.single-hero-stage .cv-download { margin-top:13px; }
+@media (max-width:600px) {
+ .single-hero-shell { padding:8px 10px max(8px,env(safe-area-inset-bottom)); }
+ .single-hero-stage .hero { width:100%; }
+ .single-hero-stage .hero-title { font-size:clamp(2.1rem,9.5vw,3.5rem); }
+ .single-hero-stage .hero-lanyard-frame { width:min(100%,430px); height:clamp(220px,38vh,290px); }
+ .single-hero-stage .hero-caption { max-width:330px; font-size:10px; }
+}
+@media (max-height:620px) {
+ .single-hero-stage .hero-title { font-size:clamp(2rem,5vw,3.6rem); }
+ .single-hero-stage .hero-lanyard-frame { height:clamp(180px,34vh,230px); }
+ .single-hero-stage .hero-caption { margin-top:4px; }
+ .single-hero-stage .cv-download { margin-top:7px; }
+}
