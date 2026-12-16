@@ -342,3 +342,25 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
  .merci-scroll-track{height:auto}
  .merci-projects-panel{position:relative;inset:auto;visibility:visible;opacity:1;padding:70px 14px}
 }
+
+
+/* The project carousel is driven by the page's GSAP scroll progress. */
+.merci-projects-hint{letter-spacing:.16em}
+.merci-projects-carousel .flex-carousel{cursor:default;touch-action:pan-y}
+.merci-projects-carousel .flex-carousel[data-hover='open'],
+.merci-projects-carousel .flex-carousel[data-hover='close']{cursor:default}
+.merci-next-panel{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:100px 24px;text-align:center;
+  overflow:hidden;background:radial-gradient(ellipse 65% 48% at 50% 35%,rgba(37,82,108,.28),transparent 72%),#030609;
+}
+.merci-next-panel:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#000 0%,transparent 28%,transparent 72%,#000 100%);
+}
+.merci-next-kicker{position:relative;margin:0 0 18px;color:rgba(190,216,231,.62);font:400 10px/1.5 'DM Mono',monospace;letter-spacing:.22em}
+.merci-next-panel h2{position:relative;max-width:900px;margin:0;color:#f2f6f8;font:700 clamp(2.5rem,7vw,6.4rem)/.98 'Outfit',sans-serif;letter-spacing:-.065em}
+.merci-next-panel h2 span{color:#8eb9d2}
+.merci-next-panel>p:not(.merci-next-kicker){position:relative;margin:22px 0;color:rgba(222,234,242,.58);font:400 13px/1.7 'DM Mono',monospace}
+.merci-next-panel>a{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 18px;border:1px solid rgba(225,239,248,.48);border-radius:11px;color:#f3f7fa;font:400 12px 'DM Mono',monospace;transition:background .2s,border-color .2s,transform .2s}
+.merci-next-panel>a:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:#fff}
