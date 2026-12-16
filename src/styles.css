@@ -289,3 +289,26 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 @media(max-width:680px){
   .merci-about-role .curved-loop-jacket{transform:translateY(-43px)}
 }
+
+/* FoldText role title layout, preserving the established raised position. */
+.merci-about-role{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(900px,100%);
+  min-height:clamp(72px,10vh,112px);
+  height:auto;
+  margin:0 auto;
+  overflow:visible;
+  color:#eaf1f5;
+  text-align:center;
+}
+.merci-about-role .fold-text{
+  display:inline-block;
+  max-width:100%;
+  font-family:'Outfit',sans-serif;
+  line-height:1.05;
+  letter-spacing:-.055em;
+  text-align:center;
+}
+.merci-about-role .fold-text-visual{display:inline}
