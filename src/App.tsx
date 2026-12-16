@@ -137,6 +137,7 @@ export default function App() {
   }, []);
 
   return (
+    <>
     <div className="merci-scroll-track" ref={trackRef}>
       <main className="merci-frame">
         <div className="merci-sky" aria-hidden="true" />
@@ -298,5 +299,6 @@ export default function App() {
       <p>Have an idea, a project, or an opportunity in mind?</p>
       <a href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight size={16} /></a>
     </section>
+    </>
   );
 }
