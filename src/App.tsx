@@ -184,29 +184,27 @@ export default function App() {
                 glow={false}
               />
             </div>
-            <div className="merci-about-role">
+            <div className="merci-about-role" aria-label="Software Developer"></div>
+            <div className="merci-about-copy-wrap">
               <FallingText
-                text="Software Developer"
-                highlightWords={["Software", "Developer"]}
+                text="I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools."
+                highlightWords={["software", "digital", "web", "desktop", "AI"]}
                 trigger="hover"
-                split="letters"
-                fontSize="clamp(1.7rem, 4.2vw, 3.2rem)"
-                gravity={1}
-                bounciness={0.18}
-                scatter={0.42}
-                stagger={0.025}
+                split="words"
+                fontSize="clamp(0.82rem, 1.2vw, 1rem)"
+                gravity={1.15}
+                bounciness={0.12}
+                scatter={0.62}
+                stagger={0.012}
                 order="sequence"
                 draggable
-                cursorPush={0.42}
-                restoreDelay={2}
+                cursorPush={0.65}
+                restoreDelay={4}
                 accentColor="#8eb9d2"
                 theme="dark"
                 backgroundColor="transparent"
               />
             </div>
-            <p className="merci-about-copy">
-              I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools.
-            </p>
             <div className="merci-about-meta">
               <span>REACT</span><i /> <span>TYPESCRIPT</span><i /> <span>NODE.JS</span><i /> <span>RUST</span><i /> <span>TAURI</span>
             </div>
