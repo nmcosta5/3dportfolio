@@ -125,8 +125,6 @@ const ParticleText = ({
     let sampleFrame = 0;
     let buildId = 0;
     let introPending = true;
-    let hoverIntroPending = false;
-    let hoverIntroPlayed = false;
     let sampledKey = '';
     let sampledText = '';
     let requestedSize = '';
@@ -676,11 +674,6 @@ const ParticleText = ({
       } else {
         gathering = false;
       }
-      if (hoverIntroPending && !hoverIntroPlayed && settingsRef.current?.trigger === 'hover') {
-        hoverIntroPending = false;
-        hoverIntroPlayed = true;
-        startIntro(false);
-      }
 
       step(performance.now());
       wake();
@@ -718,13 +711,7 @@ const ParticleText = ({
 
     const handlePointerEnter = event => {
       handlePointerMove(event);
-      if (settingsRef.current?.trigger !== 'hover' || hoverIntroPlayed) return;
-      if (!particles.length) {
-        hoverIntroPending = true;
-        return;
-      }
-      hoverIntroPlayed = true;
-      startIntro(false);
+      if (settingsRef.current?.trigger === 'hover') startIntro(false);
     };
 
     const handlePointerDown = event => {
