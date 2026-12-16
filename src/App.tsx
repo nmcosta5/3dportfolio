@@ -554,147 +554,76 @@ function App() {
   return <main className="app-shell app-ready">
     <FluidCanvas />
     <header className="topbar">
-      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}</button><a className="about-mark" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={19} strokeWidth={1.8}/></a></div>
+      <a className="topbar-brand" href="#home" onClick={e => { e.preventDefault(); setActive("Me"); }} aria-label="Go to home"><img src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="NM"/></a>
+      <div className="topbar-center"><span className="topbar-kicker">INDEPENDENT DEVELOPER</span><span className="topbar-location">RWANDA <i/> {active.toUpperCase()}</span></div>
+      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}</button><a className="about-mark" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={18}/></a></div>
     </header>
-    <section className={"main-stage main-stage-" + active.toLowerCase()}>
-      {active !== "Projects" && <div className={"hero hero-" + active.toLowerCase()}>
-        <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
-        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText
-          text="Hello, I’m Merci"
-          particleSize={2}
-          density={4}
-          color="currentColor"
-          highlightColor="var(--hero-particle-highlight)"
-          highlightMode="motion"
-          shape="circle"
-          intro="gather"
-          scatter={115}
-          gatherDuration={1350}
-          stagger={260}
-          clickBurst={false}
-          burstStrength={0.8}
-          pointerRepel={26}
-          repelRadius={105}
-          idleDrift={0.22}
-          trigger="hover"
-          fontSize="clamp(2.8rem, 8vw, 6.2rem)"
-          fontWeight={750}
-          fontFamily="inherit"
-          glow
-        /></span><span className="wave">👋</span></h1>
-        <p className="role-title"><span className="hero-role-particle"><ParticleText text="Full Stack Developer" particleSize={1.45} density={5} color="var(--hero-role-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={80} gatherDuration={1250} stagger={240} clickBurst={false} pointerRepel={18} repelRadius={75} idleDrift={0.18} trigger="mount" fontSize="clamp(0.95rem, 2vw, 1.15rem)" fontWeight={500} fontFamily="DM Sans, sans-serif" glow /></span></p>
-        <div className="hero-lanyard-frame">
-          <div className="hero-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
-          <Lanyard
-            frontImage="/IMG-20250726-WA0034.jpg"
-            backImage="/profile-card-back.svg"
-            imageFit="cover"
-            cardColor="#f8faf8"
-            orientation="portrait"
-            finish="glossy"
-            cornerRadius={0.28}
-            size={0.64}
-            anchor="center"
-            strapLength={0.38}
-            strapColor="#263b32"
-            strapWidth={0.58}
-            metal="silver"
-            gravity={1}
-            damping={0.58}
-            elasticity={0.48}
-            breeze={0.12}
-            interactive
-            intro
-          />
-          <div className="hero-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
-        </div>
-        <p className="hero-caption"><span className="hero-caption-particle"><ParticleText text="A curious developer from Rwanda, building thoughtful things for the web." particleSize={1.05} density={6} color="var(--hero-caption-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={42} gatherDuration={1150} stagger={160} clickBurst={false} pointerRepel={12} repelRadius={58} idleDrift={0.12} trigger="mount" fontSize="12px" fontWeight={400} fontFamily="DM Sans, sans-serif" glow={false} /></span></p>
-        <a className="cv-download" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><Download size={14}/> Download CV <span>PDF</span></a>
-        {githubStats && <div className="profile-stats"><span><b>{githubStats.repos}</b> PUBLIC REPOSITORIES</span><i/> <span><b>{githubStats.followers}</b> FOLLOWERS</span></div>}
-      </div>}
-      {active === "Projects" && <ProjectShowcase />}
-      {active !== "Projects" && <div className="conversation" aria-live="polite">
-        <div className="conversation-heading"><span className="sparkle"><Sparkles size={14}/></span><span>{active === "Me" ? "A LITTLE INTRODUCTION" : "LET'S TALK " + active.toUpperCase()}</span><i/></div>
-        {active === "Skills" && <section className="interactive-skills">
-          <div className="skills-showcase-heading">
-            <span>MY TOOLKIT</span>
-            <h2>Skills &amp; Expertise</h2>
-            <p>The technologies and tools I use to turn ideas into working products.</p>
-          </div>
-          <div className="skill-groups">
-            {[
-              {name:"Frontend Development",items:["React","TypeScript","JavaScript","HTML","CSS","Tailwind CSS"]},
-              {name:"Backend & APIs",items:["Node.js","REST APIs","Supabase"]},
-              {name:"Databases",items:["MySQL","MongoDB","Supabase"]},
-              {name:"Tools & Workflow",items:["Git","GitHub","Vite"]}
-            ].map(group => <section className="skill-group" key={group.name}>
-              <h3>{group.name}</h3>
-              <div>{group.items.map(item => <button key={item} onClick={() => ask("How do I use " + item + " in my projects?")}>{item}</button>)}</div>
-            </section>)}
-          </div>
-          <p className="skills-footnote">I keep building on these skills through hands-on projects and continuous learning.</p>
-        </section>}
-        {active === "Fun" && <div className="challenge-card"><span className="challenge-label">A SMALL DEVELOPER CHALLENGE</span><p>{challenge}</p><button onClick={nextChallenge}><RotateCcw size={13}/> Give me another</button></div>}
-        {active === "Contact" && <div className="contact-quick"><a className="contact-whatsapp" href={profile.whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with Merci on WhatsApp"><MessageCircle size={17}/> <span><strong>Chat on WhatsApp</strong><small>+250 794 041 759</small></span><ArrowUpRight size={14}/></a><button onClick={copyGithub}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? "GitHub link copied" : "Copy GitHub link"}</button><a href={profile.github} target="_blank" rel="noreferrer"><Github size={14}/> Open GitHub <ArrowUpRight size={12}/></a><a href={profile.website} target="_blank" rel="noreferrer"><Globe2 size={14}/> Visit website <ArrowUpRight size={12}/></a></div>}
 
-        <div ref={responseStartRef} className="response-start-anchor" aria-hidden="true"/>
-        {!loading && displayed ? (
-          <div className="response-thread">
-            <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{displayed.question}</p></div>
-            <AssistantResponse avatar="/Monochrome%20Geometric%20NM%20Crest%20(1).png" copied={answerCopied} onCopy={() => copyAnswer(displayed.answer)}>
-              {showPersonalProfile ? <ProfileAnswer/> : <>
-                <AnswerBody text={displayed.answer}/>
-                {active === "Contact" && <div className="contact-links"><a className="contact-whatsapp" href={profile.whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={13}/></a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={13}/></a><a href={profile.website} target="_blank" rel="noreferrer"><Globe2 size={15}/> Portfolio <ArrowUpRight size={13}/></a></div>}
-              </>}
-            </AssistantResponse>
+    <section className={"main-stage main-stage-" + active.toLowerCase()} key={active}>
+      {active === "Me" && <section className="view-panel me-view">
+        <div className="me-copy">
+          <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
+          <p className="view-index">01 / INTRODUCTION</p>
+          <h1 className="me-title">Hello,<br/><span>I’m Merci.</span></h1>
+          <p className="me-role">Full Stack Developer <i/> Rwanda</p>
+          <p className="me-description">I turn ideas into thoughtful digital experiences. I enjoy building useful products, exploring new technology, and solving real problems through code.</p>
+          <div className="me-facts">
+            <div><span>EDUCATION</span><strong>Software Development</strong><small>Giheke TSS · 2026</small></div>
+            <div><span>CURRENTLY</span><strong>Information Technology</strong><small>RP Tumba College</small></div>
           </div>
-        ) : !loading ? <div className="intro-answer"><span className="answer-dot"/><p>{current.intro}</p></div> : null}
-        {loading && !streamingAnswer && <div className="response-thread">
-          <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{activeQuestion}</p></div>
-          <div className="thinking-card" role="status"><span className="thinking-dots"><i/><i/><i/></span><span>Thinking through your question…</span></div>
-        </div>}
-        {loading && streamingAnswer && <div className="response-thread">
-          <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{activeQuestion}</p></div>
-          <AssistantResponse avatar="/Monochrome%20Geometric%20NM%20Crest%20(1).png" streaming>
-            {showPersonalProfile ? <ProfileAnswer/> : <AnswerBody text={streamingAnswer}/>}
-            <span className="typing-caret">▍</span>
-          </AssistantResponse>
-        </div>}
-        <div className="suggestions">{current.suggestions.map(s => <button key={s} onClick={() => ask(s)}>{s}<ChevronRight size={12}/></button>)}</div>
-        <form className="ask-form" onSubmit={e => { e.preventDefault(); ask(); }}><input value={question} onChange={e => setQuestion(e.target.value)} placeholder={current.prompt} aria-label={current.prompt} maxLength={240}/><button type="submit" disabled={!question.trim() || loading} aria-label="Send question">{loading ? <span className="loader"/> : <ArrowUp size={17}/>}</button></form>
-        <div className="chat-tools">{messages.length > 0 && <button onClick={() => { setMessages([]); setQuestion(""); }}><RotateCcw size={12}/> Clear conversation</button>}</div>
-        <div className="input-note">{modelStatus} <span>·</span> GROQ GPT-OSS 120B · CHAT HISTORY IS SESSION-ONLY</div>
-      </div>}
+          <div className="me-actions"><a className="primary-action" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><Download size={15}/> Download CV <span>PDF</span></a><a className="text-action" href={profile.github} target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={15}/></a></div>
+          {githubStats && <div className="profile-stats"><span><b>{githubStats.repos}</b> REPOSITORIES</span><i/><span><b>{githubStats.followers}</b> FOLLOWERS</span></div>}
+        </div>
+        <div className="me-visual">
+          <div className="me-visual-label"><span/> THE PERSON BEHIND THE CODE</div>
+          <Lanyard frontImage="/IMG-20250726-WA0034.jpg" backImage="/profile-card-back.svg" imageFit="cover" cardColor="#f8faf8" orientation="portrait" finish="glossy" cornerRadius={0.28} size={0.72} anchor="center" strapLength={0.38} strapColor="#263b32" strapWidth={0.58} metal="silver" gravity={1} damping={0.58} elasticity={0.48} breeze={0.12} interactive intro/>
+          <div className="me-visual-hint">DRAG TO MOVE <i/> TAP TO FLIP</div>
+        </div>
+      </section>}
+
+      {active === "Projects" && <section className="view-panel projects-view">
+        <div className="section-heading"><div><p className="view-index">02 / SELECTED WORK</p><h1>Things I’ve <em>built.</em></h1><p className="section-subtitle">A collection of products, experiments and ideas brought to life.</p></div><div className="projects-total"><strong>{String(liveProjects.length).padStart(2,"0")}</strong><span>PROJECTS<br/>IN THE WILD</span></div></div>
+        <div className="project-tiles">{liveProjects.map((project,index)=><a className="project-tile" href={project.url} target="_blank" rel="noopener noreferrer" key={project.url}><span className="tile-number">{String(index+1).padStart(2,"0")}</span><span className="tile-content"><strong>{project.name}</strong><small>{project.category}</small></span><ArrowUpRight size={16}/></a>)}</div>
+        <p className="projects-footnote"><span/> LIVE EXPERIENCES · SELECT A PROJECT TO OPEN</p>
+      </section>}
+
+      {active === "Skills" && <section className="view-panel skills-view">
+        <div className="section-heading"><div><p className="view-index">03 / MY TOOLKIT</p><h1>Skills &amp; <em>expertise.</em></h1><p className="section-subtitle">Technologies I use to design, build and ship digital products.</p></div><span className="section-count">04 CATEGORIES</span></div>
+        <div className="skill-groups">
+          {[
+            {name:"Frontend Development",number:"01",items:["React","TypeScript","JavaScript","HTML5","CSS3","Tailwind CSS"]},
+            {name:"Backend & APIs",number:"02",items:["Node.js","REST APIs","Supabase"]},
+            {name:"Databases",number:"03",items:["MySQL","MongoDB","Supabase"]},
+            {name:"Tools & Workflow",number:"04",items:["Git","GitHub","Vite","VS Code"]}
+          ].map(group=><article className="skill-group" key={group.name}><div className="skill-group-top"><span>{group.number}</span><h3>{group.name}</h3></div><div className="skill-pills">{group.items.map(item=><span key={item}>{item}</span>)}</div></article>)}
+        </div>
+        <p className="skills-footnote">Always learning. Always building. <span>My toolkit grows with every project.</span></p>
+      </section>}
+
+      {active === "Fun" && <section className="view-panel fun-view">
+        <div className="section-heading"><div><p className="view-index">04 / BEYOND THE SCREEN</p><h1>Curious by <em>nature.</em></h1><p className="section-subtitle">A few things that keep me inspired outside the code editor.</p></div></div>
+        <div className="interest-grid">
+          <article className="interest-card interest-feature"><span className="interest-symbol">⌘</span><span className="interest-number">01 / CREATE</span><h2>Building things</h2><p>I love turning random ideas into useful tools, experimenting with interfaces and learning by making.</p></article>
+          <article className="interest-card"><span className="interest-symbol">◈</span><span className="interest-number">02 / PLAY</span><h2>Gaming</h2><p>Open worlds, racing games and immersive experiences.</p></article>
+          <article className="interest-card"><span className="interest-symbol">↗</span><span className="interest-number">03 / EXPLORE</span><h2>Technology</h2><p>Discovering new tools, creative workflows and emerging ideas.</p></article>
+        </div>
+        <div className="challenge-strip"><div><span>QUICK CREATIVE CHALLENGE</span><p>{challenge}</p></div><button onClick={nextChallenge} aria-label="Generate another challenge"><RotateCcw size={16}/> New idea</button></div>
+      </section>}
+
+      {active === "Contact" && <section className="view-panel contact-view">
+        <div className="contact-copy"><p className="view-index">05 / LET’S CONNECT</p><h1>Have an idea?<br/><em>Let’s build it.</em></h1><p className="section-subtitle">I’m open to conversations, collaborations and interesting projects. Choose the best way to reach me.</p><div className="contact-location"><span/> BASED IN RWANDA <i/> OPEN TO REMOTE COLLABORATION</div></div>
+        <div className="contact-options">
+          <a className="contact-option contact-option-primary" href={profile.whatsappLink} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle size={20}/></span><span><small>DIRECT MESSAGE</small><strong>Chat on WhatsApp</strong><em>Usually the fastest way to reach me</em></span><ArrowUpRight size={19}/></a>
+          <a className="contact-option" href={profile.github} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Github size={20}/></span><span><small>CODE &amp; PROJECTS</small><strong>GitHub</strong><em>Explore what I’m working on</em></span><ArrowUpRight size={19}/></a>
+          <button className="contact-option" onClick={copyGithub}><span className="contact-option-icon">{copied?<Check size={20}/>:<Copy size={20}/>}</span><span><small>QUICK ACTION</small><strong>{copied?"Link copied":"Copy GitHub link"}</strong><em>{profile.github.replace("https://","")}</em></span><ArrowUpRight size={19}/></button>
+          <a className="contact-option" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><span className="contact-option-icon"><Download size={20}/></span><span><small>RESUME</small><strong>Download my CV</strong><em>PDF · Professional profile</em></span><ArrowUpRight size={19}/></a>
+        </div>
+      </section>}
     </section>
+
     <GlassSurface className="section-nav-glass" width="min(620px, calc(100vw - 28px))" height={74} borderRadius={24} backgroundOpacity={0.2} saturation={1.45} displace={1.05} distortionScale={-62}>
       <nav className="section-nav" aria-label="Portfolio sections">
-        {sections.map((section, i) => {
-          const questions: Record<Section, string> = {
-            Me: "Tell me about yourself.",
-            Projects: "Tell me about your projects.",
-            Skills: "What are your software development skills?",
-            Fun: "What do you enjoy outside software development?",
-            Contact: "How can people contact you or collaborate with you?"
-          };
-          const NavIcon = [UserRound, FolderKanban, Code2, Gamepad2, Send][i];
-          return (
-            <button
-              key={section}
-              onClick={() => {
-                setActive(section);
-                setMessages([]);
-                setQuestion("");
-                if (section !== "Projects") ask(questions[section], true);
-              }}
-              className={active === section ? "nav-item active" : "nav-item"}
-              aria-current={active === section ? "page" : undefined}
-              aria-label={section}
-            >
-              <span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span>
-              <span className="nav-label">{section}</span>
-            </button>
-          );
-        })}
+        {sections.map((section,i)=>{const NavIcon=[UserRound,FolderKanban,Code2,Gamepad2,Send][i];return <button key={section} onClick={()=>{setActive(section);setMessages([]);setQuestion("");}} className={active===section?"nav-item active":"nav-item"} aria-current={active===section?"page":undefined} aria-label={section}><span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span><span className="nav-label">{section}</span></button>;})}
       </nav>
     </GlassSurface>
     <footer className="bottom-footer"><span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span><span>MADE WITH CURIOSITY IN RWANDA</span></footer>
