@@ -37,10 +37,10 @@ export default function App() {
           invalidateOnRefresh: true,
           onUpdate: self => {
             const progress = self.progress;
-            const visible = progress >= 0.69;
+            const visible = progress >= 0.92;
             setShowProjects(current => current === visible ? current : visible);
-            const projectStart = 0.70;
-            const projectEnd = 0.98;
+            const projectStart = 0.92;
+            const projectEnd = 0.995;
             const nextProjectProgress = Math.max(0, Math.min(1, (progress - projectStart) / (projectEnd - projectStart)));
             setProjectProgress(current => Math.abs(current - nextProjectProgress) > 0.002 ? nextProjectProgress : current);
           }
@@ -119,7 +119,7 @@ export default function App() {
           y: 0,
           duration: 0.2,
           ease: "power2.out"
-        }, 0.69)
+        }, 0.92)
         .fromTo(".merci-about-meta", {
           y: () => Math.min(80, window.innerHeight * 0.09),
           autoAlpha: 0
@@ -130,7 +130,7 @@ export default function App() {
           ease: "power2.out"
         }, 0.67)
         // Give the showcase enough pinned travel for two complete passes.
-        .to({}, { duration: 0.29 }, 0.70);
+        .to({}, { duration: 0.075 }, 0.92);
     }, track);
 
     return () => context.revert();
