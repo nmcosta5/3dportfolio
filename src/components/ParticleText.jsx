@@ -5,7 +5,7 @@ import './ParticleText.css';
 
 const INHERIT = /^(currentcolor|inherit)$/i;
 const TONES = 12;
-const FADES = 8;
+const FADES = 16;
 const HEAT_RANGE = 36;
 const HEAT_DEADZONE = 3;
 const TAU = Math.PI * 2;
@@ -13,7 +13,7 @@ const REST_ANGLE = -Math.PI / 4;
 const BURST_SPRING = 18;
 const BURST_DAMPING = 7.5;
 const SCAN_FADE = [0, 0.12, 0.42, 0.78, 1, 0.78, 0.42, 0.12, 0];
-const FADE_FLOOR = { gather: 0, rain: 0.55, spiral: 0.45, scan: 0.35 };
+const FADE_FLOOR = { gather: 0, rain: 0.55, spiral: 0.45, scan: 0.35, fade: 0 };
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
@@ -225,7 +225,12 @@ const ParticleText = ({
         let startX;
         let startY;
 
-        if (introMode === 'rain') {
+        if (introMode === 'fade') {
+          // Fade the particles in exactly where they belong; do not translate or swirl them.
+          startX = particle.targetX;
+          startY = particle.targetY;
+          delay = 0;
+        } else if (introMode === 'rain') {
           startX = particle.targetX + (particle.depth - 0.9) * 16;
           startY = -12 - particle.depth * 30 - particle.seed * height * 0.22;
           delay = particle.seed * s.stagger * 1.3;
@@ -301,7 +306,7 @@ const ParticleText = ({
       const square = shape === 'square';
       for (const particle of group) {
         const size = square ? base : Math.max(0.6, base * (0.75 + particle.weight * 0.45));
-        if (square || size <= 2.1) {
+        if (square) {
           target.rect(particle.x - size / 2, particle.y - size / 2, size, size);
         } else {
           target.moveTo(particle.x + size / 2, particle.y);
@@ -352,6 +357,7 @@ const ParticleText = ({
       const motionHeat = s.highlightMode !== 'gradient';
       const lines = s.shape === 'line';
       const floor = gathering ? (FADE_FLOOR[introMode] ?? 0) : 0;
+      const opacityForFade = level => introMode === 'fade' ? level / (FADES - 1) : fadeAlpha(level);
       const time = now * 0.001;
       const sizeBase = Math.max(0.1, Number(s.particleSize) || 0);
       const restLength = Math.max(2, sizeBase * 0.8 + Math.max(2, Math.floor(Number(s.density) || 0)) * 0.7);
@@ -371,7 +377,10 @@ const ParticleText = ({
           const local = (now - gatherStart - particle.delay) / Math.max(1, travelTime(s, particle));
           progress = clamp(local, 0, 1);
           if (introMode === 'scan' && local < 0) hidden = true;
-          if (introMode === 'spiral') {
+          if (introMode === 'fade') {
+            baseX = particle.targetX;
+            baseY = particle.targetY;
+          } else if (introMode === 'spiral') {
             const eased = easeInOutCubic(progress);
             const radius = particle.startRadius + (particle.radius - particle.startRadius) * eased;
             const angle = particle.heading + particle.swirl * (1 - eased);
@@ -475,7 +484,7 @@ const ParticleText = ({
           for (let tone = 1; tone < TONES; tone++) {
             const group = buckets[fade * TONES + tone];
             if (!group.length) continue;
-            layerCtx.globalAlpha = (tone / (TONES - 1)) * fadeAlpha(fade);
+            layerCtx.globalAlpha = (tone / (TONES - 1)) * opacityForFade(fade);
             drawGroup(layerCtx, group, sizeBase, s.shape);
             lit = true;
           }
@@ -491,7 +500,7 @@ const ParticleText = ({
       }
 
       for (let fade = 0; fade < FADES; fade++) {
-        ctx.globalAlpha = fadeAlpha(fade);
+        ctx.globalAlpha = opacityForFade(fade);
         for (let tone = 0; tone < TONES; tone++) {
           const group = buckets[fade * TONES + tone];
           if (!group.length) continue;
