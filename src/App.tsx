@@ -1,4 +1,5 @@
 import { ArrowUpRight, CalendarDays, Github } from "lucide-react";
+import Lanyard from "./components/Lanyard.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
@@ -27,6 +28,26 @@ export default function App() {
       </header>
 
       <section className="merci-hero">
+        <div className="merci-lanyard-stage">
+          <Lanyard
+            frontImage="/IMG-20250726-WA0034.jpg"
+            backImage="/profile-card-back.svg"
+            imageFit="cover"
+            orientation="portrait"
+            size={0.62}
+            strapLength={0.48}
+            strapColor="#17232d"
+            strapWidth={0.62}
+            metal="silver"
+            finish="glossy"
+            gravity={0.9}
+            damping={0.62}
+            elasticity={0.42}
+            breeze={0.12}
+            interactive
+            intro
+          />
+        </div>
         <div className="merci-hero-copy">
           <div className="merci-actions">
             <a className="merci-primary" href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together"><CalendarDays size={17} /> Book a call</a>
