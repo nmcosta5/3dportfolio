@@ -156,25 +156,25 @@ export default function App() {
               <ParticleText
                 key={`particle-${textAnimationKey}`}
                 text="Nzabana Merci"
-                particleSize={2.2}
-                density={3}
-                color="#eaf1f5"
-                highlightColor="#8eb9d2"
+                particleSize={3.1}
+                density={2}
+                color="#f7f9fc"
+                highlightColor="#ff795f"
                 highlightMode="motion"
                 shape="circle"
                 intro="spiral"
-                scatter={280}
-                gatherDuration={1900}
-                stagger={180}
+                scatter={250}
+                gatherDuration={1850}
+                stagger={110}
                 clickBurst
                 burstStrength={0.8}
-                pointerRepel={28}
-                repelRadius={105}
-                idleDrift={0.28}
-                trigger="mount"
-                fontSize="clamp(3rem, 8vw, 6.2rem)"
-                fontWeight={700}
-                fontFamily="Space Grotesk, sans-serif"
+                pointerRepel={88}
+                repelRadius={185}
+                idleDrift={0.14}
+                trigger="hover"
+                fontSize="clamp(3.5rem, 9vw, 8rem)"
+                fontWeight={800}
+                fontFamily="Outfit, sans-serif"
                 glow
               />
             </div>
