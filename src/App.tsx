@@ -165,7 +165,7 @@ export default function App() {
                 particleSize={2.2}
                 density={5}
                 color="#f4f7fa"
-                highlightColor="#a9c8dc"
+                highlightColor="#70c8ff"
                 highlightMode="motion"
                 shape="circle"
                 intro="fade"
@@ -174,8 +174,8 @@ export default function App() {
                 stagger={0}
                 clickBurst={false}
                 burstStrength={0}
-                pointerRepel={12}
-                repelRadius={88}
+                pointerRepel={20}
+                repelRadius={104}
                 idleDrift={0}
                 trigger="mount"
                 fontSize="clamp(3.5rem, 9vw, 8rem)"
@@ -187,10 +187,10 @@ export default function App() {
             <div className="merci-about-role">
               <TechText
                 key={`tech-${textAnimationKey}`}
-                text="SOFTWARE DEVELOPER"
-                fontFamily="Space Grotesk, sans-serif"
+                text="Software Developer"
+                fontFamily="Outfit, sans-serif"
                 fontWeight={600}
-                fontSize={34}
+                fontSize={42}
                 color="#dce8ef"
                 accentColor="#8eb9d2"
                 reveal="letter"
