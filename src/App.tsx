@@ -122,7 +122,9 @@ export default function App() {
           autoAlpha: 1,
           duration: 0.22,
           ease: "power2.out"
-        }, 0.67);
+        }, 0.67)
+        // Leave a final scroll runway so the carousel can be explored with the wheel.
+        .to({}, { duration: 0.11 }, 0.89);
     }, track);
 
     return () => context.revert();
