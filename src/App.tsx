@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import GlassSurface from "./components/GlassSurface";
+import ParticleText from "./components/ParticleText";
 import Lanyard from "./components/Lanyard";
-import { ArrowUpRight, Github, MessageCircle, Sun, Moon, Download, RotateCcw, Copy, Check, UserRound, FolderKanban, Code2, Gamepad2, Send } from "lucide-react";
-
-type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
-const sections: Section[] = ["Me", "Projects", "Skills", "Fun", "Contact"];
-const profile = { name: "Nzabana Merci", github: "https://github.com/nmcosta5", website: "https://nzabana.vercel.app/", whatsapp: "250794041759", whatsappLink: "https://wa.me/250794041759?text=Hello%20Merci%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." };
+import { Download } from "lucide-react";
 function FluidCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -122,209 +118,149 @@ function FluidCanvas() {
   return <canvas ref={canvasRef} className="fluid-canvas" aria-hidden="true" />;
 }
 
-const liveProjects = [
-  {
-    name: "Agasobanuye Free",
-    category: "Entertainment",
-    description: "A Rwandan entertainment destination for discovering movies and local TV content.",
-    url: "https://agasobanuyefree.vercel.app/",
-    domain: "agasobanuyefree.vercel.app"
-  },
-  {
-    name: "3D Portfolio",
-    category: "Portfolio",
-    description: "My personal portfolio, bringing together my work, skills and AI-powered assistant.",
-    url: "https://nzabana.vercel.app/",
-    domain: "nzabana.vercel.app"
-  },
-  {
-    name: "Volt AI",
-    category: "Artificial intelligence",
-    description: "Explore the live Volt AI web application.",
-    url: "https://askvolt.vercel.app/",
-    domain: "askvolt.vercel.app"
-  },
-  {
-    name: "Sonora Lemon",
-    category: "Music",
-    description: "A music-focused web experience with an immersive, modern player interface.",
-    url: "https://sonoralemon.vercel.app/",
-    domain: "sonoralemon.vercel.app"
-  },
-  {
-    name: "MerciHub",
-    category: "Workspace",
-    description: "A connected workspace experience with dashboard and health-monitoring features.",
-    url: "https://mercihub.vercel.app/",
-    domain: "mercihub.vercel.app"
-  },
-  {
-    name: "Vocal Piano",
-    category: "Audio",
-    description: "Explore the live Vocal Piano application and its audio-focused experience.",
-    url: "https://vocalpiano.vercel.app/",
-    domain: "vocalpiano.vercel.app"
-  },
-  {
-    name: "Sobanukirwa AI",
-    category: "Artificial intelligence",
-    description: "Explore the live Sobanukirwa AI application.",
-    url: "https://sobanukirwa.vercel.app/",
-    domain: "sobanukirwa.vercel.app"
-  },
-  {
-    name: "Sobanukirwa AI Project",
-    category: "Artificial intelligence",
-    description: "A separate Sobanukirwa AI build with prompt-led interaction.",
-    url: "https://sobanukirwa-ai-project.vercel.app/",
-    domain: "sobanukirwa-ai-project.vercel.app"
-  },
-  {
-    name: "DukaConnect",
-    category: "E-commerce",
-    description: "An online storefront experience for exploring the DukaConnect project.",
-    url: "https://merciecommerce.vercel.app/",
-    domain: "merciecommerce.vercel.app"
-  }
-];
-
-function ProjectShowcase() {
-  return <section className="projects-page" aria-labelledby="projects-title">
-    <div className="projects-intro">
-      <div>
-        <span className="projects-eyebrow"><i/> LIVE PROJECTS <b>·</b> SELECTED WORK</span>
-        <h2 id="projects-title">Built to be <em>explored.</em></h2>
-        <p>Real projects, running websites. Open any preview and experience it for yourself.</p>
-      </div>
-      <div className="projects-total"><strong>{String(liveProjects.length).padStart(2, "0")}</strong><span>LIVE<br/>DEPLOYMENTS</span></div>
-    </div>
-    <div className="projects-grid">
-      {liveProjects.map((project, index) => <article className="live-project-card" key={project.url}>
-        <div className="project-preview">
-          <div className="project-browserbar">
-            <span className="project-browser-dots"><i/><i/><i/></span>
-            <span className="project-domain">{project.domain}</span>
-            <span className="project-live-pill"><i/> LIVE</span>
-          </div>
-          <div className="project-iframe-window">
-            <iframe
-              src={project.url}
-              title={project.name + " live website preview"}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
-            />
-          </div>
-          <a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Open " + project.name + " live website"}>
-            <span>OPEN PREVIEW</span><ArrowUpRight size={14}/>
-          </a>
-          <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div className="live-project-info">
-          <div className="live-project-meta"><span>{project.category}</span><span className="live-project-status"><i/> LIVE WEBSITE</span></div>
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <a className="live-project-cta" href={project.url} target="_blank" rel="noopener noreferrer">Explore website <ArrowUpRight size={15}/></a>
-        </div>
-      </article>)}
-    </div>
-    <div className="projects-endnote"><span>MADE WITH CURIOSITY IN RWANDA</span><span>{liveProjects.length} LIVE EXPERIENCES <i/></span></div>
-  </section>;
-}
-
 function App() {
-  const [active, setActive] = useState<Section>("Me");
   const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
-  const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
-  const [challenge, setChallenge] = useState("Build a tiny app that helps someone in your community solve a daily problem.");
-  const [copied, setCopied] = useState(false);
-  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("merci-theme", theme); }, [theme]);
+  const [theme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
   useEffect(() => {
     let active = true;
     fetch("https://api.github.com/users/nmcosta5", { headers: { Accept: "application/vnd.github+json" } })
       .then(response => { if (!response.ok) throw new Error("GitHub profile unavailable"); return response.json(); })
-      .then(user => { if (active) { setGithubStats({ repos: Number(user.public_repos || 0), followers: Number(user.followers || 0) }); } })
+      .then(user => {
+        if (active) setGithubStats({ repos: Number(user.public_repos || 0), followers: Number(user.followers || 0) });
+      })
       .catch(() => {});
     return () => { active = false; };
   }, []);
-  const copyGithub = async () => { try { await navigator.clipboard.writeText(profile.github); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { window.open(profile.github, "_blank", "noopener,noreferrer"); } };
-  const nextChallenge = () => { const prompts = ["Create a simple tool that makes studying more organized.", "Design a useful digital service for a small Rwandan business.", "Build a mini game using only HTML, CSS and JavaScript.", "Create a dashboard that turns confusing data into clear insights.", "Make a lightweight app that works well on slow internet."]; setChallenge(current => { const options = prompts.filter(item => item !== current); return options[Math.floor(Math.random() * options.length)]; }); };
-  return <main className="app-shell app-ready">
-    <FluidCanvas />
-    <header className="topbar">
-      <a className="topbar-brand" href="#home" onClick={e => { e.preventDefault(); setActive("Me"); }} aria-label="Go to home"><img src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="NM"/></a>
-      <div className="topbar-center"><span className="topbar-kicker">INDEPENDENT DEVELOPER</span><span className="topbar-location">RWANDA <i/> {active.toUpperCase()}</span></div>
-      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}</button><a className="about-mark" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={18}/></a></div>
-    </header>
 
-    <section className={"main-stage main-stage-" + active.toLowerCase()} key={active}>
-      {active === "Me" && <section className="view-panel me-view">
-        <div className="me-copy">
+  return (
+    <main className="app-shell app-ready single-hero-shell">
+      <FluidCanvas />
+      <section className="single-hero-stage">
+        <div className="hero">
           <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
-          <p className="view-index">01 / INTRODUCTION</p>
-          <h1 className="me-title">Hello,<br/><span>I’m Merci.</span></h1>
-          <p className="me-role">Full Stack Developer <i/> Rwanda</p>
-          <p className="me-description">I turn ideas into thoughtful digital experiences. I enjoy building useful products, exploring new technology, and solving real problems through code.</p>
-          <div className="me-facts">
-            <div><span>EDUCATION</span><strong>Software Development</strong><small>Giheke TSS · 2026</small></div>
-            <div><span>CURRENTLY</span><strong>Information Technology</strong><small>RP Tumba College</small></div>
+          <h1 className="hero-title">
+            <span className="hero-particle-text">
+              <ParticleText
+                text="Hello, I’m Merci"
+                particleSize={2}
+                density={4}
+                color="currentColor"
+                highlightColor="var(--hero-particle-highlight)"
+                highlightMode="motion"
+                shape="circle"
+                intro="gather"
+                scatter={115}
+                gatherDuration={1350}
+                stagger={260}
+                clickBurst={false}
+                burstStrength={0.8}
+                pointerRepel={26}
+                repelRadius={105}
+                idleDrift={0.22}
+                trigger="hover"
+                fontSize="clamp(2.8rem, 8vw, 6.2rem)"
+                fontWeight={750}
+                fontFamily="inherit"
+                glow
+              />
+            </span>
+            <span className="wave">👋</span>
+          </h1>
+          <p className="role-title">
+            <span className="hero-role-particle">
+              <ParticleText
+                text="Full Stack Developer"
+                particleSize={1.45}
+                density={5}
+                color="var(--hero-role-base)"
+                highlightColor="var(--hero-particle-highlight)"
+                highlightMode="motion"
+                shape="circle"
+                intro="gather"
+                scatter={80}
+                gatherDuration={1250}
+                stagger={240}
+                clickBurst={false}
+                pointerRepel={18}
+                repelRadius={75}
+                idleDrift={0.18}
+                trigger="mount"
+                fontSize="clamp(0.95rem, 2vw, 1.15rem)"
+                fontWeight={500}
+                fontFamily="DM Sans, sans-serif"
+                glow
+              />
+            </span>
+          </p>
+          <div className="hero-lanyard-frame">
+            <div className="hero-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
+            <Lanyard
+              frontImage="/IMG-20250726-WA0034.jpg"
+              backImage="/profile-card-back.svg"
+              imageFit="cover"
+              cardColor="#f8faf8"
+              orientation="portrait"
+              finish="glossy"
+              cornerRadius={0.28}
+              size={0.9}
+              anchor="center"
+              strapLength={0.48}
+              strapColor="#263b32"
+              strapWidth={0.68}
+              metal="silver"
+              gravity={1}
+              damping={0.58}
+              elasticity={0.48}
+              breeze={0.12}
+              interactive
+              intro
+            />
+            <div className="hero-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
           </div>
-          <div className="me-actions"><a className="primary-action" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><Download size={15}/> Download CV <span>PDF</span></a><a className="text-action" href={profile.github} target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={15}/></a></div>
-          {githubStats && <div className="profile-stats"><span><b>{githubStats.repos}</b> REPOSITORIES</span><i/><span><b>{githubStats.followers}</b> FOLLOWERS</span></div>}
+          <p className="hero-caption">
+            <span className="hero-caption-particle">
+              <ParticleText
+                text="A curious developer from Rwanda, building thoughtful things for the web."
+                particleSize={1.05}
+                density={6}
+                color="var(--hero-caption-base)"
+                highlightColor="var(--hero-particle-highlight)"
+                highlightMode="motion"
+                shape="circle"
+                intro="gather"
+                scatter={42}
+                gatherDuration={1150}
+                stagger={160}
+                clickBurst={false}
+                pointerRepel={12}
+                repelRadius={58}
+                idleDrift={0.12}
+                trigger="mount"
+                fontSize="12px"
+                fontWeight={400}
+                fontFamily="DM Sans, sans-serif"
+                glow={false}
+              />
+            </span>
+          </p>
+          <a className="cv-download" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf">
+            <Download size={14}/> Download CV <span>PDF</span>
+          </a>
+          {githubStats && (
+            <div className="profile-stats">
+              <span><b>{githubStats.repos}</b> PUBLIC REPOSITORIES</span><i/>
+              <span><b>{githubStats.followers}</b> FOLLOWERS</span>
+            </div>
+          )}
         </div>
-        <div className="me-visual">
-          <div className="me-visual-label"><span/> THE PERSON BEHIND THE CODE</div>
-          <Lanyard frontImage="/IMG-20250726-WA0034.jpg" backImage="/profile-card-back.svg" imageFit="cover" cardColor="#f8faf8" orientation="portrait" finish="glossy" cornerRadius={0.28} size={0.72} anchor="center" strapLength={0.38} strapColor="#263b32" strapWidth={0.58} metal="silver" gravity={1} damping={0.58} elasticity={0.48} breeze={0.12} interactive intro/>
-          <div className="me-visual-hint">DRAG TO MOVE <i/> TAP TO FLIP</div>
-        </div>
-      </section>}
-
-      {active === "Projects" && <section className="view-panel projects-view">
-        <div className="section-heading"><div><p className="view-index">02 / SELECTED WORK</p><h1>Things I’ve <em>built.</em></h1><p className="section-subtitle">A collection of products, experiments and ideas brought to life.</p></div><div className="projects-total"><strong>{String(liveProjects.length).padStart(2,"0")}</strong><span>PROJECTS<br/>IN THE WILD</span></div></div>
-        <div className="project-tiles">{liveProjects.map((project,index)=><a className="project-tile" href={project.url} target="_blank" rel="noopener noreferrer" key={project.url}><span className="tile-number">{String(index+1).padStart(2,"0")}</span><span className="tile-content"><strong>{project.name}</strong><small>{project.category}</small></span><ArrowUpRight size={16}/></a>)}</div>
-        <p className="projects-footnote"><span/> LIVE EXPERIENCES · SELECT A PROJECT TO OPEN</p>
-      </section>}
-
-      {active === "Skills" && <section className="view-panel skills-view">
-        <div className="section-heading"><div><p className="view-index">03 / MY TOOLKIT</p><h1>Skills &amp; <em>expertise.</em></h1><p className="section-subtitle">Technologies I use to design, build and ship digital products.</p></div><span className="section-count">04 CATEGORIES</span></div>
-        <div className="skill-groups">
-          {[
-            {name:"Frontend Development",number:"01",items:["React","TypeScript","JavaScript","HTML5","CSS3","Tailwind CSS"]},
-            {name:"Backend & APIs",number:"02",items:["Node.js","REST APIs","Supabase"]},
-            {name:"Databases",number:"03",items:["MySQL","MongoDB","Supabase"]},
-            {name:"Tools & Workflow",number:"04",items:["Git","GitHub","Vite","VS Code"]}
-          ].map(group=><article className="skill-group" key={group.name}><div className="skill-group-top"><span>{group.number}</span><h3>{group.name}</h3></div><div className="skill-pills">{group.items.map(item=><span key={item}>{item}</span>)}</div></article>)}
-        </div>
-        <p className="skills-footnote">Always learning. Always building. <span>My toolkit grows with every project.</span></p>
-      </section>}
-
-      {active === "Fun" && <section className="view-panel fun-view">
-        <div className="section-heading"><div><p className="view-index">04 / BEYOND THE SCREEN</p><h1>Curious by <em>nature.</em></h1><p className="section-subtitle">A few things that keep me inspired outside the code editor.</p></div></div>
-        <div className="interest-grid">
-          <article className="interest-card interest-feature"><span className="interest-symbol">⌘</span><span className="interest-number">01 / CREATE</span><h2>Building things</h2><p>I love turning random ideas into useful tools, experimenting with interfaces and learning by making.</p></article>
-          <article className="interest-card"><span className="interest-symbol">◈</span><span className="interest-number">02 / PLAY</span><h2>Gaming</h2><p>Open worlds, racing games and immersive experiences.</p></article>
-          <article className="interest-card"><span className="interest-symbol">↗</span><span className="interest-number">03 / EXPLORE</span><h2>Technology</h2><p>Discovering new tools, creative workflows and emerging ideas.</p></article>
-        </div>
-        <div className="challenge-strip"><div><span>QUICK CREATIVE CHALLENGE</span><p>{challenge}</p></div><button onClick={nextChallenge} aria-label="Generate another challenge"><RotateCcw size={16}/> New idea</button></div>
-      </section>}
-
-      {active === "Contact" && <section className="view-panel contact-view">
-        <div className="contact-copy"><p className="view-index">05 / LET’S CONNECT</p><h1>Have an idea?<br/><em>Let’s build it.</em></h1><p className="section-subtitle">I’m open to conversations, collaborations and interesting projects. Choose the best way to reach me.</p><div className="contact-location"><span/> BASED IN RWANDA <i/> OPEN TO REMOTE COLLABORATION</div></div>
-        <div className="contact-options">
-          <a className="contact-option contact-option-primary" href={profile.whatsappLink} target="_blank" rel="noreferrer"><span className="contact-option-icon"><MessageCircle size={20}/></span><span><small>DIRECT MESSAGE</small><strong>Chat on WhatsApp</strong><em>Usually the fastest way to reach me</em></span><ArrowUpRight size={19}/></a>
-          <a className="contact-option" href={profile.github} target="_blank" rel="noreferrer"><span className="contact-option-icon"><Github size={20}/></span><span><small>CODE &amp; PROJECTS</small><strong>GitHub</strong><em>Explore what I’m working on</em></span><ArrowUpRight size={19}/></a>
-          <button className="contact-option" onClick={copyGithub}><span className="contact-option-icon">{copied?<Check size={20}/>:<Copy size={20}/>}</span><span><small>QUICK ACTION</small><strong>{copied?"Link copied":"Copy GitHub link"}</strong><em>{profile.github.replace("https://","")}</em></span><ArrowUpRight size={19}/></button>
-          <a className="contact-option" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><span className="contact-option-icon"><Download size={20}/></span><span><small>RESUME</small><strong>Download my CV</strong><em>PDF · Professional profile</em></span><ArrowUpRight size={19}/></a>
-        </div>
-      </section>}
-    </section>
-
-    <GlassSurface className="section-nav-glass" width="min(620px, calc(100vw - 28px))" height={74} borderRadius={24} backgroundOpacity={0.2} saturation={1.45} displace={1.05} distortionScale={-62}>
-      <nav className="section-nav" aria-label="Portfolio sections">
-        {sections.map((section,i)=>{const NavIcon=[UserRound,FolderKanban,Code2,Gamepad2,Send][i];return <button key={section} onClick={()=>setActive(section)} className={active===section?"nav-item active":"nav-item"} aria-current={active===section?"page":undefined} aria-label={section}><span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span><span className="nav-label">{section}</span></button>;})}
-      </nav>
-    </GlassSurface>
-    <footer className="bottom-footer"><span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span><span>MADE WITH CURIOSITY IN RWANDA</span></footer>
-  </main>;
+      </section>
+    </main>
+  );
 }
+
 export default App;
