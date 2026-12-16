@@ -280,6 +280,7 @@ const FlexCarousel = ({
   interval = 4,
   captions = true,
   captureWheel = true,
+  scrollProgress = null,
   onChange,
   onSelect,
   className = '',
@@ -299,6 +300,11 @@ const FlexCarousel = ({
 
   const list = items && items.length ? items : DEFAULT_ITEMS;
   const itemsKey = list.map(item => item.src).join('|');
+
+  useEffect(() => {
+    if (scrollProgress === null || scrollProgress === undefined) return;
+    engineRef.current?.setScrollProgress(scrollProgress);
+  }, [scrollProgress]);
 
   useEffect(() => {
     itemsRef.current = list;
@@ -1214,7 +1220,25 @@ const FlexCarousel = ({
         dirty = true;
         start();
       },
-      setItems
+      setItems,
+      setScrollProgress: value => {
+        const s = settingsRef.current;
+        if (!s || !Number.isFinite(value)) return;
+        const m = metrics(s);
+        const progress = clamp01(value);
+        const scaled = progress * Math.max(0, m.centers.length - 1);
+        const index = Math.min(m.centers.length - 1, Math.floor(scaled));
+        const nextIndex = Math.min(m.centers.length - 1, index + 1);
+        const fraction = scaled - index;
+        const target = m.centers[index] + (m.centers[nextIndex] - m.centers[index]) * fraction;
+        focus.target = 0;
+        focus.pending = -1;
+        setFocusOpen(false);
+        goal = target;
+        mode = 'spring';
+        dirty = true;
+        start();
+      }
     };
 
     resize();
