@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import ParticleText from "./components/ParticleText";
 import GlassSurface from "./components/GlassSurface";
 import Lanyard from "./components/Lanyard";
-import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check, UserRound, FolderKanban, Code2, Gamepad2, Send } from "lucide-react";
 
 type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
 type Message = { question: string; answer: string };
@@ -666,7 +666,7 @@ function App() {
         <div className="input-note">{modelStatus} <span>·</span> GROQ GPT-OSS 120B · CHAT HISTORY IS SESSION-ONLY</div>
       </div>}
     </section>
-    <GlassSurface className="section-nav-glass" width="min(540px, calc(100vw - 30px))" height={62} borderRadius={22} backgroundOpacity={0.16} saturation={1.35} displace={1.2} distortionScale={-85}>
+    <GlassSurface className="section-nav-glass" width="min(620px, calc(100vw - 28px))" height={74} borderRadius={24} backgroundOpacity={0.2} saturation={1.45} displace={1.05} distortionScale={-62}>
       <nav className="section-nav" aria-label="Portfolio sections">
         {sections.map((section, i) => {
           const questions: Record<Section, string> = {
@@ -676,6 +676,7 @@ function App() {
             Fun: "What do you enjoy outside software development?",
             Contact: "How can people contact you or collaborate with you?"
           };
+          const NavIcon = [UserRound, FolderKanban, Code2, Gamepad2, Send][i];
           return (
             <button
               key={section}
@@ -687,9 +688,10 @@ function App() {
               }}
               className={active === section ? "nav-item active" : "nav-item"}
               aria-current={active === section ? "page" : undefined}
+              aria-label={section}
             >
-              <span className="nav-number">0{i + 1}</span>
-              {section}
+              <span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span>
+              <span className="nav-label">{section}</span>
             </button>
           );
         })}
