@@ -157,7 +157,22 @@ function ProfileAnswer() {
   return <div className="profile-answer">
     <div className="profile-lanyard-frame">
       <div className="profile-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
-      <Lanyard frontImage="/IMG-20250726-WA0034.jpg" />
+      <Lanyard
+        frontImage="/IMG-20250726-WA0034.jpg"
+        backImage="/profile-card-back.svg"
+        cardColor="#f8faf8"
+        finish="glossy"
+        cornerRadius={0.28}
+        size={0.58}
+        strapColor="#263b32"
+        metal="silver"
+        gravity={1}
+        damping={0.58}
+        elasticity={0.48}
+        breeze={0.12}
+        interactive
+        intro
+      />
       <div className="profile-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
     </div>
     <div className="profile-copy">
@@ -428,11 +443,9 @@ function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [answerCopied, setAnswerCopied] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [avatarReady, setAvatarReady] = useState(false);
   const [streamingAnswer, setStreamingAnswer] = useState("");
   const [activeQuestion, setActiveQuestion] = useState("");
   const [modelStatus, setModelStatus] = useState("GROQ AI · API KEY SETUP REQUIRED");
-  const githubAvatar = "/Stylized%20Beanie-Wearing%20Memoji%20Portrait%20(1).png";
   const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
   const [challenge, setChallenge] = useState("Build a tiny app that helps someone in your community solve a daily problem.");
@@ -538,7 +551,7 @@ function App() {
       setLoading(false);
     }
   };
-  return <main className={avatarReady ? "app-shell app-ready" : "app-shell"}>
+  return <main className="app-shell app-ready">
     <FluidCanvas />
     <header className="topbar">
       <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}</button><a className="about-mark" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={19} strokeWidth={1.8}/></a></div>
@@ -570,7 +583,31 @@ function App() {
           glow
         /></span><span className="wave">👋</span></h1>
         <p className="role-title"><span className="hero-role-particle"><ParticleText text="Full Stack Developer" particleSize={1.45} density={5} color="var(--hero-role-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={80} gatherDuration={1250} stagger={240} clickBurst={false} pointerRepel={18} repelRadius={75} idleDrift={0.18} trigger="mount" fontSize="clamp(0.95rem, 2vw, 1.15rem)" fontWeight={500} fontFamily="DM Sans, sans-serif" glow /></span></p>
-        <div className="portrait-wrap"><div className="portrait-halo"/><img className="portrait" src={githubAvatar} alt="Nzabana Merci wearing his beanie Memoji avatar" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setAvatarReady(true)} onError={() => setAvatarReady(true)}/></div>
+        <div className="hero-lanyard-frame">
+          <div className="hero-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
+          <Lanyard
+            frontImage="/IMG-20250726-WA0034.jpg"
+            backImage="/profile-card-back.svg"
+            imageFit="cover"
+            cardColor="#f8faf8"
+            orientation="portrait"
+            finish="glossy"
+            cornerRadius={0.28}
+            size={0.58}
+            anchor="center"
+            strapLength={0.48}
+            strapColor="#263b32"
+            strapWidth={0.68}
+            metal="silver"
+            gravity={1}
+            damping={0.58}
+            elasticity={0.48}
+            breeze={0.12}
+            interactive
+            intro
+          />
+          <div className="hero-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
+        </div>
         <p className="hero-caption"><span className="hero-caption-particle"><ParticleText text="A curious developer from Rwanda, building thoughtful things for the web." particleSize={1.05} density={6} color="var(--hero-caption-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={42} gatherDuration={1150} stagger={160} clickBurst={false} pointerRepel={12} repelRadius={58} idleDrift={0.12} trigger="mount" fontSize="12px" fontWeight={400} fontFamily="DM Sans, sans-serif" glow={false} /></span></p>
         <a className="cv-download" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><Download size={14}/> Download CV <span>PDF</span></a>
         {githubStats && <div className="profile-stats"><span><b>{githubStats.repos}</b> PUBLIC REPOSITORIES</span><i/> <span><b>{githubStats.followers}</b> FOLLOWERS</span></div>}
