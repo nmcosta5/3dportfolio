@@ -364,3 +364,15 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-next-panel>p:not(.merci-next-kicker){position:relative;margin:22px 0;color:rgba(222,234,242,.58);font:400 13px/1.7 'DM Mono',monospace}
 .merci-next-panel>a{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 18px;border:1px solid rgba(225,239,248,.48);border-radius:11px;color:#f3f7fa;font:400 12px 'DM Mono',monospace;transition:background .2s,border-color .2s,transform .2s}
 .merci-next-panel>a:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:#fff}
+
+
+/* Larger project cards and a deliberate two-pass scroll sequence. */
+.merci-scroll-track{height:700svh}
+.merci-projects-panel{padding-top:clamp(70px,8vh,96px);padding-bottom:clamp(36px,5vh,60px)}
+.merci-projects-carousel{height:clamp(440px,70vh,720px);margin-top:clamp(18px,2.8vh,32px)}
+.merci-projects-carousel .flex-carousel{--flex-carousel-half:33%;}
+@media(max-width:680px){
+ .merci-scroll-track{height:640svh}
+ .merci-projects-panel{padding:88px 10px 40px}
+ .merci-projects-carousel{height:clamp(420px,68vh,620px);margin-top:16px}
+}
