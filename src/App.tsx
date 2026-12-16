@@ -36,7 +36,7 @@ export default function App() {
             orientation="portrait"
             size={0.54}
             anchor="center"
-            strapLength={0.38}
+            strapLength={0.32}
             strapColor="#17232d"
             strapWidth={0.62}
             metal="silver"
