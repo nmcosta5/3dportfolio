@@ -9,7 +9,7 @@
   touch-action: pan-y;
   isolation: isolate;
   pointer-events: auto;
-  cursor: crosshair;
+  cursor: default;
 }
 
 .particle-text__canvas {
