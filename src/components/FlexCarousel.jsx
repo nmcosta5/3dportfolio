@@ -1103,8 +1103,10 @@ const FlexCarousel = ({
       const [x, y] = localPoint(e);
       const hit = instances.find(inst => x >= inst.x0 && x <= inst.x1 && y >= inst.y0 && y <= inst.y1);
       if (!hit) return;
+      // A project card is a real link: activate it on the first click,
+      // whether it is centered or one of the preview cards at the sides.
+      callbacksRef.current.onSelect?.(hit.index, itemsRef.current[hit.index]);
       if (hit.index === activeIndex && Math.abs(goal - pos) < 2) {
-        callbacksRef.current.onSelect?.(hit.index, itemsRef.current[hit.index]);
         if (s.focusOnClick) openFocus(hit.index);
       } else {
         const rel = (hit.x0 + hit.x1) / 2 - width / 2;
@@ -1228,14 +1230,17 @@ const FlexCarousel = ({
         const s = settingsRef.current;
         if (!s || !Number.isFinite(value)) return;
         const m = metrics(s);
-        // Two complete passes: every project is reached in order twice.
-        const progress = (((value * 2) % 1) + 1) % 1;
-        const scaled = progress * m.centers.length;
-        const index = Math.floor(scaled) % m.centers.length;
+        // Advance through two full rounds without resetting the carousel
+        // position at the halfway point. The last-to-first transition is
+        // continuous because each round is offset by one complete loop.
+        const scaled = value * 2 * m.centers.length;
+        const whole = Math.floor(scaled);
+        const index = ((whole % m.centers.length) + m.centers.length) % m.centers.length;
+        const cycle = Math.floor(whole / m.centers.length);
         const nextIndex = (index + 1) % m.centers.length;
-        const fraction = scaled - Math.floor(scaled);
-        const from = m.centers[index];
-        const to = nextIndex === 0 ? m.centers[0] + m.loop : m.centers[nextIndex];
+        const fraction = scaled - whole;
+        const from = m.centers[index] + cycle * m.loop;
+        const to = m.centers[nextIndex] + (cycle + (nextIndex === 0 ? 1 : 0)) * m.loop;
         const target = from + (to - from) * fraction;
         focus.target = 0;
         focus.pending = -1;
