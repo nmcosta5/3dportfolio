@@ -2430,3 +2430,26 @@ img,canvas,svg{max-width:100%}
   .hero:has(.hero-lanyard-frame) .hero-particle-text{width:calc(100vw - 58px)!important;height:78px!important}
   .hero:has(.hero-lanyard-frame) .hero-title .hero-brand-mark{width:20px!important;height:20px!important}
 }
+
+
+/* Refined hero card scale and clean top attachment. */
+.hero-lanyard-frame{
+  height:clamp(440px,calc(100dvh - 190px),650px)!important;
+  min-height:0!important;
+  max-height:650px!important;
+  width:min(100%,760px)!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+.hero-lanyard-frame>.lanyard{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+}
+@media(max-width:640px){
+  .hero-lanyard-frame{
+    width:min(100%,440px)!important;
+    height:clamp(390px,calc(100dvh - 185px),560px)!important;
+    min-height:0!important;
+  }
+}
