@@ -156,26 +156,26 @@ export default function App() {
               <ParticleText
                 key={`particle-${textAnimationKey}`}
                 text="Nzabana Merci"
-                particleSize={3.1}
-                density={2}
-                color="#f7f9fc"
-                highlightColor="#ff795f"
+                particleSize={2.2}
+                density={5}
+                color="#f4f7fa"
+                highlightColor="#a9c8dc"
                 highlightMode="motion"
                 shape="circle"
-                intro="spiral"
-                scatter={250}
-                gatherDuration={1850}
-                stagger={110}
-                clickBurst
-                burstStrength={0.8}
-                pointerRepel={88}
-                repelRadius={185}
-                idleDrift={0.14}
-                trigger="hover"
+                intro="fade"
+                scatter={0}
+                gatherDuration={850}
+                stagger={0}
+                clickBurst={false}
+                burstStrength={0}
+                pointerRepel={12}
+                repelRadius={88}
+                idleDrift={0}
+                trigger="mount"
                 fontSize="clamp(3.5rem, 9vw, 8rem)"
                 fontWeight={800}
                 fontFamily="Outfit, sans-serif"
-                glow
+                glow={false}
               />
             </div>
             <div className="merci-about-role">
