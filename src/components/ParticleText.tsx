@@ -1,3 +1,4 @@
+import "./ParticleText.css";
 import { useEffect, useRef } from "react";
 
 type ParticleTextProps = {
