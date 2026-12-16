@@ -145,3 +145,12 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
  .merci-about-panel{position:relative;inset:auto;visibility:visible;opacity:1;padding:70px 20px 110px}
  .merci-lanyard-stage,.merci-hero-copy{transform:none!important}
 }
+
+
+/* Keep the canvas typography crisp and give both React Bits effects a stable drawing area. */
+.merci-about-title{min-height:0;overflow:visible}
+.merci-about-title .particle-text{width:100%;height:100%;min-height:0;overflow:visible}
+.merci-about-title .particle-text__canvas{overflow:visible}
+.merci-about-role{min-height:48px;overflow:visible}
+.merci-about-role .tech-text{width:100%;height:100%;min-height:48px;overflow:visible}
+.merci-about-role .tech-text-canvas{overflow:visible}
