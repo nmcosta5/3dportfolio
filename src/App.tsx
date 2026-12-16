@@ -2,123 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Code2, Download, FileText, Github, House, Layers3, Mail, Moon, Send, Sun, UserRound } from "lucide-react";
 import Lanyard from "./components/Lanyard";
-function FluidCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let lastTime = 0;
-    const pointer = { x: -1000, y: -1000, lastX: -1000, lastY: -1000, active: false };
-    const particles: Array<{ x: number; y: number; vx: number; vy: number; radius: number; life: number; maxLife: number; hue: number }> = [];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = [138, 154, 168, 188];
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const move = (event: PointerEvent) => {
-      // Pointer Events cover mouse, pen, and touch. Touch now paints the same
-      // fluid layer instead of being ignored on phones and tablets.
-      const isTouch = event.pointerType === "touch";
-      pointer.lastX = pointer.x;
-      pointer.lastY = pointer.y;
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
-      const distance = pointer.lastX < 0 ? 0 : Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
-      const step = isTouch ? 20 : 13;
-      const count = pointer.lastX < 0 ? 1 : Math.min(isTouch ? 4 : 5, Math.max(1, Math.floor(distance / step)));
-      for (let i = 0; i < count; i++) {
-        const t = (i + 1) / count;
-        const x = pointer.lastX < 0 ? pointer.x : pointer.lastX + (pointer.x - pointer.lastX) * t;
-        const y = pointer.lastY < 0 ? pointer.y : pointer.lastY + (pointer.y - pointer.lastY) * t;
-        particles.push({
-          x: x + (Math.random() - .5) * (isTouch ? 18 : 10),
-          y: y + (Math.random() - .5) * (isTouch ? 18 : 10),
-          vx: (Math.random() - .5) * (isTouch ? .48 : .65),
-          vy: (Math.random() - .5) * (isTouch ? .48 : .65),
-          radius: (isTouch ? 58 : 48) + Math.random() * (isTouch ? 76 : 62),
-          life: 1,
-          maxLife: isTouch ? 1.6 + Math.random() * .9 : 1.35 + Math.random() * .8,
-          hue: palette[Math.floor(Math.random() * palette.length)]
-        });
-      }
-      if (particles.length > (isTouch ? 72 : 110)) {
-        particles.splice(0, particles.length - (isTouch ? 72 : 110));
-      }
-      // Restart the render loop after pointer input when reduced-motion mode
-      // allowed the idle loop to pause.
-      if (reducedMotion && !frame) frame = requestAnimationFrame(draw);
-    };
-    const leave = () => {
-      pointer.active = false;
-      pointer.lastX = -1000;
-      pointer.lastY = -1000;
-    };
-    const draw = (time: number) => {
-      const delta = Math.min((time - (lastTime || time)) / 16.67, 2);
-      lastTime = time;
-      ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "screen";
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life -= .0065 * delta / p.maxLife;
-        p.x += p.vx * delta;
-        p.y += p.vy * delta;
-        p.vx *= .986;
-        p.vy *= .986;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
-        const alpha = Math.max(0, p.life) * .48;
-        const radius = p.radius * (1 + (1 - p.life) * .65);
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-        gradient.addColorStop(0, `hsla(${p.hue}, 30%, 34%, ${alpha})`);
-        gradient.addColorStop(.42, `hsla(${p.hue}, 26%, 43%, ${alpha * .82})`);
-        gradient.addColorStop(1, `hsla(${p.hue}, 24%, 62%, 0)`);
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalCompositeOperation = "source-over";
-      if (!reducedMotion || particles.length) frame = requestAnimationFrame(draw);
-      else frame = 0;
-    };
-
-    resize();
-    frame = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointerdown", move, { passive: true });
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerup", leave, { passive: true });
-    window.addEventListener("pointercancel", leave, { passive: true });
-    window.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointerdown", move);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", leave);
-      window.removeEventListener("pointercancel", leave);
-      window.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-  return <canvas ref={canvasRef} className="fluid-canvas" aria-hidden="true" />;
-}
-
-
+import GridMotion from "./components/GridMotion";
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">(() => localStorage.getItem("merci-theme") === "dark" ? "dark" : "light");
   const [active, setActive] = useState("Home");
@@ -141,7 +25,7 @@ function App() {
   ];
   return (
     <main className="app-shell app-ready portfolio-shell">
-      <FluidCanvas />
+      <div className="portfolio-grid-background" aria-hidden="true"><GridMotion items={["CREATIVE DEVELOPMENT","REACT","TYPESCRIPT","BUILD / CREATE / SHIP","INTERACTIVE DESIGN","FULL STACK","RUST","WEB EXPERIENCES","NEXORA","MERCI PLAYER","SOFTWARE","IDEAS INTO PRODUCTS"]} rows={4} aspectRatio={1.45} gap={13} radius={12} angle={-11} speed={38} direction="alternate" parallax={0.35} spotlight={0.42} dim={0.76} fade={0.72} grayscale theme={theme} /></div>
       <header className="portfolio-controls">
         <button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button>
         <a className="github-control" href="https://github.com/nmcosta5" target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={19} /></a>
