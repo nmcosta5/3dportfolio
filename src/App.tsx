@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, Code2, Github, Mail, Menu, X, Sparkles, Layers3, Monitor, Globe2 } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, Code2, Github, Mail, Menu, X, Layers3, Monitor, Globe2 } from "lucide-react";
 
 type Section = "Home" | "Work" | "Services" | "About" | "Notes" | "Contact";
 
