@@ -70,6 +70,16 @@ export default function ParticleText({
     let particles: Particle[] = [];
     let width = 0, height = 0, dpr = 1, raf = 0, started = 0, alive = true;
     let active = false;
+    let baseColor = color, accentColor = highlightColor;
+    const resolveColor = (value: string) => {
+      const probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+      probe.style.color = value;
+      wrap.appendChild(probe);
+      const resolved = getComputedStyle(probe).color;
+      probe.remove();
+      return resolved || value;
+    };
     const pointer = { x: -1000, y: -1000 };
     const parseSize = () => {
       const probe = document.createElement("span");
@@ -80,6 +90,8 @@ export default function ParticleText({
       return size;
     };
     const build = () => {
+      baseColor = resolveColor(color);
+      accentColor = resolveColor(highlightColor);
       const rect = wrap.getBoundingClientRect();
       width = Math.max(1, rect.width); height = Math.max(1, rect.height);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -149,7 +161,7 @@ export default function ParticleText({
         const heat = highlightMode === "gradient" ? p.seed : clamp(Math.hypot(p.x - p.tx, p.y - p.ty) / 40, 0, 1);
         const alpha = .55 + heat * .45;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = heat > .08 ? highlightColor : color;
+        ctx.fillStyle = heat > .08 ? accentColor : baseColor;
         if (glow && heat > .08) { ctx.shadowColor = highlightColor; ctx.shadowBlur = 8 * heat; }
         if (shape === "square") ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
         else if (shape === "line") { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-Math.PI / 4); ctx.fillRect(-p.size, -p.size / 2, p.size * 2.4, Math.max(1, p.size * .65)); ctx.restore(); }
