@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import ParticleText from "./components/ParticleText";
 import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check } from "lucide-react";
 
 type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
@@ -542,7 +543,7 @@ function App() {
     <section className={"main-stage main-stage-" + active.toLowerCase()}>
       {active !== "Projects" && <div className={"hero hero-" + active.toLowerCase()}>
         <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
-        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/>Hey, I'm Merci <span className="wave">👋</span></h1>
+        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText text="Hey, I'm Merci" particleSize={2.15} density={4} color="var(--hero-particle-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={155} gatherDuration={1650} stagger={360} clickBurst pointerRepel={34} repelRadius={112} idleDrift={0.3} trigger="hover" fontSize="clamp(2.35rem, 5.3vw, 3.85rem)" fontWeight={650} fontFamily="Manrope, sans-serif" glow /></span><span className="wave">👋</span></h1>
         <p className="role-title">Full Stack Developer</p>
         <div className="portrait-wrap"><div className="portrait-halo"/><img className="portrait" src={githubAvatar} alt="Nzabana Merci wearing his beanie Memoji avatar" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setAvatarReady(true)} onError={() => setAvatarReady(true)}/></div>
         <p className="hero-caption">A curious developer from Rwanda, building thoughtful things for the web.</p>
