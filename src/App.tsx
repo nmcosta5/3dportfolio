@@ -196,7 +196,7 @@ function App() {
               cornerRadius={0.28}
               size={0.9}
               anchor="center"
-              strapLength={0.48}
+              strapLength={0.30}
               strapColor="#263b32"
               strapWidth={0.68}
               metal="silver"
