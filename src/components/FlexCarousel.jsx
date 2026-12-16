@@ -549,8 +549,11 @@ const FlexCarousel = ({
     };
 
     const metrics = s => {
-      const cardH = Math.max(24, s.cardHeight * height);
       const fixed = FIT_ASPECT[s.fit];
+      const maxAspect = Math.max(0.75, ...slots.map(slot => fixed || slot.aspect));
+      // Keep landscape cards large on desktop while fitting the full card
+      // comfortably inside narrow mobile viewports.
+      const cardH = Math.max(24, Math.min(s.cardHeight * height, (width * 0.88) / maxAspect));
       const widths = slots.map(slot => (fixed || slot.aspect) * cardH);
       const centers = [];
       let cursor = 0;
@@ -1225,7 +1228,8 @@ const FlexCarousel = ({
         const s = settingsRef.current;
         if (!s || !Number.isFinite(value)) return;
         const m = metrics(s);
-        const progress = ((value % 1) + 1) % 1;
+        // Two complete passes: every project is reached in order twice.
+        const progress = (((value * 2) % 1) + 1) % 1;
         const scaled = progress * m.centers.length;
         const index = Math.floor(scaled) % m.centers.length;
         const nextIndex = (index + 1) % m.centers.length;
