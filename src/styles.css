@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root{font-family:'DM Mono',monospace;color:#f7f8fa;background:#000;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
 *{box-sizing:border-box}
@@ -110,12 +110,12 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-lanyard-stage{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 .merci-hero-copy{will-change:transform,opacity}
 .merci-about-panel{position:absolute;z-index:11;inset:20% 8% 13%;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;text-align:center}
-.merci-about-content{width:min(880px,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.1vh,22px)}
+.merci-about-content{width:min(1160px,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.1vh,22px)}
 .merci-about-kicker{margin:0;color:rgba(226,238,246,.68);font-size:10px;letter-spacing:.2em;font-family:'DM Mono',monospace}
 .merci-about-kicker span{color:rgba(226,238,246,.4);margin-left:8px}
-.merci-about-title{width:100%;height:clamp(86px,13vw,145px);display:flex;align-items:center;justify-content:center}
-.merci-about-title .particle-text{min-height:0;height:100%;overflow:visible}
-.merci-about-title .particle-text__canvas{overflow:visible}
+.merci-about-title{width:100%;height:clamp(112px,15vw,190px);display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.merci-about-title .particle-text{min-height:0;height:100%;width:100%;overflow:visible;pointer-events:auto}
+.merci-about-title .particle-text__canvas{overflow:visible;pointer-events:none}
 .merci-about-role{width:min(620px,90%);height:clamp(42px,6vw,66px);color:#dce8ef}
 .merci-about-role .tech-text{height:100%;touch-action:pan-y}
 .merci-about-copy{max-width:650px;margin:0;color:rgba(237,243,247,.82);font:400 clamp(13px,1.35vw,16px)/1.85 'DM Mono',monospace;letter-spacing:-.025em}
@@ -126,7 +126,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
  .merci-frame{min-height:100svh}
  .merci-about-panel{inset:18% 7% 13%}
  .merci-about-content{gap:clamp(12px,2.3vh,20px)}
- .merci-about-title{height:clamp(76px,22vw,116px)}
+ .merci-about-title{height:clamp(94px,24vw,142px)}
  .merci-about-role{height:46px;width:100%}
  .merci-about-copy{font-size:12px;line-height:1.75;max-width:440px}
  .merci-about-meta{gap:7px;font-size:8px;letter-spacing:.08em}
@@ -135,7 +135,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 @media(max-height:650px){
  .merci-about-panel{inset:15% 8% 10%}
  .merci-about-content{gap:10px}
- .merci-about-title{height:82px}
+ .merci-about-title{height:104px}
  .merci-about-role{height:38px}
  .merci-about-copy{font-size:12px;line-height:1.6}
 }
