@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lanyard from "./components/Lanyard.jsx";
 import ParticleText from "./components/ParticleText.jsx";
 import FallingText from "./components/FallingText.jsx";
-import CurvedLoop from "./components/CurvedLoop.jsx";
+import FoldText from "./components/FoldText.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
@@ -186,21 +186,25 @@ export default function App() {
               />
             </div>
             <div className="merci-about-role" aria-label="Software Developer">
-              <CurvedLoop
-                marqueeText="Software Developer ✦"
-                shape="arc"
-                speed={2}
-                curveAmount={400}
-                direction="left"
-                fontSize={96}
-                fontWeight={700}
-                letterSpacing={0}
-                separator=""
-                outline={false}
-                scrollBoost={0}
-                edgeFade={0}
-                interactive
-                pauseOnHover={false}
+              <FoldText
+                text="Software Developer"
+                foldStyle="paper"
+                splitBy="char"
+                hinge="top"
+                trigger="scroll"
+                foldAngle={92}
+                duration={0.65}
+                stagger={0.045}
+                staggerFrom="start"
+                ease="power3.out"
+                loopDelay={1.4}
+                hoverRefold
+                refoldRadius={140}
+                refoldAngle={45}
+                perspective={700}
+                creaseShading={0.55}
+                fontSize="clamp(2.1rem, 5.4vw, 4.4rem)"
+                fontWeight={800}
                 color="#eaf1f5"
               />
             </div>
