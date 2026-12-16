@@ -37,10 +37,10 @@ export default function App() {
           invalidateOnRefresh: true,
           onUpdate: self => {
             const progress = self.progress;
-            const visible = progress >= 0.82;
+            const visible = progress >= 0.69;
             setShowProjects(current => current === visible ? current : visible);
-            const projectStart = 0.835;
-            const projectEnd = 0.975;
+            const projectStart = 0.70;
+            const projectEnd = 0.98;
             const nextProjectProgress = Math.max(0, Math.min(1, (progress - projectStart) / (projectEnd - projectStart)));
             setProjectProgress(current => Math.abs(current - nextProjectProgress) > 0.002 ? nextProjectProgress : current);
           }
@@ -119,7 +119,7 @@ export default function App() {
           y: 0,
           duration: 0.2,
           ease: "power2.out"
-        }, 0.82)
+        }, 0.69)
         .fromTo(".merci-about-meta", {
           y: () => Math.min(80, window.innerHeight * 0.09),
           autoAlpha: 0
@@ -129,8 +129,8 @@ export default function App() {
           duration: 0.22,
           ease: "power2.out"
         }, 0.67)
-        // Reserve a long, continuous scroll runway for all five projects.
-        .to({}, { duration: 0.16 }, 0.84);
+        // Give the showcase enough pinned travel for two complete passes.
+        .to({}, { duration: 0.29 }, 0.70);
     }, track);
 
     return () => context.revert();
@@ -266,7 +266,7 @@ export default function App() {
           <div className="merci-projects-heading">
             <p className="merci-projects-kicker">SELECTED WORK <span>— 2024 / 2026</span></p>
             <h2>Projects<span>.</span></h2>
-            <p className="merci-projects-hint">SCROLL TO EXPLORE · FIVE PROJECTS</p>
+            <p className="merci-projects-hint">SCROLL TO EXPLORE · TWO PASSES</p>
           </div>
           <div className="merci-projects-carousel">
             {showProjects && <FlexCarousel
@@ -279,7 +279,7 @@ export default function App() {
               ]}
               preset="liquid"
               intro="rise"
-              cardHeight={0.5}
+              cardHeight={0.66}
               gap={12}
               squeeze={0.2}
               focusOnClick={false}
