@@ -260,3 +260,6 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 @media(max-height:650px){
   .merci-about-role{height:96px;min-height:96px}
 }
+
+/* Preserve the requested title casing instead of React Bits' default uppercase. */
+.merci-about-role .curved-loop-svg{text-transform:none}
