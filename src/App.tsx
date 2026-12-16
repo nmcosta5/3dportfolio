@@ -1,216 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import ParticleText from "./components/ParticleText";
+import { useEffect, useState } from "react";
 import GlassSurface from "./components/GlassSurface";
 import Lanyard from "./components/Lanyard";
-import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check, UserRound, FolderKanban, Code2, Gamepad2, Send } from "lucide-react";
+import { ArrowUpRight, Github, MessageCircle, Sun, Moon, Download, RotateCcw, Copy, Check, UserRound, FolderKanban, Code2, Gamepad2, Send } from "lucide-react";
 
 type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
-type Message = { question: string; answer: string };
-
-function renderInlineMarkdown(value: string, prefix: string): React.ReactNode[] {
-  const pattern = /(!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\))|(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))|(\x60[^\x60\n]+\x60)|(\*\*[^*\n]+\*\*)|(\*(?!\*)[^*\n]+\*(?!\*))|(~~[^~\n]+~~)|(https?:\/\/[^\s<]+)/g;
-  const nodes: React.ReactNode[] = [];
-  let last = 0;
-  let match: RegExpExecArray | null;
-  while ((match = pattern.exec(value))) {
-    if (match.index > last) nodes.push(value.slice(last, match.index));
-    const token = match[0];
-    if (match[1]) {
-      nodes.push(<span className="answer-inline-image" key={prefix + match.index}><a href={match[3]} target="_blank" rel="noreferrer"><img src={match[3]} alt={match[2] || "Shared image"} loading="lazy" referrerPolicy="no-referrer"/></a></span>);
-    } else if (match[4]) {
-      nodes.push(<a className="answer-link-button" key={prefix + match.index} href={match[6]} target="_blank" rel="noreferrer"><span>{match[5]}</span><ArrowUpRight size={14}/></a>);
-    } else if (token.startsWith(String.fromCharCode(96))) {
-      nodes.push(<code className="answer-inline-code" key={prefix + match.index}>{token.slice(1, -1)}</code>);
-    } else if (token.startsWith("**")) {
-      nodes.push(<strong className="answer-strong" key={prefix + match.index}>{token.slice(2, -2)}</strong>);
-    } else if (token.startsWith("*")) {
-      nodes.push(<em className="answer-em" key={prefix + match.index}>{token.slice(1, -1)}</em>);
-    } else if (token.startsWith("~~")) {
-      nodes.push(<del key={prefix + match.index}>{token.slice(2, -2)}</del>);
-    } else {
-      const cleanUrl = token.replace(/[),.!?]+$/, "");
-      const trailing = token.slice(cleanUrl.length);
-      nodes.push(<a className="answer-plain-link" key={prefix + match.index} href={cleanUrl} target="_blank" rel="noreferrer">{cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>);
-      if (trailing) nodes.push(trailing);
-    }
-    last = pattern.lastIndex;
-  }
-  if (last < value.length) nodes.push(value.slice(last));
-  return nodes;
-}
-
-function AnswerBody({ text }: { text: string }) {
-  const lines = text.replace(/\\\*/g, "*").replace(/\r\n?/g, "\n").trim().split("\n");
-  const blocks: React.ReactNode[] = [];
-  const fence = String.fromCharCode(96).repeat(3);
-  let index = 0;
-
-  while (index < lines.length) {
-    const line = lines[index];
-    if (!line.trim()) { index++; continue; }
-
-    if (line.startsWith(fence)) {
-      const language = line.slice(3).trim() || "CODE";
-      index++;
-      const codeLines: string[] = [];
-      while (index < lines.length && !lines[index].startsWith(fence)) { codeLines.push(lines[index]); index++; }
-      if (index < lines.length) index++;
-      blocks.push(<div className="answer-code-block" key={"code-" + index}><div className="answer-code-label"><span/>{language.toUpperCase()}</div><pre><code>{codeLines.join("\n")}</code></pre></div>);
-      continue;
-    }
-
-    const heading = line.match(/^(#{1,4})\s+(.+)$/);
-    if (heading) {
-      const content = renderInlineMarkdown(heading[2], "heading-" + index);
-      const level = heading[1].length;
-      if (level <= 2) blocks.push(<h2 className="answer-heading" key={"heading-" + index}>{content}</h2>);
-      else blocks.push(<h3 className="answer-subheading" key={"heading-" + index}>{content}</h3>);
-      index++;
-      continue;
-    }
-
-    if (/^(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
-      blocks.push(<hr className="answer-divider" key={"rule-" + index}/>);
-      index++;
-      continue;
-    }
-
-    if (/^\s*>/.test(line)) {
-      const quote: string[] = [];
-      while (index < lines.length && /^\s*>/.test(lines[index])) { quote.push(lines[index].replace(/^\s*>\s?/, "")); index++; }
-      blocks.push(<blockquote className="answer-blockquote" key={"quote-" + index}><p>{renderInlineMarkdown(quote.join(" "), "quote-" + index)}</p></blockquote>);
-      continue;
-    }
-
-    const listStart = line.match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
-    if (listStart) {
-      const ordered = /^\d/.test(listStart[1]);
-      const items: string[] = [];
-      while (index < lines.length) {
-        const item = lines[index].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
-        if (!item || /^\d/.test(item[1]) !== ordered) break;
-        items.push(item[2]);
-        index++;
-      }
-      const ListTag = ordered ? "ol" : "ul";
-      blocks.push(<ListTag className="answer-list" key={"list-" + index}>{items.map((item, itemIndex) => <li key={itemIndex}>{renderInlineMarkdown(item, "list-" + index + "-" + itemIndex)}</li>)}</ListTag>);
-      continue;
-    }
-
-    if (index + 1 < lines.length && line.includes("|") && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[index + 1])) {
-      const cells = (row: string) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
-      const headers = cells(line);
-      index += 2;
-      const rows: string[][] = [];
-      while (index < lines.length && lines[index].includes("|") && lines[index].trim()) { rows.push(cells(lines[index])); index++; }
-      blocks.push(<div className="answer-table-wrap" key={"table-" + index}><table className="answer-table"><thead><tr>{headers.map((cell, i) => <th key={i}>{renderInlineMarkdown(cell, "th-" + i)}</th>)}</tr></thead><tbody>{rows.map((row, r) => <tr key={r}>{headers.map((_, c) => <td key={c}>{renderInlineMarkdown(row[c] || "—", "td-" + r + "-" + c)}</td>)}</tr>)}</tbody></table></div>);
-      continue;
-    }
-
-    const paragraph: string[] = [line];
-    index++;
-    while (index < lines.length && lines[index].trim() &&
-      !lines[index].startsWith(fence) &&
-      !/^#{1,4}\s+/.test(lines[index]) &&
-      !/^(?:---+|\*\*\*+|___+)\s*$/.test(lines[index]) &&
-      !/^\s*>/.test(lines[index]) &&
-      !/^\s*(?:[-*+]|\d+[.)])\s+/.test(lines[index])) {
-      paragraph.push(lines[index]);
-      index++;
-    }
-    const imageOnly = paragraph.length === 1 && paragraph[0].match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
-    if (imageOnly) blocks.push(<figure className="answer-image" key={"image-" + index}><a href={imageOnly[2]} target="_blank" rel="noreferrer"><img src={imageOnly[2]} alt={imageOnly[1] || "Shared image"} loading="lazy" referrerPolicy="no-referrer"/></a>{imageOnly[1] && <figcaption>{imageOnly[1]}</figcaption>}</figure>);
-    else blocks.push(<p key={"paragraph-" + index}>{renderInlineMarkdown(paragraph.join(" "), "paragraph-" + index)}</p>);
-  }
-
-  return <div className="answer-copy">{blocks}</div>;
-}
-
-type AssistantResponseProps = {
-  avatar: string;
-  children: React.ReactNode;
-  streaming?: boolean;
-  copied?: boolean;
-  onCopy?: () => void;
-};
-
-function AssistantResponse({ avatar, children, streaming = false, copied = false, onCopy }: AssistantResponseProps) {
-  return <article className={streaming ? "assistant-response is-streaming" : "assistant-response"} aria-live={streaming ? "polite" : undefined}>
-    <header className="assistant-response-header">
-      <div className="assistant-response-avatar"><img src={avatar} alt=""/></div>
-      <div className="assistant-response-identity"><strong>Merci’s AI assistant</strong><span>PERSONAL PORTFOLIO ASSISTANT</span></div>
-      <div className="assistant-response-tools">
-        <span className={streaming ? "response-status is-streaming" : "response-status"}><i/>{streaming ? "WRITING" : "ANSWER"}</span>
-        {!streaming && onCopy && <button type="button" className="response-copy-button" onClick={onCopy} aria-label={copied ? "Response copied" : "Copy response"} title={copied ? "Copied" : "Copy response"}>{copied ? <Check size={14}/> : <Copy size={14}/>}<span>{copied ? "Copied" : "Copy"}</span></button>}
-      </div>
-    </header>
-    <div className="assistant-response-content">{children}</div>
-    {streaming && <div className="assistant-response-footer"><span className="response-writing-dots"><i/><i/><i/></span>Generating a response</div>}
-  </article>;
-}
-
-function isPersonalQuestion(question: string) {
-  return /(?:about yourself|about you|about merci|about nzabana|who are you|who is merci|who is nzabana|introduce yourself|your (?:bio|biography|profile|background|story|education|interests)|tell me about (?:yourself|you|merci|nzabana)|where are you from|what (?:are you )?studying|what do you study|which college|where do you study|rp tumba|rwanda polytechnic|show (?:me )?(?:your )?(?:photo|picture)|your photo)/i.test(question);
-}
-
-function ProfileAnswer() {
-  return <div className="profile-answer">
-    <div className="profile-lanyard-frame">
-      <div className="profile-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
-      <Lanyard
-        frontImage="/IMG-20250726-WA0034.jpg"
-        backImage="/profile-card-back.svg"
-        cardColor="#f8faf8"
-        finish="glossy"
-        cornerRadius={0.28}
-        size={0.58}
-        strapColor="#263b32"
-        metal="silver"
-        gravity={1}
-        damping={0.58}
-        elasticity={0.48}
-        breeze={0.12}
-        interactive
-        intro
-      />
-      <div className="profile-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
-    </div>
-    <div className="profile-copy">
-      <div className="profile-eyebrow"><span/> A LITTLE ABOUT ME</div>
-      <div className="profile-greeting">Hey <span>👋</span></div>
-      <h2>Nzabana Merci</h2>
-      <p className="profile-meta">Software Developer <i/> Rwanda</p>
-      <div className="profile-bio">
-        <p>I am a software developer from <strong>Rwanda</strong>. I graduated from <strong>Giheke TSS in 2026</strong> in Software Development and have since started studying IT at <strong>RP Tumba College</strong>. I enjoy turning ideas into practical digital experiences, solving problems, and creating things people can actually use.</p>
-        <p>My main focus is <strong>full-stack web development</strong>, especially React, TypeScript, JavaScript, and Node.js. I also explore APIs, databases, and modern tools while sharpening my craft through hands-on projects.</p>
-      </div>
-      <div className="profile-facts">
-        <div><span>EDUCATION</span><strong>Software Development</strong><small>Giheke TSS · 2026 graduate</small></div>
-        <div><span>CURRENT STUDY</span><strong>Information Technology</strong><small>RP Tumba College</small></div>
-        <div><span>FOCUS</span><strong>Full-stack web</strong><small>Building useful products</small></div>
-        <div><span>PERSONALITY</span><strong>Curious &amp; disciplined</strong><small>Always learning</small></div>
-      </div>
-      <div className="profile-tags">
-        <span>React &amp; TypeScript</span>
-        <span>Node.js</span>
-        <span>APIs &amp; Databases</span>
-        <span>Gaming &amp; Technology</span>
-      </div>
-    </div>
-  </div>;
-}
-
 const sections: Section[] = ["Me", "Projects", "Skills", "Fun", "Contact"];
 const profile = { name: "Nzabana Merci", github: "https://github.com/nmcosta5", website: "https://nzabana.vercel.app/", whatsapp: "250794041759", whatsappLink: "https://wa.me/250794041759?text=Hello%20Merci%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." };
-const content: Record<Section, { prompt: string; intro: string; suggestions: string[] }> = {
-  Me: { prompt: "Ask me anything about Merci…", intro: "I am Merci — a software developer from Rwanda. I graduated from Giheke TSS in 2026 and have started studying IT at RP Tumba College. I focus on building practical full-stack web experiences and keep learning by shipping projects and solving real problems.", suggestions: ["Tell me about yourself", "Where are you from?", "What do you build?"] },
-  Projects: { prompt: "Ask about my projects…", intro: "I build practical web experiences while learning full-stack development. Ask me about Agasobanuye Free, Sonora Lemon, Spend Wise, and other projects to explore the goals, technologies, and decisions behind them.", suggestions: ["Show me your best projects", "What did you build with React?", "Tell me about Agasobanuye Free"] },
-  Skills: { prompt: "Ask about my technical skills…", intro: "My current toolkit includes JavaScript, TypeScript, React, HTML, CSS, Node.js, REST APIs, Supabase, MySQL, MongoDB, Git and GitHub. I keep strengthening these skills through coursework and hands-on projects.", suggestions: ["What are your strongest skills?", "Do you know React?", "What are you learning now?"] },
-  Fun: { prompt: "Ask me something fun…", intro: "Outside the code, I'm a curious learner who enjoys gaming, exploring technology, experimenting with ideas and finding better ways to build things.", suggestions: ["What do you do for fun?", "Are you a gamer?", "What inspires you?"] },
-  Contact: { prompt: "Ask how to get in touch…", intro: "Have a project in mind, want to collaborate, or just want to say hello? Send me a message on WhatsApp for a direct conversation, or connect through GitHub.", suggestions: ["Message me on WhatsApp", "Can we collaborate?", "Show me your GitHub"] }
-};
-
-
 function FluidCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -439,13 +234,6 @@ function ProjectShowcase() {
 
 function App() {
   const [active, setActive] = useState<Section>("Me");
-  const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [answerCopied, setAnswerCopied] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [streamingAnswer, setStreamingAnswer] = useState("");
-  const [activeQuestion, setActiveQuestion] = useState("");
-  const [modelStatus, setModelStatus] = useState("GROQ AI · API KEY SETUP REQUIRED");
   const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
   const [challenge, setChallenge] = useState("Build a tiny app that helps someone in your community solve a daily problem.");
@@ -459,98 +247,8 @@ function App() {
       .catch(() => {});
     return () => { active = false; };
   }, []);
-  const current = content[active];
-  const displayed = useMemo(() => messages.length ? messages[messages.length - 1] : null, [messages]);
-  const showPersonalProfile = active === "Me" && isPersonalQuestion(loading ? activeQuestion : (displayed?.question || ""));
-  const responseStartRef = useRef<HTMLDivElement>(null);
-  const lastAutoScrollRef = useRef("");
-  useEffect(() => {
-    const responseReady = (loading && streamingAnswer.length > 0) || (!loading && Boolean(displayed));
-    if (!responseReady) return;
-    const responseKey = activeQuestion || displayed?.question || "";
-    if (!responseKey || lastAutoScrollRef.current === responseKey) return;
-    lastAutoScrollRef.current = responseKey;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() => {
-      responseStartRef.current?.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start"
-      });
-    });
-  }, [loading, streamingAnswer, displayed?.question, activeQuestion]);
   const copyGithub = async () => { try { await navigator.clipboard.writeText(profile.github); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { window.open(profile.github, "_blank", "noopener,noreferrer"); } };
-  const copyAnswer = async (value: string) => { try { await navigator.clipboard.writeText(value); setAnswerCopied(true); window.setTimeout(() => setAnswerCopied(false), 1800); } catch { setAnswerCopied(false); } };
   const nextChallenge = () => { const prompts = ["Create a simple tool that makes studying more organized.", "Design a useful digital service for a small Rwandan business.", "Build a mini game using only HTML, CSS and JavaScript.", "Create a dashboard that turns confusing data into clear insights.", "Make a lightweight app that works well on slow internet."]; setChallenge(current => { const options = prompts.filter(item => item !== current); return options[Math.floor(Math.random() * options.length)]; }); };
-  const ask = async (value = question, freshConversation = false) => {
-    const clean = value.trim();
-    if (!clean || loading) return;
-    setQuestion("");
-    setActiveQuestion(clean);
-    setLoading(true);
-    setStreamingAnswer("");
-    setModelStatus("CONNECTING TO GROQ AI…");
-    let answerSoFar = "";
-    try {
-      const history = freshConversation ? [] : messages.slice(-6).flatMap(item => [
-        { role: "user", content: item.question },
-        { role: "assistant", content: item.answer }
-      ]);
-      const response = await fetch("/.netlify/functions/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-        body: JSON.stringify({ messages: [...history, { role: "user", content: clean }] })
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "The Groq AI service is temporarily unavailable.");
-      }
-      if (!response.body) throw new Error("Your browser could not open the live response stream.");
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      const consumeEvent = (block: string) => {
-        let eventName = "message";
-        const dataLines: string[] = [];
-        for (const line of block.split(/\r?\n/)) {
-          if (line.startsWith("event:")) eventName = line.slice(6).trim();
-          if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
-        }
-        if (!dataLines.length) return;
-        const payload = JSON.parse(dataLines.join("\n"));
-        if (eventName === "delta" && typeof payload.text === "string") {
-          answerSoFar += payload.text;
-          setStreamingAnswer(answerSoFar);
-        } else if (eventName === "replace" && typeof payload.text === "string") {
-          answerSoFar = payload.text;
-          setStreamingAnswer(answerSoFar);
-        } else if (eventName === "error") {
-          throw new Error(payload.message || "The Groq AI stream was interrupted.");
-        }
-      };
-      let finished = false;
-      while (!finished) {
-        const chunk = await reader.read();
-        finished = chunk.done;
-        if (chunk.value) buffer += decoder.decode(chunk.value, { stream: !finished });
-        const blocks = buffer.split(/\r?\n\r?\n/);
-        buffer = blocks.pop() || "";
-        for (const block of blocks) consumeEvent(block);
-        if (finished && buffer.trim()) consumeEvent(buffer);
-      }
-      const answer = answerSoFar.trim();
-      if (!answer) throw new Error("The AI returned an empty response. Please try again.");
-      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer }]);
-      setStreamingAnswer("");
-      setModelStatus("GROQ AI READY");
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Groq AI could not respond.";
-      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer: "I couldn't get a response from Groq AI. " + message }]);
-      setStreamingAnswer("");
-      setModelStatus("GROQ AI UNAVAILABLE · PLEASE TRY AGAIN");
-    } finally {
-      setLoading(false);
-    }
-  };
   return <main className="app-shell app-ready">
     <FluidCanvas />
     <header className="topbar">
@@ -623,7 +321,7 @@ function App() {
 
     <GlassSurface className="section-nav-glass" width="min(620px, calc(100vw - 28px))" height={74} borderRadius={24} backgroundOpacity={0.2} saturation={1.45} displace={1.05} distortionScale={-62}>
       <nav className="section-nav" aria-label="Portfolio sections">
-        {sections.map((section,i)=>{const NavIcon=[UserRound,FolderKanban,Code2,Gamepad2,Send][i];return <button key={section} onClick={()=>{setActive(section);setMessages([]);setQuestion("");}} className={active===section?"nav-item active":"nav-item"} aria-current={active===section?"page":undefined} aria-label={section}><span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span><span className="nav-label">{section}</span></button>;})}
+        {sections.map((section,i)=>{const NavIcon=[UserRound,FolderKanban,Code2,Gamepad2,Send][i];return <button key={section} onClick={()=>setActive(section)} className={active===section?"nav-item active":"nav-item"} aria-current={active===section?"page":undefined} aria-label={section}><span className="nav-icon"><NavIcon size={17} strokeWidth={1.8}/></span><span className="nav-label">{section}</span></button>;})}
       </nav>
     </GlassSurface>
     <footer className="bottom-footer"><span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span><span>MADE WITH CURIOSITY IN RWANDA</span></footer>
