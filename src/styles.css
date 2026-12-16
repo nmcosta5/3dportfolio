@@ -154,3 +154,65 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-about-role{min-height:48px;overflow:visible}
 .merci-about-role .tech-text{width:100%;height:100%;min-height:48px;overflow:visible}
 .merci-about-role .tech-text-canvas{overflow:visible}
+
+
+/* FallingText interaction belongs to the About description, not the role title. */
+.merci-about-panel{pointer-events:auto}
+.merci-about-role{
+  width:100%;
+  height:auto;
+  min-height:0;
+  margin:0;
+  display:block;
+  overflow:visible;
+  color:#eaf1f5;
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(2rem,5.2vw,4.2rem);
+  font-weight:650;
+  line-height:1.05;
+  letter-spacing:-.06em;
+  text-align:center;
+}
+.merci-about-copy-wrap{
+  position:relative;
+  width:min(760px,100%);
+  min-height:clamp(210px,27vh,270px);
+  margin:0 auto;
+  overflow:visible;
+  pointer-events:auto;
+}
+.merci-about-copy-wrap .falling-text{
+  width:100%;
+  min-height:clamp(210px,27vh,270px);
+  height:100%;
+  overflow:visible;
+  align-items:flex-start;
+  justify-content:center;
+  color:rgba(237,243,247,.86);
+  font-family:'DM Mono',monospace;
+  font-weight:400;
+  line-height:1.85;
+  letter-spacing:-.025em;
+  cursor:grab;
+}
+.merci-about-copy-wrap .falling-text__text{
+  width:100%;
+  max-width:100%;
+  padding:8px 12px;
+  line-height:1.85;
+  text-align:center;
+  text-wrap:pretty;
+}
+.merci-about-copy-wrap .falling-text__piece{
+  color:rgba(237,243,247,.86);
+  transition:color 160ms ease;
+}
+.merci-about-copy-wrap .falling-text__piece[data-highlight]{color:#8eb9d2}
+.merci-about-copy-wrap .falling-text[data-phase='falling']{cursor:grabbing}
+@media(max-width:680px){
+  .merci-about-role{font-size:clamp(1.8rem,8vw,2.8rem)}
+  .merci-about-copy-wrap,.merci-about-copy-wrap .falling-text{min-height:260px}
+}
+@media(max-height:650px){
+  .merci-about-copy-wrap,.merci-about-copy-wrap .falling-text{min-height:190px}
+}
