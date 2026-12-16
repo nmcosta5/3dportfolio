@@ -271,3 +271,9 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 @media(max-width:680px){
   .merci-about-role .curved-loop-jacket{transform:translateY(-12px)}
 }
+
+/* Fine-tune: nudge the curved title a little higher again. */
+.merci-about-role .curved-loop-jacket{transform:translateY(-32px)}
+@media(max-width:680px){
+  .merci-about-role .curved-loop-jacket{transform:translateY(-18px)}
+}
