@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ParticleText from "./components/ParticleText";
+import GlassSurface from "./components/GlassSurface";
 import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check } from "lucide-react";
 
 type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
@@ -604,33 +605,35 @@ function App() {
         <div className="input-note">{modelStatus} <span>·</span> GROQ GPT-OSS 120B · CHAT HISTORY IS SESSION-ONLY</div>
       </div>}
     </section>
-    <nav className="section-nav" aria-label="Portfolio sections">
-      {sections.map((section, i) => {
-        const questions: Record<Section, string> = {
-          Me: "Tell me about yourself.",
-          Projects: "Tell me about your projects.",
-          Skills: "What are your software development skills?",
-          Fun: "What do you enjoy outside software development?",
-          Contact: "How can people contact you or collaborate with you?"
-        };;
-        return (
-          <button
-            key={section}
-            onClick={() => {
-              setActive(section);
-              setMessages([]);
-              setQuestion("");
-              if (section !== "Projects") ask(questions[section], true);
-            }}
-            className={active === section ? "nav-item active" : "nav-item"}
-            aria-current={active === section ? "page" : undefined}
-          >
-            <span className="nav-number">0{i + 1}</span>
-            {section}
-          </button>
-        );
-      })}
-    </nav>
+    <GlassSurface className="section-nav-glass" width="min(540px, calc(100vw - 30px))" height={62} borderRadius={22} backgroundOpacity={0.16} saturation={1.35} displace={1.2} distortionScale={-85}>
+      <nav className="section-nav" aria-label="Portfolio sections">
+        {sections.map((section, i) => {
+          const questions: Record<Section, string> = {
+            Me: "Tell me about yourself.",
+            Projects: "Tell me about your projects.",
+            Skills: "What are your software development skills?",
+            Fun: "What do you enjoy outside software development?",
+            Contact: "How can people contact you or collaborate with you?"
+          };
+          return (
+            <button
+              key={section}
+              onClick={() => {
+                setActive(section);
+                setMessages([]);
+                setQuestion("");
+                if (section !== "Projects") ask(questions[section], true);
+              }}
+              className={active === section ? "nav-item active" : "nav-item"}
+              aria-current={active === section ? "page" : undefined}
+            >
+              <span className="nav-number">0{i + 1}</span>
+              {section}
+            </button>
+          );
+        })}
+      </nav>
+    </GlassSurface>
     <footer className="bottom-footer"><span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span><span>MADE WITH CURIOSITY IN RWANDA</span></footer>
   </main>;
 }
