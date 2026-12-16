@@ -102,11 +102,12 @@ a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
 
 /* Pinned one-screen scroll experience: scroll progress changes the scene, not the viewport. */
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
-.merci-scroll-track{position:relative;height:220svh;width:100%;background:#000}
+.merci-scroll-track{position:relative;height:300svh;width:100%;background:#000}
 .merci-frame{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
-.merci-lanyard-stage{transform-origin:50% 42%;will-change:transform}
+.merci-lanyard-stage{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 .merci-hero-copy{will-change:transform,opacity}
 .merci-about-panel{position:absolute;z-index:11;inset:20% 8% 13%;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;text-align:center}
 .merci-about-content{width:min(880px,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.1vh,22px)}
@@ -121,7 +122,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-about-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;color:rgba(178,204,220,.72);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.14em}
 .merci-about-meta i{width:3px;height:3px;border-radius:50%;background:#8eb9d2;opacity:.7}
 @media(max-width:680px){
- .merci-scroll-track{height:205svh}
+ .merci-scroll-track{height:280svh}
  .merci-frame{min-height:100svh}
  .merci-about-panel{inset:18% 7% 13%}
  .merci-about-content{gap:clamp(12px,2.3vh,20px)}
