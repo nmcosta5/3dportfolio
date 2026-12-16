@@ -27,6 +27,7 @@ export default function Lanyard({ frontImage, className = "" }: LanyardProps) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.domElement.className = "lanyard-canvas";
+    renderer.domElement.style.touchAction = "pan-y";
     renderer.domElement.setAttribute("aria-label", "Interactive 3D hanging profile photo");
     root.appendChild(renderer.domElement);
 
@@ -169,7 +170,7 @@ export default function Lanyard({ frontImage, className = "" }: LanyardProps) {
       const height = Math.max(1, root.clientHeight);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.z = width / height < 0.72 ? 10.2 : 8.8;
+      camera.position.z = width / height < 0.72 ? 12.4 : 11.8;
       camera.updateProjectionMatrix();
     };
     const observer = new ResizeObserver(resize);
