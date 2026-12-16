@@ -546,7 +546,29 @@ function App() {
     <section className={"main-stage main-stage-" + active.toLowerCase()}>
       {active !== "Projects" && <div className={"hero hero-" + active.toLowerCase()}>
         <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
-        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText text="Hey, I'm Merci" particleSize={2.15} density={4} color="var(--hero-particle-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={155} gatherDuration={1650} stagger={360} clickBurst pointerRepel={34} repelRadius={112} idleDrift={0.3} trigger="hover" fontSize="clamp(2.35rem, 5.3vw, 3.85rem)" fontWeight={650} fontFamily="Manrope, sans-serif" glow /></span><span className="wave">👋</span></h1>
+        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText
+          text="Launch Faster"
+          particleSize={2}
+          density={4}
+          color="currentColor"
+          highlightColor="#ff5a36"
+          highlightMode="motion"
+          shape="circle"
+          intro="gather"
+          scatter={180}
+          gatherDuration={1600}
+          stagger={420}
+          clickBurst
+          burstStrength={1}
+          pointerRepel={40}
+          repelRadius={120}
+          idleDrift={0.7}
+          trigger="hover"
+          fontSize="clamp(3rem, 12vw, 8rem)"
+          fontWeight={800}
+          fontFamily="inherit"
+          glow
+        /></span><span className="wave">👋</span></h1>
         <p className="role-title"><span className="hero-role-particle"><ParticleText text="Full Stack Developer" particleSize={1.45} density={5} color="var(--hero-role-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={80} gatherDuration={1250} stagger={240} clickBurst={false} pointerRepel={18} repelRadius={75} idleDrift={0.18} trigger="mount" fontSize="clamp(0.95rem, 2vw, 1.15rem)" fontWeight={500} fontFamily="DM Sans, sans-serif" glow /></span></p>
         <div className="portrait-wrap"><div className="portrait-halo"/><img className="portrait" src={githubAvatar} alt="Nzabana Merci wearing his beanie Memoji avatar" loading="eager" fetchPriority="high" decoding="async" onLoad={() => setAvatarReady(true)} onError={() => setAvatarReady(true)}/></div>
         <p className="hero-caption"><span className="hero-caption-particle"><ParticleText text="A curious developer from Rwanda, building thoughtful things for the web." particleSize={1.05} density={6} color="var(--hero-caption-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={42} gatherDuration={1150} stagger={160} clickBurst={false} pointerRepel={12} repelRadius={58} idleDrift={0.12} trigger="mount" fontSize="12px" fontWeight={400} fontFamily="DM Sans, sans-serif" glow={false} /></span></p>
