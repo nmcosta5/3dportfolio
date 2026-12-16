@@ -154,6 +154,7 @@ export default function App() {
             <p className="merci-about-kicker">A LITTLE ABOUT ME <span>— RWANDA</span></p>
             <div className="merci-about-title">
               <ParticleText
+                key={`particle-${textAnimationKey}`}
                 text="Nzabana Merci"
                 particleSize={2}
                 density={4}
@@ -161,10 +162,10 @@ export default function App() {
                 highlightColor="#8eb9d2"
                 highlightMode="motion"
                 shape="circle"
-                intro="gather"
-                scatter={150}
-                gatherDuration={1500}
-                stagger={320}
+                intro="spiral"
+                scatter={210}
+                gatherDuration={2100}
+                stagger={220}
                 clickBurst
                 burstStrength={0.8}
                 pointerRepel={28}
@@ -179,6 +180,7 @@ export default function App() {
             </div>
             <div className="merci-about-role">
               <TechText
+                key={`tech-${textAnimationKey}`}
                 text="SOFTWARE DEVELOPER"
                 fontFamily="Space Grotesk, sans-serif"
                 fontWeight={600}
@@ -189,8 +191,8 @@ export default function App() {
                 dashLength={4}
                 dashGap={2}
                 specks={12}
-                intro="none"
-                introDuration={1.6}
+                intro="assemble"
+                introDuration={2.1}
                 clickKick
                 guides={false}
                 labels={false}
