@@ -142,7 +142,6 @@ function App() {
       <FluidCanvas />
       <section className="single-hero-stage">
         <div className="hero">
-          <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
           <h1 className="hero-title">
             <span className="hero-particle-text">
               <ParticleText
@@ -198,7 +197,6 @@ function App() {
             </span>
           </p>
           <div className="hero-lanyard-frame">
-            <div className="hero-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
             <Lanyard
               frontImage="/IMG-20250726-WA0034.jpg"
               backImage="/profile-card-back.svg"
@@ -251,12 +249,6 @@ function App() {
           <a className="cv-download" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf">
             <Download size={14}/> Download CV <span>PDF</span>
           </a>
-          {githubStats && (
-            <div className="profile-stats">
-              <span><b>{githubStats.repos}</b> PUBLIC REPOSITORIES</span><i/>
-              <span><b>{githubStats.followers}</b> FOLLOWERS</span>
-            </div>
-          )}
         </div>
       </section>
     </main>
