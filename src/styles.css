@@ -366,13 +366,53 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-next-panel>a:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:#fff}
 
 
-/* Larger project cards; reveal only after the full About sequence has completed. */
-.merci-scroll-track{height:900svh}
-.merci-projects-panel{padding-top:clamp(70px,8vh,96px);padding-bottom:clamp(36px,5vh,60px)}
-.merci-projects-carousel{height:clamp(440px,70vh,720px);margin-top:clamp(18px,2.8vh,32px)}
-.merci-projects-carousel .flex-carousel{--flex-carousel-half:33%;}
+/* Expanded project scene with its own long scroll runway after About. */
+.merci-scroll-track{height:1500svh}
+.merci-projects-panel{
+  padding:clamp(54px,7vh,88px) clamp(18px,5vw,76px) clamp(28px,4vh,48px);
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 48%,rgba(36,83,111,.24),transparent 72%),
+    linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.58));
+}
+.merci-projects-heading{flex:none}
+.merci-projects-kicker{font-size:10px;letter-spacing:.24em;margin-bottom:12px}
+.merci-projects-heading h2{font-size:clamp(3.4rem,7.4vw,6.8rem);letter-spacing:-.075em}
+.merci-projects-hint{margin-top:15px;font-size:10px;letter-spacing:.2em}
+.merci-projects-hint span{color:#8eb9d2;padding:0 5px}
+.merci-projects-carousel{
+  flex:1;
+  min-height:0;
+  width:100%;
+  height:clamp(520px,80vh,860px);
+  margin:clamp(12px,2vh,24px) auto 0;
+  overflow:visible;
+}
+.merci-projects-carousel .flex-carousel{
+  overflow:visible;
+  border-radius:clamp(16px,2vw,28px);
+}
+@media(max-width:900px){
+ .merci-projects-panel{padding-left:clamp(14px,3vw,28px);padding-right:clamp(14px,3vw,28px)}
+ .merci-projects-carousel{height:clamp(440px,76vh,700px)}
+}
 @media(max-width:680px){
- .merci-scroll-track{height:800svh}
- .merci-projects-panel{padding:88px 10px 40px}
- .merci-projects-carousel{height:clamp(420px,68vh,620px);margin-top:16px}
+ .merci-scroll-track{height:1300svh}
+ .merci-projects-panel{padding:clamp(74px,10vh,104px) 10px 30px}
+ .merci-projects-heading h2{font-size:clamp(3.1rem,14vw,5rem)}
+ .merci-projects-kicker{font-size:8px;letter-spacing:.16em}
+ .merci-projects-hint{font-size:8px;letter-spacing:.12em}
+ .merci-projects-carousel{
+   height:clamp(390px,72vh,620px);
+   margin-top:clamp(8px,1.5vh,16px);
+ }
+}
+@media(max-width:380px){
+ .merci-projects-panel{padding-left:7px;padding-right:7px}
+ .merci-projects-heading h2{font-size:3rem}
+ .merci-projects-carousel{height:68vh}
+}
+@media(max-height:620px) and (min-width:681px){
+ .merci-projects-panel{padding-top:48px;padding-bottom:22px}
+ .merci-projects-heading h2{font-size:3.3rem}
+ .merci-projects-carousel{height:68vh}
 }
