@@ -37,7 +37,7 @@ export default function App() {
           invalidateOnRefresh: true,
           onUpdate: self => {
             const progress = self.progress;
-            const visible = progress >= 0.82 && progress < 0.985;
+            const visible = progress >= 0.82;
             setShowProjects(current => current === visible ? current : visible);
             const projectStart = 0.835;
             const projectEnd = 0.975;
