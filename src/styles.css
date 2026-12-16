@@ -416,3 +416,44 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
  .merci-projects-heading h2{font-size:3.3rem}
  .merci-projects-carousel{height:68vh}
 }
+
+
+/* Full-bleed project gallery: let the carousel reach both viewport edges. */
+.merci-projects-panel{
+  left:calc(-1 * clamp(14px,3vw,38px));
+  right:calc(-1 * clamp(14px,3vw,38px));
+  padding-left:0;
+  padding-right:0;
+}
+.merci-projects-carousel{
+  width:100vw;
+  max-width:none;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+}
+.merci-projects-carousel .flex-carousel{overflow:visible}
+.merci-projects-carousel .flex-carousel__caption{
+  top:auto;
+  bottom:clamp(8px,2.2vh,24px);
+  padding:0 12px;
+}
+.merci-projects-carousel .flex-carousel__title{
+  font-size:clamp(17px,1.55vw,24px);
+  font-weight:600;
+  letter-spacing:-.025em;
+  text-shadow:0 2px 18px rgba(0,0,0,.65);
+}
+.merci-projects-carousel .flex-carousel__subtitle{
+  font-size:clamp(11px,1vw,14px);
+  opacity:.78;
+}
+@media(max-width:900px){
+  .merci-projects-panel{left:-clamp(14px,3vw,38px);right:-clamp(14px,3vw,38px)}
+  .merci-projects-carousel{width:100vw}
+}
+@media(max-width:680px){
+  .merci-projects-panel{left:-14px;right:-14px;padding-left:0;padding-right:0}
+  .merci-projects-carousel{width:100vw;margin-left:calc(50% - 50vw)}
+  .merci-projects-carousel .flex-carousel__caption{bottom:12px}
+  .merci-projects-carousel .flex-carousel__title{font-size:17px}
+}
