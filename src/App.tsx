@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Code2, Download, FileText, Github, House, Layers3, Mail, Moon, Send, Sun, UserRound } from "lucide-react";
 import Lanyard from "./components/Lanyard";
