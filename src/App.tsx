@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import ParticleText from "./components/ParticleText";
 import GlassSurface from "./components/GlassSurface";
+import Lanyard from "./components/Lanyard";
 import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check } from "lucide-react";
 
 type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
@@ -154,9 +155,10 @@ function isPersonalQuestion(question: string) {
 
 function ProfileAnswer() {
   return <div className="profile-answer">
-    <div className="profile-photo-frame">
-      <img src="/IMG-20250726-WA0034.jpg" alt="Portrait of Nzabana Merci" loading="eager" />
-      <span className="profile-photo-caption"><i/> THE PERSON BEHIND THE CODE</span>
+    <div className="profile-lanyard-frame">
+      <div className="profile-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
+      <Lanyard frontImage="/IMG-20250726-WA0034.jpg" />
+      <div className="profile-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
     </div>
     <div className="profile-copy">
       <div className="profile-eyebrow"><span/> A LITTLE ABOUT ME</div>
