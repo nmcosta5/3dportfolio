@@ -1,0 +1,17 @@
+.grid-motion{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;pointer-events:none;--gm-tile:#202a23;--gm-text:#eef5ef;--gm-border:rgba(230,245,232,.09);--gm-radius:14px;--gm-gap:16px;--gm-dim:.35;--gm-spotlight:.6;--gm-fade:.5}
+.grid-motion__plane{position:absolute;inset:-24%;display:flex;flex-direction:column;justify-content:center;gap:var(--gm-gap);transform:rotate(var(--gm-angle)) perspective(1200px) rotateX(var(--gm-tilt));transform-origin:center}
+.grid-motion__row{display:flex;width:max-content;gap:var(--gm-gap);animation:grid-motion-drift var(--gm-speed) linear infinite;will-change:transform}
+.grid-motion__row.is-reverse{animation-direction:reverse}
+.grid-motion__sequence{display:flex;flex:none;gap:var(--gm-gap)}
+.grid-motion__tile-wrap{display:flex;flex:none;aspect-ratio:var(--gm-aspect);height:clamp(76px,14vw,190px);opacity:calc(1 - var(--gm-dim) + var(--gm-dim)*var(--gm-spotlight)*var(--gm-pointer-active));filter:grayscale(var(--gm-gray,0));transition:opacity .25s,filter .3s}
+.grid-motion__tile{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:var(--gm-radius);background:var(--gm-tile);color:var(--gm-text);font:600 clamp(11px,1.2vw,18px)/1.2 'DM Mono',monospace;letter-spacing:.08em;text-align:center;box-shadow:inset 0 0 0 1px var(--gm-border)}
+.grid-motion__tile img{display:block;width:100%;height:100%;object-fit:cover}
+.grid-motion__text-tile span{padding:10px 16px}
+.grid-motion__spotlight{position:absolute;inset:0;background:radial-gradient(circle at var(--gm-pointer-x) var(--gm-pointer-y),rgba(255,255,255,calc(var(--gm-spotlight)*.12)),transparent 25%);opacity:var(--gm-pointer-active);mix-blend-mode:screen;pointer-events:none}
+.grid-motion--gray{--gm-gray:1}
+.grid-motion--gray .grid-motion__tile-wrap{filter:grayscale(1)}
+.grid-motion--reduced .grid-motion__row{animation:none}
+.grid-motion--reduced .grid-motion__tile-wrap{transition:none}
+@keyframes grid-motion-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.333%,0,0)}}
+@media(max-width:700px){.grid-motion__plane{inset:-30% -55%}.grid-motion__tile-wrap{height:clamp(66px,19vw,125px)}.grid-motion__row{animation-duration:calc(var(--gm-speed)*1.35)}}
+@media(prefers-reduced-motion:reduce){.grid-motion__row{animation:none!important}}
