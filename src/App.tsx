@@ -6,6 +6,7 @@ import Lanyard from "./components/Lanyard.jsx";
 import ParticleText from "./components/ParticleText.jsx";
 import FallingText from "./components/FallingText.jsx";
 import FoldText from "./components/FoldText.jsx";
+import FlexCarousel from "./components/FlexCarousel.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
@@ -18,6 +19,7 @@ const links = [
 export default function App() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [textAnimationKey, setTextAnimationKey] = useState(0);
+  const [showProjects, setShowProjects] = useState(false);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -31,7 +33,11 @@ export default function App() {
           start: "top top",
           end: "bottom bottom",
           scrub: 1.15,
-          invalidateOnRefresh: true
+          invalidateOnRefresh: true,
+          onUpdate: self => setShowProjects(current => {
+            const next = self.progress >= 0.84;
+            return current === next ? current : next;
+          })
         }
       });
 
@@ -94,6 +100,20 @@ export default function App() {
           duration: 0.22,
           ease: "power2.out"
         }, 0.54)
+        .to(".merci-about-panel", {
+          autoAlpha: 0,
+          duration: 0.12,
+          ease: "none"
+        }, 0.79)
+        .fromTo(".merci-projects-panel", {
+          autoAlpha: 0,
+          y: 46
+        }, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.2,
+          ease: "power2.out"
+        }, 0.82)
         .fromTo(".merci-about-meta", {
           y: () => Math.min(80, window.innerHeight * 0.09),
           autoAlpha: 0
@@ -231,6 +251,32 @@ export default function App() {
             <div className="merci-about-meta">
               <span>REACT</span><i /> <span>TYPESCRIPT</span><i /> <span>NODE.JS</span><i /> <span>RUST</span><i /> <span>TAURI</span>
             </div>
+          </div>
+        </section>
+        <section className="merci-projects-panel" aria-label="Selected projects">
+          <div className="merci-projects-heading">
+            <p className="merci-projects-kicker">SELECTED WORK <span>— 2024 / 2026</span></p>
+            <h2>Projects<span>.</span></h2>
+            <p className="merci-projects-hint">Drag to explore · Select a card to focus</p>
+          </div>
+          <div className="merci-projects-carousel">
+            {showProjects && <FlexCarousel
+              items={[
+                { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85&auto=format&fit=crop", alt: "Dark streaming interface on a laptop screen", title: "Agasobanuye Free", subtitle: "Streaming platform" },
+                { src: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=85&auto=format&fit=crop", alt: "Audio production studio with mixing equipment", title: "Sonora", subtitle: "Music experience" },
+                { src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85&auto=format&fit=crop", alt: "Gaming setup with a glowing monitor", title: "Slingshot Game", subtitle: "Gesture-controlled game" },
+                { src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&q=85&auto=format&fit=crop", alt: "Mobile application interface displayed on a phone", title: "Nexora", subtitle: "Digital toolkit" },
+                { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1400&q=85&auto=format&fit=crop", alt: "Musician performing with a keyboard", title: "VocalPiano", subtitle: "Voice and piano" }
+              ]}
+              preset="liquid"
+              intro="rise"
+              cardHeight={0.5}
+              gap={12}
+              squeeze={0.2}
+              focusOnClick
+              captions
+              style={{ width: "100%", height: "100%" }}
+            />}
           </div>
         </section>
         <span className="merci-location">RWANDA · AVAILABLE FOR REMOTE COLLABORATION</span>
