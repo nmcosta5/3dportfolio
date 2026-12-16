@@ -119,23 +119,12 @@ function FluidCanvas() {
 }
 
 function App() {
-  const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
   const [theme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  useEffect(() => {
-    let active = true;
-    fetch("https://api.github.com/users/nmcosta5", { headers: { Accept: "application/vnd.github+json" } })
-      .then(response => { if (!response.ok) throw new Error("GitHub profile unavailable"); return response.json(); })
-      .then(user => {
-        if (active) setGithubStats({ repos: Number(user.public_repos || 0), followers: Number(user.followers || 0) });
-      })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
 
   return (
     <main className="app-shell app-ready single-hero-shell">
