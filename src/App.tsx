@@ -112,7 +112,7 @@ export default function App() {
         }, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.2,
+          duration: 0.08,
           ease: "power2.out"
         }, 0.92)
         .fromTo(".merci-about-meta", {
