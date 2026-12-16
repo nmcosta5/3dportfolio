@@ -188,7 +188,7 @@ const FallingText = ({
       }
       draw(accumulator / STEP);
       const settled = pieces.every(piece => piece.released && (piece.body.isSleeping || piece.body.speed < 0.05));
-      if (s.restoreDelay > 0 && settled && !inside && !drag) {
+      if (s.restoreDelay > 0 && settled && !drag) {
         quietSince ??= now;
         if (now - quietSince > s.restoreDelay * 1000) {
           restore();
