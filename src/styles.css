@@ -312,3 +312,33 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
   text-align:center;
 }
 .merci-about-role .fold-text-visual{display:inline}
+
+
+/* Scroll-revealed selected-projects scene and React Bits FlexCarousel. */
+.merci-scroll-track{height:480svh}
+.merci-projects-panel{
+  position:absolute;z-index:13;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(84px,11vh,120px) clamp(18px,6vw,88px) clamp(50px,8vh,84px);
+  visibility:hidden;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 58% at 50% 42%,rgba(29,68,91,.2),transparent 72%);
+}
+.merci-projects-heading{position:relative;z-index:2;text-align:center;pointer-events:none}
+.merci-projects-kicker{margin:0 0 8px;color:rgba(190,216,231,.66);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.2em}
+.merci-projects-kicker span{color:rgba(190,216,231,.38);margin-left:8px}
+.merci-projects-heading h2{margin:0;color:#f5f8fa;font:800 clamp(2.4rem,5.4vw,4.5rem)/.98 'Outfit',sans-serif;letter-spacing:-.065em}
+.merci-projects-heading h2 span{color:#8eb9d2}
+.merci-projects-hint{margin:10px 0 0;color:rgba(221,234,242,.46);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.08em}
+.merci-projects-carousel{position:relative;width:100%;height:clamp(340px,58vh,560px);margin:clamp(12px,2vh,24px) auto 0;pointer-events:auto}
+.merci-projects-carousel .flex-carousel{border-radius:22px}
+@media(max-width:680px){
+ .merci-scroll-track{height:440svh}
+ .merci-projects-panel{padding:100px 12px 54px}
+ .merci-projects-heading h2{font-size:clamp(2.35rem,11vw,3.6rem)}
+ .merci-projects-carousel{height:clamp(330px,55vh,470px);margin-top:12px}
+ .merci-projects-hint{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .merci-scroll-track{height:auto}
+ .merci-projects-panel{position:relative;inset:auto;visibility:visible;opacity:1;padding:70px 14px}
+}
