@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lanyard from "./components/Lanyard.jsx";
 import ParticleText from "./components/ParticleText.jsx";
 import FallingText from "./components/FallingText.jsx";
+import CurvedLoop from "./components/CurvedLoop.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
@@ -184,7 +185,25 @@ export default function App() {
                 glow={false}
               />
             </div>
-            <div className="merci-about-role" aria-label="Software Developer">Software Developer</div>
+            <div className="merci-about-role" aria-label="Software Developer">
+              <CurvedLoop
+                marqueeText="Software Developer ✦"
+                shape="arc"
+                speed={2}
+                curveAmount={400}
+                direction="left"
+                fontSize={96}
+                fontWeight={700}
+                letterSpacing={0}
+                separator=""
+                outline={false}
+                scrollBoost={0}
+                edgeFade={0}
+                interactive
+                pauseOnHover={false}
+                color="#eaf1f5"
+              />
+            </div>
             <div className="merci-about-copy-wrap">
               <FallingText
                 text="I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools."
