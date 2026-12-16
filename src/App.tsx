@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lanyard from "./components/Lanyard.jsx";
 import ParticleText from "./components/ParticleText.jsx";
-import TechText from "./components/TechText.jsx";
+import FallingText from "./components/FallingText.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
@@ -185,27 +185,23 @@ export default function App() {
               />
             </div>
             <div className="merci-about-role">
-              <TechText
-                key={`tech-${textAnimationKey}`}
+              <FallingText
                 text="Software Developer"
-                fontFamily="Outfit, sans-serif"
-                fontWeight={600}
-                fontSize={42}
-                color="#dce8ef"
+                highlightWords={["Software", "Developer"]}
+                trigger="hover"
+                split="letters"
+                fontSize="clamp(1.7rem, 4.2vw, 3.2rem)"
+                gravity={1}
+                bounciness={0.18}
+                scatter={0.42}
+                stagger={0.025}
+                order="sequence"
+                draggable
+                cursorPush={0.42}
+                restoreDelay={2}
                 accentColor="#8eb9d2"
-                reveal="letter"
-                dashLength={4}
-                dashGap={2}
-                specks={12}
-                intro="assemble"
-                introDuration={2.1}
-                clickKick
-                guides={false}
-                labels={false}
-                draggable={false}
-                sweep
-                speed={0.58}
-                selection={false}
+                theme="dark"
+                backgroundColor="transparent"
               />
             </div>
             <p className="merci-about-copy">
