@@ -263,3 +263,11 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 
 /* Preserve the requested title casing instead of React Bits' default uppercase. */
 .merci-about-role .curved-loop-svg{text-transform:none}
+
+/* Slightly lift the curved role title so it clears the description. */
+.merci-about-role .curved-loop-jacket{
+  transform:translateY(-22px);
+}
+@media(max-width:680px){
+  .merci-about-role .curved-loop-jacket{transform:translateY(-12px)}
+}
