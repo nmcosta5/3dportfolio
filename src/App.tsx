@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, Github } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,6 +16,7 @@ const links = [
 
 export default function App() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [textAnimationKey, setTextAnimationKey] = useState(0);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -34,6 +35,7 @@ export default function App() {
       });
 
       timeline
+        .call(() => setTextAnimationKey(value => value + 1), [], 0.57)
         // Clear the card out of the text area first. The copy only appears
         // once the card has travelled beyond the top edge of the viewport.
         .to(".merci-lanyard-stage", {
@@ -193,7 +195,7 @@ export default function App() {
                 guides={false}
                 labels={false}
                 draggable={false}
-                sweep={false}
+                sweep\n                speed={0.58}
                 selection={false}
               />
             </div>
