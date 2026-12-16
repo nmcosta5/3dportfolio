@@ -593,11 +593,11 @@ function App() {
             orientation="portrait"
             finish="glossy"
             cornerRadius={0.28}
-            size={0.9}
+            size={0.64}
             anchor="center"
-            strapLength={0.48}
+            strapLength={0.38}
             strapColor="#263b32"
-            strapWidth={0.68}
+            strapWidth={0.58}
             metal="silver"
             gravity={1}
             damping={0.58}
