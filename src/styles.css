@@ -2293,3 +2293,25 @@ img,canvas,svg{max-width:100%}
   .assistant-response-content .profile-lanyard-frame .lanyard{height:400px}
   .assistant-response-content .profile-lanyard-hint{font-size:6px}
 }
+
+
+/* Hero profile lanyard: tactile identity card replaces the Memoji avatar. */
+.hero-lanyard-frame{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  width:min(100%,330px);height:clamp(300px,34vw,370px);margin:7px auto 5px;overflow:hidden;
+  border:1px solid rgba(196,207,198,.48);border-radius:26px;
+  background:radial-gradient(ellipse at 50% 42%,rgba(224,233,225,.72),rgba(246,249,245,.56) 58%,rgba(255,255,255,.22)),rgba(255,255,255,.24);
+  box-shadow:0 18px 48px rgba(38,54,43,.075),inset 0 1px rgba(255,255,255,.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.hero-lanyard-frame>.lanyard{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero-lanyard-label,.hero-lanyard-hint{position:absolute;z-index:2;left:16px;right:16px;pointer-events:none;color:#7f8e82;font:8px var(--mono);letter-spacing:.14em}
+.hero-lanyard-label{top:15px;display:flex;align-items:center;gap:8px}
+.hero-lanyard-label i{width:5px;height:5px;border-radius:50%;background:#7f9c83;box-shadow:0 0 0 4px rgba(127,156,131,.13)}
+.hero-lanyard-hint{bottom:13px;text-align:center;font-size:7px;letter-spacing:.16em;color:#8c998f}
+.hero-lanyard-hint span{padding:0 7px;color:#b5c4b5}
+:root[data-theme="dark"] .hero-lanyard-frame{border-color:rgba(91,116,96,.55);background:radial-gradient(ellipse at 50% 42%,rgba(57,79,61,.8),rgba(34,49,38,.9) 62%,rgba(27,38,31,.96));box-shadow:inset 0 1px rgba(255,255,255,.06),0 18px 48px rgba(0,0,0,.2)}
+:root[data-theme="dark"] .hero-lanyard-label,:root[data-theme="dark"] .hero-lanyard-hint{color:#afc0b0}
+@media(max-width:640px){.hero-lanyard-frame{width:min(270px,88vw);height:clamp(265px,76vw,310px);margin:5px auto 3px;border-radius:22px}.hero-lanyard-label{top:12px;left:13px;font-size:7px}.hero-lanyard-hint{bottom:11px;font-size:6px}}
+@media(max-width:380px){.hero-lanyard-frame{width:min(245px,86vw);height:258px}}
+@media(max-height:700px) and (min-width:641px){.hero-lanyard-frame{height:clamp(245px,39vh,295px);width:275px}}
