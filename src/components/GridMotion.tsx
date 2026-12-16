@@ -30,7 +30,8 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 function renderTile(item: GridItem, index: number) {
   if (isValidElement(item)) return <div className="grid-motion__tile" key={index}>{item}</div>;
   if (typeof item === "object" && item !== null && "src" in item) {
-    return <div className="grid-motion__tile" key={index}><img src={item.src} alt={item.alt ?? ""} draggable={false} /></div>;
+    const image = item as { src: string; alt?: string };
+    return <div className="grid-motion__tile" key={index}><img src={image.src} alt={image.alt ?? ""} draggable={false} /></div>;
   }
   const value = String(item ?? "").trim();
   if (IMAGE.test(value)) return <div className="grid-motion__tile" key={index}><img src={value} alt="" draggable={false} /></div>;
