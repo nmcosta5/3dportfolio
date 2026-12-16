@@ -1,817 +1,211 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import ParticleText from "./components/ParticleText";
-import GlassSurface from "./components/GlassSurface";
-import Lanyard from "./components/Lanyard";
-import { ArrowUpRight, ArrowUp, Sparkles, Github, Globe2, MessageCircle, ChevronRight, Sun, Moon, Download, RotateCcw, Copy, Check } from "lucide-react";
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-type Section = "Me" | "Projects" | "Skills" | "Fun" | "Contact";
-type Message = { question: string; answer: string };
-
-function renderInlineMarkdown(value: string, prefix: string): React.ReactNode[] {
-  const pattern = /(!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\))|(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))|(\x60[^\x60\n]+\x60)|(\*\*[^*\n]+\*\*)|(\*(?!\*)[^*\n]+\*(?!\*))|(~~[^~\n]+~~)|(https?:\/\/[^\s<]+)/g;
-  const nodes: React.ReactNode[] = [];
-  let last = 0;
-  let match: RegExpExecArray | null;
-  while ((match = pattern.exec(value))) {
-    if (match.index > last) nodes.push(value.slice(last, match.index));
-    const token = match[0];
-    if (match[1]) {
-      nodes.push(<span className="answer-inline-image" key={prefix + match.index}><a href={match[3]} target="_blank" rel="noreferrer"><img src={match[3]} alt={match[2] || "Shared image"} loading="lazy" referrerPolicy="no-referrer"/></a></span>);
-    } else if (match[4]) {
-      nodes.push(<a className="answer-link-button" key={prefix + match.index} href={match[6]} target="_blank" rel="noreferrer"><span>{match[5]}</span><ArrowUpRight size={14}/></a>);
-    } else if (token.startsWith(String.fromCharCode(96))) {
-      nodes.push(<code className="answer-inline-code" key={prefix + match.index}>{token.slice(1, -1)}</code>);
-    } else if (token.startsWith("**")) {
-      nodes.push(<strong className="answer-strong" key={prefix + match.index}>{token.slice(2, -2)}</strong>);
-    } else if (token.startsWith("*")) {
-      nodes.push(<em className="answer-em" key={prefix + match.index}>{token.slice(1, -1)}</em>);
-    } else if (token.startsWith("~~")) {
-      nodes.push(<del key={prefix + match.index}>{token.slice(2, -2)}</del>);
-    } else {
-      const cleanUrl = token.replace(/[),.!?]+$/, "");
-      const trailing = token.slice(cleanUrl.length);
-      nodes.push(<a className="answer-plain-link" key={prefix + match.index} href={cleanUrl} target="_blank" rel="noreferrer">{cleanUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>);
-      if (trailing) nodes.push(trailing);
-    }
-    last = pattern.lastIndex;
-  }
-  if (last < value.length) nodes.push(value.slice(last));
-  return nodes;
+:root{
+  font-family:'DM Sans',sans-serif;color-scheme:light;
+  --bg:#f5f6f3;--surface:rgba(255,255,255,.72);--surface-strong:#fff;
+  --text:#171a18;--muted:#737a74;--soft:#a0a7a0;--line:rgba(31,43,34,.09);
+  --accent:#486a50;--accent-strong:#294b34;--accent-soft:rgba(72,106,80,.09);
+  --shadow:0 22px 70px rgba(28,42,31,.07);--hero-particle-highlight:#789c7e;
+  --hero-role-base:#727b73;--hero-caption-base:#7c857d;
+  --nav-bg:rgba(247,249,246,.72);--code-bg:#171d19;
+  font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
 }
-
-function AnswerBody({ text }: { text: string }) {
-  const lines = text.replace(/\\\*/g, "*").replace(/\r\n?/g, "\n").trim().split("\n");
-  const blocks: React.ReactNode[] = [];
-  const fence = String.fromCharCode(96).repeat(3);
-  let index = 0;
-
-  while (index < lines.length) {
-    const line = lines[index];
-    if (!line.trim()) { index++; continue; }
-
-    if (line.startsWith(fence)) {
-      const language = line.slice(3).trim() || "CODE";
-      index++;
-      const codeLines: string[] = [];
-      while (index < lines.length && !lines[index].startsWith(fence)) { codeLines.push(lines[index]); index++; }
-      if (index < lines.length) index++;
-      blocks.push(<div className="answer-code-block" key={"code-" + index}><div className="answer-code-label"><span/>{language.toUpperCase()}</div><pre><code>{codeLines.join("\n")}</code></pre></div>);
-      continue;
-    }
-
-    const heading = line.match(/^(#{1,4})\s+(.+)$/);
-    if (heading) {
-      const content = renderInlineMarkdown(heading[2], "heading-" + index);
-      const level = heading[1].length;
-      if (level <= 2) blocks.push(<h2 className="answer-heading" key={"heading-" + index}>{content}</h2>);
-      else blocks.push(<h3 className="answer-subheading" key={"heading-" + index}>{content}</h3>);
-      index++;
-      continue;
-    }
-
-    if (/^(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
-      blocks.push(<hr className="answer-divider" key={"rule-" + index}/>);
-      index++;
-      continue;
-    }
-
-    if (/^\s*>/.test(line)) {
-      const quote: string[] = [];
-      while (index < lines.length && /^\s*>/.test(lines[index])) { quote.push(lines[index].replace(/^\s*>\s?/, "")); index++; }
-      blocks.push(<blockquote className="answer-blockquote" key={"quote-" + index}><p>{renderInlineMarkdown(quote.join(" "), "quote-" + index)}</p></blockquote>);
-      continue;
-    }
-
-    const listStart = line.match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
-    if (listStart) {
-      const ordered = /^\d/.test(listStart[1]);
-      const items: string[] = [];
-      while (index < lines.length) {
-        const item = lines[index].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
-        if (!item || /^\d/.test(item[1]) !== ordered) break;
-        items.push(item[2]);
-        index++;
-      }
-      const ListTag = ordered ? "ol" : "ul";
-      blocks.push(<ListTag className="answer-list" key={"list-" + index}>{items.map((item, itemIndex) => <li key={itemIndex}>{renderInlineMarkdown(item, "list-" + index + "-" + itemIndex)}</li>)}</ListTag>);
-      continue;
-    }
-
-    if (index + 1 < lines.length && line.includes("|") && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[index + 1])) {
-      const cells = (row: string) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
-      const headers = cells(line);
-      index += 2;
-      const rows: string[][] = [];
-      while (index < lines.length && lines[index].includes("|") && lines[index].trim()) { rows.push(cells(lines[index])); index++; }
-      blocks.push(<div className="answer-table-wrap" key={"table-" + index}><table className="answer-table"><thead><tr>{headers.map((cell, i) => <th key={i}>{renderInlineMarkdown(cell, "th-" + i)}</th>)}</tr></thead><tbody>{rows.map((row, r) => <tr key={r}>{headers.map((_, c) => <td key={c}>{renderInlineMarkdown(row[c] || "—", "td-" + r + "-" + c)}</td>)}</tr>)}</tbody></table></div>);
-      continue;
-    }
-
-    const paragraph: string[] = [line];
-    index++;
-    while (index < lines.length && lines[index].trim() &&
-      !lines[index].startsWith(fence) &&
-      !/^#{1,4}\s+/.test(lines[index]) &&
-      !/^(?:---+|\*\*\*+|___+)\s*$/.test(lines[index]) &&
-      !/^\s*>/.test(lines[index]) &&
-      !/^\s*(?:[-*+]|\d+[.)])\s+/.test(lines[index])) {
-      paragraph.push(lines[index]);
-      index++;
-    }
-    const imageOnly = paragraph.length === 1 && paragraph[0].match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
-    if (imageOnly) blocks.push(<figure className="answer-image" key={"image-" + index}><a href={imageOnly[2]} target="_blank" rel="noreferrer"><img src={imageOnly[2]} alt={imageOnly[1] || "Shared image"} loading="lazy" referrerPolicy="no-referrer"/></a>{imageOnly[1] && <figcaption>{imageOnly[1]}</figcaption>}</figure>);
-    else blocks.push(<p key={"paragraph-" + index}>{renderInlineMarkdown(paragraph.join(" "), "paragraph-" + index)}</p>);
-  }
-
-  return <div className="answer-copy">{blocks}</div>;
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#101310;--surface:rgba(27,32,28,.76);--surface-strong:#1b211c;
+  --text:#edf1ec;--muted:#a0aaa1;--soft:#778178;--line:rgba(225,239,226,.1);
+  --accent:#a2c3a5;--accent-strong:#c5ddc7;--accent-soft:rgba(150,190,155,.1);
+  --shadow:0 22px 70px rgba(0,0,0,.25);--hero-particle-highlight:#b4d7b7;
+  --hero-role-base:#b2bcb3;--hero-caption-base:#9ca79d;
+  --nav-bg:rgba(26,32,27,.78);--code-bg:#090d0a;
 }
-
-type AssistantResponseProps = {
-  avatar: string;
-  children: React.ReactNode;
-  streaming?: boolean;
-  copied?: boolean;
-  onCopy?: () => void;
-};
-
-function AssistantResponse({ avatar, children, streaming = false, copied = false, onCopy }: AssistantResponseProps) {
-  return <article className={streaming ? "assistant-response is-streaming" : "assistant-response"} aria-live={streaming ? "polite" : undefined}>
-    <header className="assistant-response-header">
-      <div className="assistant-response-avatar"><img src={avatar} alt=""/></div>
-      <div className="assistant-response-identity"><strong>Merci’s AI assistant</strong><span>PERSONAL PORTFOLIO ASSISTANT</span></div>
-      <div className="assistant-response-tools">
-        <span className={streaming ? "response-status is-streaming" : "response-status"}><i/>{streaming ? "WRITING" : "ANSWER"}</span>
-        {!streaming && onCopy && <button type="button" className="response-copy-button" onClick={onCopy} aria-label={copied ? "Response copied" : "Copy response"} title={copied ? "Copied" : "Copy response"}>{copied ? <Check size={14}/> : <Copy size={14}/>}<span>{copied ? "Copied" : "Copy"}</span></button>}
-      </div>
-    </header>
-    <div className="assistant-response-content">{children}</div>
-    {streaming && <div className="assistant-response-footer"><span className="response-writing-dots"><i/><i/><i/></span>Generating a response</div>}
-  </article>;
+*{box-sizing:border-box}
+html{min-width:320px;min-height:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-width:320px;min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .35s,color .35s}
+button,input,a{font:inherit}
+button{color:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:rgba(104,145,110,.22);color:var(--text)}
+.app-shell{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:26px 28px 130px;background:radial-gradient(ellipse at 50% 7%,rgba(121,157,126,.10),transparent 36%),var(--bg)}
+.fluid-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42}
+.topbar{position:relative;z-index:5;display:flex;justify-content:flex-end;max-width:1440px;margin:0 auto}
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.theme-toggle,.about-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .25s,border-color .25s,color .25s,background .25s;text-decoration:none}
+.theme-toggle{cursor:pointer}.theme-toggle:hover,.about-mark:hover{transform:translateY(-2px);border-color:rgba(91,130,96,.35);color:var(--accent-strong)}
+.main-stage{position:relative;z-index:1;width:min(1180px,100%);margin:0 auto}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(30px,5vh,62px) 0 28px}
+.availability,.projects-eyebrow,.profile-eyebrow,.challenge-label,.user-message-label,.hero-lanyard-label,.profile-lanyard-label{display:inline-flex;align-items:center;gap:9px;font:500 10px 'DM Mono',monospace;letter-spacing:.14em;color:var(--muted)}
+.availability{padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.availability-dot,.live-project-status i,.project-live-pill i,.projects-endnote i,.profile-eyebrow span,.projects-eyebrow i,.profile-lanyard-label i,.hero-lanyard-label i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#7caa81;box-shadow:0 0 0 4px rgba(124,170,129,.12)}
+.hero-title{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,18px);margin:25px 0 0;max-width:100%;font:800 clamp(2.8rem,8vw,6.2rem)/1.03 'Manrope',sans-serif;letter-spacing:-.075em;color:var(--text)}
+.hero-brand-mark{width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px);object-fit:contain;opacity:.86}
+.hero-particle-text{display:inline-flex;min-width:0}.hero-particle-text canvas,.hero-role-particle canvas,.hero-caption-particle canvas{max-width:100%}
+.wave{font-size:clamp(1.6rem,3vw,2.7rem);align-self:center;transform-origin:70% 75%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,25%{transform:rotate(16deg)}18%,32%{transform:rotate(-8deg)}}
+.role-title{margin:13px 0 0;color:var(--hero-role-base);font-size:15px;letter-spacing:.02em}
+.hero-role-particle{display:inline-flex;min-height:28px;align-items:center}
+.hero-lanyard-frame{position:relative;width:min(760px,100%);height:clamp(360px,48vw,510px);max-height:560px;margin:4px auto 0;display:flex;align-items:center;justify-content:center;overflow:visible;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.hero-lanyard-frame .lanyard{width:100%;height:100%;overflow:visible}
+.hero-lanyard-frame .lanyard-canvas{overflow:visible}
+.hero-lanyard-label,.profile-lanyard-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2}
+.hero-lanyard-hint,.profile-lanyard-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--soft);font:10px 'DM Mono',monospace;letter-spacing:.13em}
+.hero-lanyard-hint span,.profile-lanyard-hint span{padding:0 7px;color:var(--accent)}
+.hero-caption{margin:18px 0 0;max-width:520px;color:var(--hero-caption-base);font-size:13px;line-height:1.8}
+.hero-caption-particle{display:inline-flex;justify-content:center}
+.cv-download{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--text);font-size:12px;font-weight:600;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.cv-download:hover{transform:translateY(-2px);border-color:rgba(91,130,96,.35);background:var(--surface-strong)}
+.cv-download span{padding:3px 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font:9px 'DM Mono',monospace}
+.profile-stats{display:flex;align-items:center;gap:17px;margin-top:18px;color:var(--soft);font:9px 'DM Mono',monospace;letter-spacing:.08em}
+.profile-stats b{color:var(--text);font-size:12px}.profile-stats i{width:3px;height:3px;border-radius:50%;background:var(--soft)}
+.conversation{width:min(760px,100%);margin:18px auto 0;padding:23px 25px 21px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.conversation-heading{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:var(--muted);font:500 10px 'DM Mono',monospace;letter-spacing:.13em}
+.conversation-heading>i{height:1px;flex:1;background:var(--line)}
+.sparkle{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.intro-answer{display:flex;gap:12px;align-items:flex-start;padding:16px 17px;border:1px solid var(--line);border-radius:16px;background:var(--surface-strong);color:var(--muted);font-size:13px;line-height:1.8}
+.intro-answer p{margin:0}.answer-dot{flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--accent)}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.suggestions button,.chat-tools button{padding:9px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;transition:all .2s}
+.suggestions button:hover,.chat-tools button:hover{border-color:rgba(91,130,96,.4);background:var(--accent-soft);color:var(--accent-strong);transform:translateY(-1px)}
+.ask-form{display:flex;align-items:center;gap:10px;margin-top:17px;padding:6px 7px 6px 16px;border:1px solid var(--line);border-radius:15px;background:var(--surface-strong);transition:border-color .2s,box-shadow .2s}
+.ask-form:focus-within{border-color:rgba(91,130,96,.48);box-shadow:0 0 0 4px var(--accent-soft)}
+.ask-form input{flex:1;min-width:0;border:0;outline:0!important;background:transparent;color:var(--text);font-size:13px}
+.ask-form input::placeholder{color:var(--soft)}
+.ask-form>button{display:grid;place-items:center;flex:none;width:38px;height:38px;border:0;border-radius:11px;background:var(--accent-strong);color:#fff;cursor:pointer;transition:transform .2s,opacity .2s}
+:root[data-theme="dark"] .ask-form>button{color:#172019}
+.ask-form>button:hover:not(:disabled){transform:translateY(-2px)}
+.ask-form>button:disabled{opacity:.38;cursor:not-allowed}
+.chat-tools{display:flex;justify-content:flex-end;min-height:22px;margin-top:7px}.chat-tools button{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:0;font-size:10px}
+.input-note{margin-top:8px;color:var(--soft);font:9px 'DM Mono',monospace;letter-spacing:.055em;text-align:center}.input-note span{padding:0 4px}
+.response-start-anchor{height:1px;scroll-margin-top:24px}
+.response-thread{display:grid;gap:12px;margin:14px 0}
+.user-message{justify-self:end;max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:15px 15px 4px 15px;background:var(--accent-soft)}
+.user-message-label{font-size:8px;color:var(--accent)}.user-message p{margin:5px 0 0;font-size:13px;line-height:1.6}
+.assistant-response{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface-strong)}
+.assistant-response-header{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.assistant-response-avatar{display:grid;place-items:center;width:31px;height:31px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft)}
+.assistant-response-avatar img{width:75%;height:75%;object-fit:contain}
+.assistant-response-identity{display:grid;gap:3px}.assistant-response-identity strong{font-size:11px}.assistant-response-identity>span{color:var(--soft);font:8px 'DM Mono',monospace;letter-spacing:.08em}
+.assistant-response-tools{display:flex;align-items:center;gap:12px;margin-left:auto}
+.response-status{display:flex;align-items:center;gap:6px;color:var(--soft);font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.response-status i{width:5px;height:5px;border-radius:50%;background:#82aa85}
+.response-copy-button{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer}
+.assistant-response-content{padding:18px 20px;color:var(--muted);font-size:13px;line-height:1.8}
+.assistant-response-footer{display:flex;align-items:center;gap:9px;padding:0 20px 15px;color:var(--soft);font-size:10px}
+.answer-copy p{margin:0 0 13px}.answer-copy p:last-child{margin-bottom:0}
+.answer-heading,.answer-subheading{margin:20px 0 9px;color:var(--text);font-family:'Manrope',sans-serif;line-height:1.3}
+.answer-heading{font-size:20px}.answer-subheading{font-size:15px}
+.answer-list{display:grid;gap:7px;padding-left:20px;margin:10px 0 16px}
+.answer-blockquote{margin:15px 0;padding:10px 14px;border-left:2px solid var(--accent);border-radius:0 10px 10px 0;background:var(--accent-soft)}
+.answer-blockquote p{margin:0}.answer-divider{height:1px;margin:18px 0;border:0;background:var(--line)}
+.answer-inline-code{padding:2px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent-strong);font:11px 'DM Mono',monospace}
+.answer-code-block{overflow:hidden;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--code-bg);color:#dce8dc}
+.answer-code-label{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.1);color:#9aab9b;font:9px 'DM Mono',monospace}
+.answer-code-label span{width:6px;height:6px;border-radius:50%;background:#88b18d}
+.answer-code-block pre{overflow:auto;margin:0;padding:14px;font:11px/1.7 'DM Mono',monospace}
+.answer-link-button,.answer-plain-link{color:var(--accent-strong);text-decoration:none}
+.answer-link-button{display:inline-flex;align-items:center;gap:6px;margin:3px 3px 3px 0;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--accent-soft)}
+.answer-image{margin:14px 0}.answer-image img,.answer-inline-image img{max-width:100%;border-radius:12px}.answer-table-wrap{overflow:auto;margin:14px 0}
+.answer-table{width:100%;border-collapse:collapse;font-size:11px}.answer-table th,.answer-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.thinking-card{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}
+.thinking-dots,.response-writing-dots{display:flex;gap:4px}.thinking-dots i,.response-writing-dots i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 1s ease-in-out infinite}.thinking-dots i:nth-child(2),.response-writing-dots i:nth-child(2){animation-delay:.15s}.thinking-dots i:nth-child(3),.response-writing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.typing-caret{color:var(--accent);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.profile-answer{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:25px;align-items:center}
+.profile-lanyard-frame{position:relative;min-height:390px;display:flex;align-items:center;justify-content:center;overflow:visible;border:0;background:transparent}
+.profile-lanyard-frame .lanyard{height:370px;overflow:visible}
+.profile-lanyard-label{top:0}
+.profile-copy{min-width:0}.profile-eyebrow{gap:8px}.profile-greeting{margin-top:12px;color:var(--muted);font-size:14px}
+.profile-copy h2{margin:2px 0 4px;color:var(--text);font:800 clamp(25px,4vw,38px)/1.15 'Manrope',sans-serif;letter-spacing:-.055em}
+.profile-meta{display:flex;align-items:center;gap:9px;margin:0;color:var(--soft);font-size:11px}.profile-meta i{width:3px;height:3px;border-radius:50%;background:var(--soft)}
+.profile-bio{margin-top:17px}.profile-bio p{margin:0 0 10px;font-size:12px;line-height:1.8}.profile-bio strong{color:var(--text)}
+.profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:17px}
+.profile-facts>div{display:grid;gap:4px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.profile-facts span{color:var(--soft);font:8px 'DM Mono',monospace;letter-spacing:.1em}.profile-facts strong{color:var(--text);font-size:11px}.profile-facts small{color:var(--muted);font-size:9px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.profile-tags span{padding:6px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-strong);font-size:9px}
+.interactive-skills{padding:4px 0 8px}.skills-showcase-heading{text-align:center;padding:14px 0 22px}
+.skills-showcase-heading>span{color:var(--accent);font:10px 'DM Mono',monospace;letter-spacing:.15em}
+.skills-showcase-heading h2{margin:8px 0;color:var(--text);font:750 clamp(25px,4vw,38px) 'Manrope',sans-serif;letter-spacing:-.05em}
+.skills-showcase-heading p{margin:0;color:var(--muted);font-size:12px}
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill-group{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.skill-group h3{margin:0 0 12px;color:var(--text);font-size:12px}
+.skill-group>div{display:flex;flex-wrap:wrap;gap:7px}
+.skill-group button{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-strong);color:var(--muted);font-size:10px;cursor:pointer;transition:all .2s}
+.skill-group button:hover{border-color:rgba(91,130,96,.4);background:var(--accent-soft);color:var(--accent-strong);transform:translateY(-2px)}
+.skills-footnote{margin:15px 0 0;color:var(--soft);font-size:10px;text-align:center}
+.challenge-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface-strong)}
+.challenge-label{color:var(--accent);font-size:9px}.challenge-card p{margin:10px 0 14px;color:var(--text);font-size:14px;line-height:1.65}
+.challenge-card button,.contact-quick>button{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer}
+.contact-quick,.contact-links{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.contact-quick>a,.contact-links>a{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-strong);color:var(--muted);font-size:11px;text-decoration:none;transition:all .2s}
+.contact-quick>a:hover,.contact-links>a:hover{border-color:rgba(91,130,96,.4);color:var(--accent-strong);transform:translateY(-2px)}
+.contact-quick .contact-whatsapp{flex:1;min-width:190px;justify-content:flex-start;background:var(--accent-soft);color:var(--accent-strong)}
+.contact-whatsapp span{display:grid;gap:2px;flex:1}.contact-whatsapp strong{font-size:11px}.contact-whatsapp small{font-size:9px;opacity:.75}
+.projects-page{padding:clamp(40px,7vh,78px) 0 35px}
+.projects-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:32px}
+.projects-eyebrow{color:var(--muted)}.projects-eyebrow b{color:var(--accent)}
+.projects-intro h2{margin:15px 0 7px;font:800 clamp(36px,6vw,64px)/1.05 'Manrope',sans-serif;letter-spacing:-.065em}
+.projects-intro h2 em{color:var(--accent);font-style:normal}
+.projects-intro p{margin:0;color:var(--muted);font-size:13px}
+.projects-total{display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.projects-total strong{color:var(--text);font:700 28px 'Manrope',sans-serif}.projects-total span{color:var(--soft);font:8px/1.5 'DM Mono',monospace;letter-spacing:.1em}
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.live-project-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 12px 38px rgba(30,44,33,.035);transition:transform .3s,border-color .3s,box-shadow .3s}
+.live-project-card:hover{transform:translateY(-4px);border-color:rgba(91,130,96,.25);box-shadow:var(--shadow)}
+.project-preview{position:relative;overflow:hidden;padding:10px;background:var(--accent-soft)}
+.project-browserbar{display:flex;align-items:center;gap:10px;height:30px;padding:0 9px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:var(--surface-strong)}
+.project-browser-dots{display:flex;gap:4px}.project-browser-dots i{width:5px;height:5px;border-radius:50%;background:#a5ada5}
+.project-domain{overflow:hidden;flex:1;color:var(--soft);font:8px 'DM Mono',monospace;text-overflow:ellipsis;white-space:nowrap}
+.project-live-pill{display:flex;align-items:center;gap:5px;color:var(--accent);font:8px 'DM Mono',monospace}
+.project-live-pill i{width:5px;height:5px;box-shadow:none}
+.project-iframe-window{height:clamp(170px,22vw,245px);overflow:hidden;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--surface-strong)}
+.project-iframe-window iframe{display:block;width:100%;height:100%;border:0;background:white}
+.project-preview-link{position:absolute;right:19px;bottom:19px;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-strong);color:var(--text);font:9px 'DM Mono',monospace;text-decoration:none;opacity:0;transform:translateY(5px);transition:all .2s}
+.live-project-card:hover .project-preview-link,.project-preview-link:focus-visible{opacity:1;transform:none}
+.project-index{position:absolute;top:18px;left:19px;color:var(--soft);font:9px 'DM Mono',monospace}
+.live-project-info{padding:16px 18px 18px}
+.live-project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font:9px 'DM Mono',monospace}
+.live-project-status{display:flex;align-items:center;gap:6px;color:var(--accent)}.live-project-status i{width:5px;height:5px;box-shadow:none}
+.live-project-info h3{margin:10px 0 5px;color:var(--text);font:700 18px 'Manrope',sans-serif;letter-spacing:-.03em}
+.live-project-info p{min-height:38px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.live-project-cta{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:var(--accent-strong);font-size:10px;font-weight:700;text-decoration:none}
+.projects-endnote{display:flex;justify-content:space-between;gap:15px;margin-top:22px;color:var(--soft);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.projects-endnote span:last-child{display:flex;align-items:center;gap:8px}.projects-endnote i{width:5px;height:5px}
+.section-nav-glass{position:fixed!important;z-index:20!important;left:50%!important;bottom:max(20px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(620px,calc(100vw - 28px))!important;height:74px!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:24px!important;background:var(--nav-bg)!important;box-shadow:0 18px 55px rgba(22,34,25,.16),inset 0 1px rgba(255,255,255,.55)!important;backdrop-filter:blur(24px) saturate(1.5)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5)!important}
+.section-nav-glass .glass-surface__content{width:100%;height:100%;padding:6px!important}
+.section-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;width:100%;height:100%;gap:5px}
+.section-nav .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border:1px solid transparent;border-radius:17px;background:transparent;color:var(--muted);cursor:pointer;transition:background .22s,color .22s,transform .22s,border-color .22s}
+.section-nav .nav-item:hover{background:var(--accent-soft);color:var(--accent-strong);transform:translateY(-1px)}
+.section-nav .nav-item.active{border-color:rgba(100,139,105,.15);background:var(--surface-strong);color:var(--accent-strong);box-shadow:0 5px 18px rgba(34,54,38,.08),inset 0 1px rgba(255,255,255,.75)}
+.nav-icon{display:grid;place-items:center;width:27px;height:25px}.nav-icon svg{width:17px;height:17px}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:.01em}
+.bottom-footer{display:flex;justify-content:space-between;gap:16px;width:min(1180px,100%);margin:26px auto 0;padding:0 3px;color:var(--soft);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.loader{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:1500px){.app-shell{padding-top:34px}.hero{padding-top:62px}.main-stage{width:min(1260px,100%)}}
+@media(max-width:760px){
+ .app-shell{padding:17px 16px 112px}.hero{padding-top:34px}.hero-title{gap:7px;letter-spacing:-.07em}.hero-lanyard-frame{height:clamp(340px,82vw,470px);width:min(600px,110%)}
+ .conversation{padding:18px 15px;border-radius:19px}.profile-answer{grid-template-columns:1fr;gap:14px}.profile-lanyard-frame{min-height:340px}.profile-lanyard-frame .lanyard{height:330px}
+ .profile-copy{padding:0 2px}.projects-page{padding-top:40px}.projects-grid{gap:12px}.projects-intro{margin-bottom:23px}
+ .section-nav-glass{height:68px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;border-radius:20px!important}
+ .bottom-footer{padding-bottom:8px;font-size:8px}
 }
-
-function isPersonalQuestion(question: string) {
-  return /(?:about yourself|about you|about merci|about nzabana|who are you|who is merci|who is nzabana|introduce yourself|your (?:bio|biography|profile|background|story|education|interests)|tell me about (?:yourself|you|merci|nzabana)|where are you from|what (?:are you )?studying|what do you study|which college|where do you study|rp tumba|rwanda polytechnic|show (?:me )?(?:your )?(?:photo|picture)|your photo)/i.test(question);
+@media(max-width:540px){
+ .app-shell{padding-inline:12px}.hero{padding-top:28px}.availability{font-size:8px;padding:8px 11px}
+ .hero-title{font-size:clamp(2.25rem,10vw,3.6rem);gap:5px}.hero-brand-mark{width:27px;height:27px}.wave{font-size:1.45rem}
+ .role-title{font-size:13px}.hero-lanyard-frame{height:390px;width:calc(100% + 20px);margin-top:0}
+ .hero-lanyard-label{top:9px;font-size:8px}.hero-lanyard-hint{font-size:8px;bottom:0}
+ .hero-caption{max-width:330px;margin-top:13px;font-size:11px}.cv-download{margin-top:15px}
+ .conversation{margin-top:17px;padding:15px 12px}.conversation-heading{font-size:9px}
+ .suggestions{gap:6px}.suggestions button{font-size:10px;padding:8px 10px}
+ .assistant-response-content{padding:14px 12px;font-size:12px}.assistant-response-header{padding:11px 12px}
+ .profile-facts{gap:7px}.profile-facts>div{padding:9px}.profile-facts strong{font-size:10px}
+ .skill-groups,.projects-grid{grid-template-columns:1fr}.projects-intro{align-items:flex-start}.projects-intro h2{font-size:39px}.projects-total{padding:9px 10px}.projects-total strong{font-size:22px}
+ .project-iframe-window{height:220px}.project-preview-link{opacity:1;transform:none}
+ .section-nav-glass{width:calc(100vw - 20px)!important;height:64px!important;border-radius:18px!important}
+ .section-nav-glass .glass-surface__content{padding:5px!important}.section-nav{gap:2px}
+ .section-nav .nav-item{gap:3px;border-radius:13px}.nav-icon{width:23px;height:22px}.nav-icon svg{width:16px;height:16px}.nav-label{font-size:9px}
+ .bottom-footer{flex-direction:column;align-items:center;gap:6px;margin-top:18px;text-align:center}
+ .projects-endnote{font-size:7px}.profile-lanyard-frame{min-height:320px}
 }
-
-function ProfileAnswer() {
-  return <div className="profile-answer">
-    <div className="profile-lanyard-frame">
-      <div className="profile-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
-      <Lanyard
-        frontImage="/IMG-20250726-WA0034.jpg"
-        backImage="/profile-card-back.svg"
-        cardColor="#f8faf8"
-        finish="glossy"
-        cornerRadius={0.28}
-        size={0.58}
-        strapColor="#263b32"
-        metal="silver"
-        gravity={1}
-        damping={0.58}
-        elasticity={0.48}
-        breeze={0.12}
-        interactive
-        intro
-      />
-      <div className="profile-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
-    </div>
-    <div className="profile-copy">
-      <div className="profile-eyebrow"><span/> A LITTLE ABOUT ME</div>
-      <div className="profile-greeting">Hey <span>👋</span></div>
-      <h2>Nzabana Merci</h2>
-      <p className="profile-meta">Software Developer <i/> Rwanda</p>
-      <div className="profile-bio">
-        <p>I am a software developer from <strong>Rwanda</strong>. I graduated from <strong>Giheke TSS in 2026</strong> in Software Development and have since started studying IT at <strong>RP Tumba College</strong>. I enjoy turning ideas into practical digital experiences, solving problems, and creating things people can actually use.</p>
-        <p>My main focus is <strong>full-stack web development</strong>, especially React, TypeScript, JavaScript, and Node.js. I also explore APIs, databases, and modern tools while sharpening my craft through hands-on projects.</p>
-      </div>
-      <div className="profile-facts">
-        <div><span>EDUCATION</span><strong>Software Development</strong><small>Giheke TSS · 2026 graduate</small></div>
-        <div><span>CURRENT STUDY</span><strong>Information Technology</strong><small>RP Tumba College</small></div>
-        <div><span>FOCUS</span><strong>Full-stack web</strong><small>Building useful products</small></div>
-        <div><span>PERSONALITY</span><strong>Curious &amp; disciplined</strong><small>Always learning</small></div>
-      </div>
-      <div className="profile-tags">
-        <span>React &amp; TypeScript</span>
-        <span>Node.js</span>
-        <span>APIs &amp; Databases</span>
-        <span>Gaming &amp; Technology</span>
-      </div>
-    </div>
-  </div>;
-}
-
-const sections: Section[] = ["Me", "Projects", "Skills", "Fun", "Contact"];
-const profile = { name: "Nzabana Merci", github: "https://github.com/nmcosta5", website: "https://nzabana.vercel.app/", whatsapp: "250794041759", whatsappLink: "https://wa.me/250794041759?text=Hello%20Merci%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." };
-const content: Record<Section, { prompt: string; intro: string; suggestions: string[] }> = {
-  Me: { prompt: "Ask me anything about Merci…", intro: "I am Merci — a software developer from Rwanda. I graduated from Giheke TSS in 2026 and have started studying IT at RP Tumba College. I focus on building practical full-stack web experiences and keep learning by shipping projects and solving real problems.", suggestions: ["Tell me about yourself", "Where are you from?", "What do you build?"] },
-  Projects: { prompt: "Ask about my projects…", intro: "I build practical web experiences while learning full-stack development. Ask me about Agasobanuye Free, Sonora Lemon, Spend Wise, and other projects to explore the goals, technologies, and decisions behind them.", suggestions: ["Show me your best projects", "What did you build with React?", "Tell me about Agasobanuye Free"] },
-  Skills: { prompt: "Ask about my technical skills…", intro: "My current toolkit includes JavaScript, TypeScript, React, HTML, CSS, Node.js, REST APIs, Supabase, MySQL, MongoDB, Git and GitHub. I keep strengthening these skills through coursework and hands-on projects.", suggestions: ["What are your strongest skills?", "Do you know React?", "What are you learning now?"] },
-  Fun: { prompt: "Ask me something fun…", intro: "Outside the code, I'm a curious learner who enjoys gaming, exploring technology, experimenting with ideas and finding better ways to build things.", suggestions: ["What do you do for fun?", "Are you a gamer?", "What inspires you?"] },
-  Contact: { prompt: "Ask how to get in touch…", intro: "Have a project in mind, want to collaborate, or just want to say hello? Send me a message on WhatsApp for a direct conversation, or connect through GitHub.", suggestions: ["Message me on WhatsApp", "Can we collaborate?", "Show me your GitHub"] }
-};
-
-
-function FluidCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let lastTime = 0;
-    const pointer = { x: -1000, y: -1000, lastX: -1000, lastY: -1000, active: false };
-    const particles: Array<{ x: number; y: number; vx: number; vy: number; radius: number; life: number; maxLife: number; hue: number }> = [];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const palette = [138, 154, 168, 188];
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = width + "px";
-      canvas.style.height = height + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const move = (event: PointerEvent) => {
-      // Pointer Events cover mouse, pen, and touch. Touch now paints the same
-      // fluid layer instead of being ignored on phones and tablets.
-      const isTouch = event.pointerType === "touch";
-      pointer.lastX = pointer.x;
-      pointer.lastY = pointer.y;
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
-      const distance = pointer.lastX < 0 ? 0 : Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
-      const step = isTouch ? 20 : 13;
-      const count = pointer.lastX < 0 ? 1 : Math.min(isTouch ? 4 : 5, Math.max(1, Math.floor(distance / step)));
-      for (let i = 0; i < count; i++) {
-        const t = (i + 1) / count;
-        const x = pointer.lastX < 0 ? pointer.x : pointer.lastX + (pointer.x - pointer.lastX) * t;
-        const y = pointer.lastY < 0 ? pointer.y : pointer.lastY + (pointer.y - pointer.lastY) * t;
-        particles.push({
-          x: x + (Math.random() - .5) * (isTouch ? 18 : 10),
-          y: y + (Math.random() - .5) * (isTouch ? 18 : 10),
-          vx: (Math.random() - .5) * (isTouch ? .48 : .65),
-          vy: (Math.random() - .5) * (isTouch ? .48 : .65),
-          radius: (isTouch ? 58 : 48) + Math.random() * (isTouch ? 76 : 62),
-          life: 1,
-          maxLife: isTouch ? 1.6 + Math.random() * .9 : 1.35 + Math.random() * .8,
-          hue: palette[Math.floor(Math.random() * palette.length)]
-        });
-      }
-      if (particles.length > (isTouch ? 72 : 110)) {
-        particles.splice(0, particles.length - (isTouch ? 72 : 110));
-      }
-      // Restart the render loop after pointer input when reduced-motion mode
-      // allowed the idle loop to pause.
-      if (reducedMotion && !frame) frame = requestAnimationFrame(draw);
-    };
-    const leave = () => {
-      pointer.active = false;
-      pointer.lastX = -1000;
-      pointer.lastY = -1000;
-    };
-    const draw = (time: number) => {
-      const delta = Math.min((time - (lastTime || time)) / 16.67, 2);
-      lastTime = time;
-      ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "screen";
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.life -= .0065 * delta / p.maxLife;
-        p.x += p.vx * delta;
-        p.y += p.vy * delta;
-        p.vx *= .986;
-        p.vy *= .986;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
-        const alpha = Math.max(0, p.life) * .48;
-        const radius = p.radius * (1 + (1 - p.life) * .65);
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-        gradient.addColorStop(0, `hsla(${p.hue}, 30%, 34%, ${alpha})`);
-        gradient.addColorStop(.42, `hsla(${p.hue}, 26%, 43%, ${alpha * .82})`);
-        gradient.addColorStop(1, `hsla(${p.hue}, 24%, 62%, 0)`);
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalCompositeOperation = "source-over";
-      if (!reducedMotion || particles.length) frame = requestAnimationFrame(draw);
-      else frame = 0;
-    };
-
-    resize();
-    frame = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointerdown", move, { passive: true });
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerup", leave, { passive: true });
-    window.addEventListener("pointercancel", leave, { passive: true });
-    window.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointerdown", move);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", leave);
-      window.removeEventListener("pointercancel", leave);
-      window.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-  return <canvas ref={canvasRef} className="fluid-canvas" aria-hidden="true" />;
-}
-
-const liveProjects = [
-  {
-    name: "Agasobanuye Free",
-    category: "Entertainment",
-    description: "A Rwandan entertainment destination for discovering movies and local TV content.",
-    url: "https://agasobanuyefree.vercel.app/",
-    domain: "agasobanuyefree.vercel.app"
-  },
-  {
-    name: "3D Portfolio",
-    category: "Portfolio",
-    description: "My personal portfolio, bringing together my work, skills and AI-powered assistant.",
-    url: "https://nzabana.vercel.app/",
-    domain: "nzabana.vercel.app"
-  },
-  {
-    name: "Volt AI",
-    category: "Artificial intelligence",
-    description: "Explore the live Volt AI web application.",
-    url: "https://askvolt.vercel.app/",
-    domain: "askvolt.vercel.app"
-  },
-  {
-    name: "Sonora Lemon",
-    category: "Music",
-    description: "A music-focused web experience with an immersive, modern player interface.",
-    url: "https://sonoralemon.vercel.app/",
-    domain: "sonoralemon.vercel.app"
-  },
-  {
-    name: "MerciHub",
-    category: "Workspace",
-    description: "A connected workspace experience with dashboard and health-monitoring features.",
-    url: "https://mercihub.vercel.app/",
-    domain: "mercihub.vercel.app"
-  },
-  {
-    name: "Vocal Piano",
-    category: "Audio",
-    description: "Explore the live Vocal Piano application and its audio-focused experience.",
-    url: "https://vocalpiano.vercel.app/",
-    domain: "vocalpiano.vercel.app"
-  },
-  {
-    name: "Sobanukirwa AI",
-    category: "Artificial intelligence",
-    description: "Explore the live Sobanukirwa AI application.",
-    url: "https://sobanukirwa.vercel.app/",
-    domain: "sobanukirwa.vercel.app"
-  },
-  {
-    name: "Sobanukirwa AI Project",
-    category: "Artificial intelligence",
-    description: "A separate Sobanukirwa AI build with prompt-led interaction.",
-    url: "https://sobanukirwa-ai-project.vercel.app/",
-    domain: "sobanukirwa-ai-project.vercel.app"
-  },
-  {
-    name: "DukaConnect",
-    category: "E-commerce",
-    description: "An online storefront experience for exploring the DukaConnect project.",
-    url: "https://merciecommerce.vercel.app/",
-    domain: "merciecommerce.vercel.app"
-  }
-];
-
-function ProjectShowcase() {
-  return <section className="projects-page" aria-labelledby="projects-title">
-    <div className="projects-intro">
-      <div>
-        <span className="projects-eyebrow"><i/> LIVE PROJECTS <b>·</b> SELECTED WORK</span>
-        <h2 id="projects-title">Built to be <em>explored.</em></h2>
-        <p>Real projects, running websites. Open any preview and experience it for yourself.</p>
-      </div>
-      <div className="projects-total"><strong>{String(liveProjects.length).padStart(2, "0")}</strong><span>LIVE<br/>DEPLOYMENTS</span></div>
-    </div>
-    <div className="projects-grid">
-      {liveProjects.map((project, index) => <article className="live-project-card" key={project.url}>
-        <div className="project-preview">
-          <div className="project-browserbar">
-            <span className="project-browser-dots"><i/><i/><i/></span>
-            <span className="project-domain">{project.domain}</span>
-            <span className="project-live-pill"><i/> LIVE</span>
-          </div>
-          <div className="project-iframe-window">
-            <iframe
-              src={project.url}
-              title={project.name + " live website preview"}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
-            />
-          </div>
-          <a className="project-preview-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Open " + project.name + " live website"}>
-            <span>OPEN PREVIEW</span><ArrowUpRight size={14}/>
-          </a>
-          <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div className="live-project-info">
-          <div className="live-project-meta"><span>{project.category}</span><span className="live-project-status"><i/> LIVE WEBSITE</span></div>
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <a className="live-project-cta" href={project.url} target="_blank" rel="noopener noreferrer">Explore website <ArrowUpRight size={15}/></a>
-        </div>
-      </article>)}
-    </div>
-    <div className="projects-endnote"><span>MADE WITH CURIOSITY IN RWANDA</span><span>{liveProjects.length} LIVE EXPERIENCES <i/></span></div>
-  </section>;
-}
-
-function App() {
-  const [active, setActive] = useState<Section>("Me");
-  const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [answerCopied, setAnswerCopied] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [streamingAnswer, setStreamingAnswer] = useState("");
-  const [activeQuestion, setActiveQuestion] = useState("");
-  const [modelStatus, setModelStatus] = useState("GROQ AI · API KEY SETUP REQUIRED");
-  const [githubStats, setGithubStats] = useState<{ repos: number; followers: number } | null>(null);
-  const [theme, setTheme] = useState<"light" | "dark">(() => (localStorage.getItem("merci-theme") === "dark" ? "dark" : "light"));
-  const [challenge, setChallenge] = useState("Build a tiny app that helps someone in your community solve a daily problem.");
-  const [copied, setCopied] = useState(false);
-  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("merci-theme", theme); }, [theme]);
-  useEffect(() => {
-    let active = true;
-    fetch("https://api.github.com/users/nmcosta5", { headers: { Accept: "application/vnd.github+json" } })
-      .then(response => { if (!response.ok) throw new Error("GitHub profile unavailable"); return response.json(); })
-      .then(user => { if (active) { setGithubStats({ repos: Number(user.public_repos || 0), followers: Number(user.followers || 0) }); } })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
-  const current = content[active];
-  const displayed = useMemo(() => messages.length ? messages[messages.length - 1] : null, [messages]);
-  const showPersonalProfile = active === "Me" && isPersonalQuestion(loading ? activeQuestion : (displayed?.question || ""));
-  const responseStartRef = useRef<HTMLDivElement>(null);
-  const lastAutoScrollRef = useRef("");
-  useEffect(() => {
-    const responseReady = (loading && streamingAnswer.length > 0) || (!loading && Boolean(displayed));
-    if (!responseReady) return;
-    const responseKey = activeQuestion || displayed?.question || "";
-    if (!responseKey || lastAutoScrollRef.current === responseKey) return;
-    lastAutoScrollRef.current = responseKey;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() => {
-      responseStartRef.current?.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start"
-      });
-    });
-  }, [loading, streamingAnswer, displayed?.question, activeQuestion]);
-  const copyGithub = async () => { try { await navigator.clipboard.writeText(profile.github); setCopied(true); window.setTimeout(() => setCopied(false), 1800); } catch { window.open(profile.github, "_blank", "noopener,noreferrer"); } };
-  const copyAnswer = async (value: string) => { try { await navigator.clipboard.writeText(value); setAnswerCopied(true); window.setTimeout(() => setAnswerCopied(false), 1800); } catch { setAnswerCopied(false); } };
-  const nextChallenge = () => { const prompts = ["Create a simple tool that makes studying more organized.", "Design a useful digital service for a small Rwandan business.", "Build a mini game using only HTML, CSS and JavaScript.", "Create a dashboard that turns confusing data into clear insights.", "Make a lightweight app that works well on slow internet."]; setChallenge(current => { const options = prompts.filter(item => item !== current); return options[Math.floor(Math.random() * options.length)]; }); };
-  const ask = async (value = question, freshConversation = false) => {
-    const clean = value.trim();
-    if (!clean || loading) return;
-    setQuestion("");
-    setActiveQuestion(clean);
-    setLoading(true);
-    setStreamingAnswer("");
-    setModelStatus("CONNECTING TO GROQ AI…");
-    let answerSoFar = "";
-    try {
-      const history = freshConversation ? [] : messages.slice(-6).flatMap(item => [
-        { role: "user", content: item.question },
-        { role: "assistant", content: item.answer }
-      ]);
-      const response = await fetch("/.netlify/functions/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-        body: JSON.stringify({ messages: [...history, { role: "user", content: clean }] })
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "The Groq AI service is temporarily unavailable.");
-      }
-      if (!response.body) throw new Error("Your browser could not open the live response stream.");
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      const consumeEvent = (block: string) => {
-        let eventName = "message";
-        const dataLines: string[] = [];
-        for (const line of block.split(/\r?\n/)) {
-          if (line.startsWith("event:")) eventName = line.slice(6).trim();
-          if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
-        }
-        if (!dataLines.length) return;
-        const payload = JSON.parse(dataLines.join("\n"));
-        if (eventName === "delta" && typeof payload.text === "string") {
-          answerSoFar += payload.text;
-          setStreamingAnswer(answerSoFar);
-        } else if (eventName === "replace" && typeof payload.text === "string") {
-          answerSoFar = payload.text;
-          setStreamingAnswer(answerSoFar);
-        } else if (eventName === "error") {
-          throw new Error(payload.message || "The Groq AI stream was interrupted.");
-        }
-      };
-      let finished = false;
-      while (!finished) {
-        const chunk = await reader.read();
-        finished = chunk.done;
-        if (chunk.value) buffer += decoder.decode(chunk.value, { stream: !finished });
-        const blocks = buffer.split(/\r?\n\r?\n/);
-        buffer = blocks.pop() || "";
-        for (const block of blocks) consumeEvent(block);
-        if (finished && buffer.trim()) consumeEvent(buffer);
-      }
-      const answer = answerSoFar.trim();
-      if (!answer) throw new Error("The AI returned an empty response. Please try again.");
-      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer }]);
-      setStreamingAnswer("");
-      setModelStatus("GROQ AI READY");
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Groq AI could not respond.";
-      setMessages(prev => [...(freshConversation ? [] : prev), { question: clean, answer: "I couldn't get a response from Groq AI. " + message }]);
-      setStreamingAnswer("");
-      setModelStatus("GROQ AI UNAVAILABLE · PLEASE TRY AGAIN");
-    } finally {
-      setLoading(false);
-    }
-  };
-  return <main className="app-shell app-ready">
-    <FluidCanvas />
-    <header className="topbar">
-      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? <Moon size={16}/> : <Sun size={16}/>}</button><a className="about-mark" href={profile.github} target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={19} strokeWidth={1.8}/></a></div>
-    </header>
-    <section className={"main-stage main-stage-" + active.toLowerCase()}>
-      {active !== "Projects" && <div className={"hero hero-" + active.toLowerCase()}>
-        <div className="availability"><span className="availability-dot"/> AVAILABLE FOR COLLABORATION</div>
-        <h1 className="hero-title"><img className="hero-brand-mark" src="/Monochrome%20Geometric%20NM%20Crest%20(1).png" alt="" loading="eager"/><span className="hero-particle-text"><ParticleText
-          text="Hello, I’m Merci"
-          particleSize={2}
-          density={4}
-          color="currentColor"
-          highlightColor="var(--hero-particle-highlight)"
-          highlightMode="motion"
-          shape="circle"
-          intro="gather"
-          scatter={115}
-          gatherDuration={1350}
-          stagger={260}
-          clickBurst={false}
-          burstStrength={0.8}
-          pointerRepel={26}
-          repelRadius={105}
-          idleDrift={0.22}
-          trigger="hover"
-          fontSize="clamp(2.8rem, 8vw, 6.2rem)"
-          fontWeight={750}
-          fontFamily="inherit"
-          glow
-        /></span><span className="wave">👋</span></h1>
-        <p className="role-title"><span className="hero-role-particle"><ParticleText text="Full Stack Developer" particleSize={1.45} density={5} color="var(--hero-role-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={80} gatherDuration={1250} stagger={240} clickBurst={false} pointerRepel={18} repelRadius={75} idleDrift={0.18} trigger="mount" fontSize="clamp(0.95rem, 2vw, 1.15rem)" fontWeight={500} fontFamily="DM Sans, sans-serif" glow /></span></p>
-        <div className="hero-lanyard-frame">
-          <div className="hero-lanyard-label"><i/> THE PERSON BEHIND THE CODE</div>
-          <Lanyard
-            frontImage="/IMG-20250726-WA0034.jpg"
-            backImage="/profile-card-back.svg"
-            imageFit="cover"
-            cardColor="#f8faf8"
-            orientation="portrait"
-            finish="glossy"
-            cornerRadius={0.28}
-            size={0.64}
-            anchor="center"
-            strapLength={0.38}
-            strapColor="#263b32"
-            strapWidth={0.58}
-            metal="silver"
-            gravity={1}
-            damping={0.58}
-            elasticity={0.48}
-            breeze={0.12}
-            interactive
-            intro
-          />
-          <div className="hero-lanyard-hint">DRAG TO MOVE <span>·</span> TAP TO FLIP</div>
-        </div>
-        <p className="hero-caption"><span className="hero-caption-particle"><ParticleText text="A curious developer from Rwanda, building thoughtful things for the web." particleSize={1.05} density={6} color="var(--hero-caption-base)" highlightColor="var(--hero-particle-highlight)" highlightMode="motion" shape="circle" intro="gather" scatter={42} gatherDuration={1150} stagger={160} clickBurst={false} pointerRepel={12} repelRadius={58} idleDrift={0.12} trigger="mount" fontSize="12px" fontWeight={400} fontFamily="DM Sans, sans-serif" glow={false} /></span></p>
-        <a className="cv-download" href="/Nzabana-Merci-CV.pdf" download="Nzabana-Merci-CV.pdf"><Download size={14}/> Download CV <span>PDF</span></a>
-        {githubStats && <div className="profile-stats"><span><b>{githubStats.repos}</b> PUBLIC REPOSITORIES</span><i/> <span><b>{githubStats.followers}</b> FOLLOWERS</span></div>}
-      </div>}
-      {active === "Projects" && <ProjectShowcase />}
-      {active !== "Projects" && <div className="conversation" aria-live="polite">
-        <div className="conversation-heading"><span className="sparkle"><Sparkles size={14}/></span><span>{active === "Me" ? "A LITTLE INTRODUCTION" : "LET'S TALK " + active.toUpperCase()}</span><i/></div>
-        {active === "Skills" && <section className="interactive-skills">
-          <div className="skills-showcase-heading">
-            <span>MY TOOLKIT</span>
-            <h2>Skills &amp; Expertise</h2>
-            <p>The technologies and tools I use to turn ideas into working products.</p>
-          </div>
-          <div className="skill-groups">
-            {[
-              {name:"Frontend Development",items:["React","TypeScript","JavaScript","HTML","CSS","Tailwind CSS"]},
-              {name:"Backend & APIs",items:["Node.js","REST APIs","Supabase"]},
-              {name:"Databases",items:["MySQL","MongoDB","Supabase"]},
-              {name:"Tools & Workflow",items:["Git","GitHub","Vite"]}
-            ].map(group => <section className="skill-group" key={group.name}>
-              <h3>{group.name}</h3>
-              <div>{group.items.map(item => <button key={item} onClick={() => ask("How do I use " + item + " in my projects?")}>{item}</button>)}</div>
-            </section>)}
-          </div>
-          <p className="skills-footnote">I keep building on these skills through hands-on projects and continuous learning.</p>
-        </section>}
-        {active === "Fun" && <div className="challenge-card"><span className="challenge-label">A SMALL DEVELOPER CHALLENGE</span><p>{challenge}</p><button onClick={nextChallenge}><RotateCcw size={13}/> Give me another</button></div>}
-        {active === "Contact" && <div className="contact-quick"><a className="contact-whatsapp" href={profile.whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with Merci on WhatsApp"><MessageCircle size={17}/> <span><strong>Chat on WhatsApp</strong><small>+250 794 041 759</small></span><ArrowUpRight size={14}/></a><button onClick={copyGithub}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? "GitHub link copied" : "Copy GitHub link"}</button><a href={profile.github} target="_blank" rel="noreferrer"><Github size={14}/> Open GitHub <ArrowUpRight size={12}/></a><a href={profile.website} target="_blank" rel="noreferrer"><Globe2 size={14}/> Visit website <ArrowUpRight size={12}/></a></div>}
-
-        <div ref={responseStartRef} className="response-start-anchor" aria-hidden="true"/>
-        {!loading && displayed ? (
-          <div className="response-thread">
-            <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{displayed.question}</p></div>
-            <AssistantResponse avatar="/Monochrome%20Geometric%20NM%20Crest%20(1).png" copied={answerCopied} onCopy={() => copyAnswer(displayed.answer)}>
-              {showPersonalProfile ? <ProfileAnswer/> : <>
-                <AnswerBody text={displayed.answer}/>
-                {active === "Contact" && <div className="contact-links"><a className="contact-whatsapp" href={profile.whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp <ArrowUpRight size={13}/></a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={13}/></a><a href={profile.website} target="_blank" rel="noreferrer"><Globe2 size={15}/> Portfolio <ArrowUpRight size={13}/></a></div>}
-              </>}
-            </AssistantResponse>
-          </div>
-        ) : !loading ? <div className="intro-answer"><span className="answer-dot"/><p>{current.intro}</p></div> : null}
-        {loading && !streamingAnswer && <div className="response-thread">
-          <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{activeQuestion}</p></div>
-          <div className="thinking-card" role="status"><span className="thinking-dots"><i/><i/><i/></span><span>Thinking through your question…</span></div>
-        </div>}
-        {loading && streamingAnswer && <div className="response-thread">
-          <div className="user-message"><span className="user-message-label">YOUR QUESTION</span><p>{activeQuestion}</p></div>
-          <AssistantResponse avatar="/Monochrome%20Geometric%20NM%20Crest%20(1).png" streaming>
-            {showPersonalProfile ? <ProfileAnswer/> : <AnswerBody text={streamingAnswer}/>}
-            <span className="typing-caret">▍</span>
-          </AssistantResponse>
-        </div>}
-        <div className="suggestions">{current.suggestions.map(s => <button key={s} onClick={() => ask(s)}>{s}<ChevronRight size={12}/></button>)}</div>
-        <form className="ask-form" onSubmit={e => { e.preventDefault(); ask(); }}><input value={question} onChange={e => setQuestion(e.target.value)} placeholder={current.prompt} aria-label={current.prompt} maxLength={240}/><button type="submit" disabled={!question.trim() || loading} aria-label="Send question">{loading ? <span className="loader"/> : <ArrowUp size={17}/>}</button></form>
-        <div className="chat-tools">{messages.length > 0 && <button onClick={() => { setMessages([]); setQuestion(""); }}><RotateCcw size={12}/> Clear conversation</button>}</div>
-        <div className="input-note">{modelStatus} <span>·</span> GROQ GPT-OSS 120B · CHAT HISTORY IS SESSION-ONLY</div>
-      </div>}
-    </section>
-    <GlassSurface className="section-nav-glass" width="min(540px, calc(100vw - 30px))" height={62} borderRadius={22} backgroundOpacity={0.16} saturation={1.35} displace={1.2} distortionScale={-85}>
-      <nav className="section-nav" aria-label="Portfolio sections">
-        {sections.map((section, i) => {
-          const questions: Record<Section, string> = {
-            Me: "Tell me about yourself.",
-            Projects: "Tell me about your projects.",
-            Skills: "What are your software development skills?",
-            Fun: "What do you enjoy outside software development?",
-            Contact: "How can people contact you or collaborate with you?"
-          };
-          return (
-            <button
-              key={section}
-              onClick={() => {
-                setActive(section);
-                setMessages([]);
-                setQuestion("");
-                if (section !== "Projects") ask(questions[section], true);
-              }}
-              className={active === section ? "nav-item active" : "nav-item"}
-              aria-current={active === section ? "page" : undefined}
-            >
-              <span className="nav-number">0{i + 1}</span>
-              {section}
-            </button>
-          );
-        })}
-      </nav>
-    </GlassSurface>
-    <footer className="bottom-footer"><span>© {new Date().getFullYear()} {profile.name.toUpperCase()}</span><span>MADE WITH CURIOSITY IN RWANDA</span></footer>
-  </main>;
-}
-export default App;
-
-
-/* Final visual polish: remove the card-stage frame and simplify the navigation. */
-.hero-lanyard-frame,
-.profile-lanyard-frame{
-  border:0!important;
-  outline:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-.hero-lanyard-frame{overflow:visible!important}
-.hero-lanyard-frame>.lanyard,
-.profile-lanyard-frame>.lanyard{overflow:visible!important}
-.hero-lanyard-frame:before,.hero-lanyard-frame:after,
-.profile-lanyard-frame:before,.profile-lanyard-frame:after{display:none!important}
-
-.section-nav-glass{
-  position:fixed!important;
-  z-index:30!important;
-  left:50%!important;
-  bottom:max(22px,env(safe-area-inset-bottom))!important;
-  transform:translateX(-50%)!important;
-  width:min(620px,calc(100vw - 32px))!important;
-  height:74px!important;
-  overflow:hidden!important;
-  border-radius:24px!important;
-  filter:drop-shadow(0 15px 34px rgba(30,48,35,.12));
-}
-.section-nav-glass .glass-surface__content{
-  height:100%!important;
-  padding:6px!important;
-}
-.section-nav{
-  width:100%!important;
-  height:100%!important;
-  display:grid!important;
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:5px!important;
-  padding:0!important;
-}
-.section-nav .nav-item,
-.section-nav .nav-item:last-child,
-.section-nav .nav-item[data-section="Contact"]{
-  position:relative!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  padding:7px 4px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:5px!important;
-  border:1px solid transparent!important;
-  border-radius:17px!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  color:light-dark(#69766e,#aab9ae)!important;
-  font:500 10px/1.1 "DM Sans",sans-serif!important;
-  letter-spacing:.015em!important;
-  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease!important;
-}
-.section-nav .nav-item:before,
-.section-nav .nav-item:after{display:none!important;content:none!important}
-.section-nav .nav-icon{
-  width:29px;height:27px;display:grid;place-items:center;
-  border-radius:10px;color:inherit;
-  transition:transform .22s ease,background .22s ease;
-}
-.section-nav .nav-label{display:block;line-height:1.1}
-.section-nav .nav-item:hover{
-  transform:translateY(-2px)!important;
-  color:light-dark(#283b30,#edf6ee)!important;
-  background:light-dark(rgba(255,255,255,.48),rgba(255,255,255,.08))!important;
-}
-.section-nav .nav-item.active,
-.section-nav .nav-item:last-child.active{
-  color:light-dark(#294b34,#e0f1e1)!important;
-  border-color:light-dark(rgba(255,255,255,.82),rgba(180,215,184,.13))!important;
-  background:light-dark(linear-gradient(145deg,rgba(255,255,255,.92),rgba(233,242,233,.78)),linear-gradient(145deg,rgba(74,105,78,.38),rgba(36,54,41,.6)))!important;
-  box-shadow:0 4px 16px rgba(40,66,44,.08),inset 0 1px rgba(255,255,255,.7)!important;
-}
-.section-nav .nav-item.active .nav-icon{transform:translateY(-1px)}
-.section-nav .nav-item:focus-visible{outline:2px solid #91ad96!important;outline-offset:2px!important}
-:root[data-theme="dark"] .section-nav-glass{filter:drop-shadow(0 15px 34px rgba(0,0,0,.28))}
-@media(max-width:640px){
-  .section-nav-glass{
-    width:calc(100vw - 24px)!important;
-    height:66px!important;
-    bottom:max(12px,env(safe-area-inset-bottom))!important;
-    border-radius:20px!important;
-  }
-  .section-nav-glass .glass-surface__content{padding:5px!important}
-  .section-nav{gap:3px!important}
-  .section-nav .nav-item,
-  .section-nav .nav-item:last-child,
-  .section-nav .nav-item[data-section="Contact"]{
-    border-radius:14px!important;
-    gap:3px!important;
-    font-size:9px!important;
-  }
-  .section-nav .nav-icon{width:26px;height:25px}
-  .section-nav .nav-icon svg{width:16px;height:16px}
-  .bottom-footer{padding-bottom:76px!important}
-}
-@media(max-width:360px){
-  .section-nav-glass{width:calc(100vw - 14px)!important;height:60px!important}
-  .section-nav .nav-item,.section-nav .nav-item:last-child{font-size:8px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .section-nav .nav-item,.section-nav .nav-icon{transition:none!important}
-}
+@media(max-width:360px){.hero-title{font-size:2.1rem}.hero-brand-mark{width:23px;height:23px}.section-nav .nav-label{font-size:8px}.section-nav-glass{width:calc(100vw - 14px)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
