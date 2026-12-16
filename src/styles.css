@@ -483,3 +483,19 @@ body { overscroll-behavior:none; }
  .single-hero-stage .hero-caption { margin-top:4px; }
  .single-hero-stage .cv-download { margin-top:7px; }
 }
+
+
+/* Raise the hanging card and let its strap begin at the top edge. */
+.single-hero-stage .hero-lanyard-frame {
+  margin-top:0;
+  transform:translateY(-18px);
+}
+.single-hero-stage .hero { transform:translateY(-8px); }
+@media (max-width:600px) {
+  .single-hero-stage .hero-lanyard-frame { transform:translateY(-12px); }
+  .single-hero-stage .hero { transform:translateY(-4px); }
+}
+@media (max-height:620px) {
+  .single-hero-stage .hero-lanyard-frame { transform:translateY(-10px); }
+  .single-hero-stage .hero { transform:translateY(-3px); }
+}
