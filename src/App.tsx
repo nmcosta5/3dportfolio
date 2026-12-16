@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Code2, Download, FileText, Github, House, Layers3, Mail, Moon, Send, Sun, UserRound } from "lucide-react";
 import Lanyard from "./components/Lanyard";
-import GridMotion from "./components/GridMotion";
 function App() {
   const [theme, setTheme] = useState<"light" | "dark">(() => localStorage.getItem("merci-theme") === "dark" ? "dark" : "light");
   const [active, setActive] = useState("Home");
@@ -25,8 +24,7 @@ function App() {
   ];
   return (
     <main className="app-shell app-ready portfolio-shell">
-      <div className="portfolio-grid-background" aria-hidden="true"><GridMotion items={["CREATIVE DEVELOPMENT","REACT","TYPESCRIPT","BUILD / CREATE / SHIP","INTERACTIVE DESIGN","FULL STACK","RUST","WEB EXPERIENCES","NEXORA","MERCI PLAYER","SOFTWARE","IDEAS INTO PRODUCTS"]} rows={4} aspectRatio={1.45} gap={13} radius={12} angle={-11} speed={38} direction="alternate" parallax={0.35} spotlight={0.42} dim={0.76} fade={0.72} grayscale theme={theme} /></div>
-      <header className="portfolio-controls">
+            <header className="portfolio-controls">
         <button className="theme-toggle" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}>{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}</button>
         <a className="github-control" href="https://github.com/nmcosta5" target="_blank" rel="noreferrer" aria-label="Open GitHub profile"><Github size={19} /></a>
       </header>
