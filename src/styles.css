@@ -62,3 +62,21 @@ a:focus-visible{outline:2px solid #fff;outline-offset:4px}
  .merci-role{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Interactive React Bits Lanyard hero */
+.merci-hero{align-items:center;justify-content:center;padding:0 0 0;overflow:visible}
+.merci-lanyard-stage{position:absolute;inset:0;width:min(100%,820px);height:100%;margin:auto;pointer-events:auto}
+.merci-lanyard-stage .lanyard{width:100%;height:100%;overflow:visible}
+.merci-hero-copy{position:absolute;z-index:3;right:0;bottom:clamp(28px,6vh,58px);left:0;max-width:none;pointer-events:none}
+.merci-actions{margin:0;pointer-events:auto}
+.merci-location{z-index:4}
+@media(max-width:680px){
+ .merci-hero{padding:0}
+ .merci-lanyard-stage{inset:0 -8px;width:calc(100% + 16px);height:100%}
+ .merci-hero-copy{bottom:clamp(25px,6vh,48px)}
+ .merci-actions{gap:8px}
+}
+@media(max-height:650px) and (min-width:681px){
+ .merci-hero-copy{bottom:24px}
+}
