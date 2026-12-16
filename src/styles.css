@@ -695,3 +695,80 @@ body { overscroll-behavior:none; }
  .portfolio-footer{bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-view{animation:none}.nav-link,.project-card,.contact-link,.primary-action{transition:none}}
+
+
+/* Approved centered ID-card hero */
+.portfolio-shell{
+  height:100svh;min-height:540px;max-height:100svh;overflow:hidden;
+  padding:20px clamp(16px,3vw,42px) 104px;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(123,177,139,.10),transparent 38%),
+    radial-gradient(ellipse at 0% 18%,rgba(113,190,173,.16),transparent 23%),
+    radial-gradient(ellipse at 100% 100%,rgba(113,190,150,.13),transparent 28%),var(--bg);
+}
+.portfolio-controls{position:absolute;z-index:8;top:22px;left:clamp(20px,3vw,42px);display:flex;gap:10px;align-items:center}
+.portfolio-controls .theme-toggle,.github-control{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--muted);box-shadow:0 8px 28px rgba(30,60,39,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s,color .2s,border-color .2s}
+.portfolio-controls .theme-toggle{cursor:pointer}
+.github-control{text-decoration:none}
+.portfolio-controls .theme-toggle:hover,.github-control:hover{transform:translateY(-2px);color:var(--accent-strong);border-color:rgba(72,130,88,.3)}
+.portfolio-main{position:relative;z-index:1;display:flex;flex:1;min-height:0;width:100%;margin:0 auto;align-items:center;justify-content:center}
+.portfolio-view{width:100%;max-height:100%;animation:portfolio-enter .45s cubic-bezier(.2,.7,.2,1) both}
+.home-view{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;text-align:center}
+.home-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;max-width:900px;padding:0 15px}
+.greeting-pill{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:700 clamp(13px,1.45vw,18px) 'Manrope',sans-serif;letter-spacing:-.035em;box-shadow:0 8px 26px rgba(32,64,43,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.greeting-pill>i{width:7px;height:7px;border-radius:50%;background:#39a66d;box-shadow:0 0 0 4px rgba(57,166,109,.12)}
+.greeting-pill .wave{font-size:1.05em;animation:wave 2.6s ease-in-out infinite}
+.home-title{display:flex;flex-direction:column;align-items:center;margin:14px 0 0;color:var(--text);font:800 clamp(48px,7.3vw,94px)/.91 'Manrope',sans-serif;letter-spacing:-.085em}
+.home-title span{color:var(--text)}
+.home-title em{font-style:normal;color:var(--accent);background:linear-gradient(105deg,#426a4d 5%,#149a65 55%,#65b88b 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="dark"] .home-title em{background-image:linear-gradient(105deg,#9ccaa5,#52bd8a 60%,#b0dfbd)}
+.home-description{max-width:620px;margin:15px 0 0;color:var(--muted);font:500 clamp(12px,1.3vw,16px)/1.65 'Manrope',sans-serif;letter-spacing:-.015em}
+.home-actions{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:17px}
+.home-actions .primary-action{display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border:1px solid rgba(24,47,34,.18);border-radius:999px;background:linear-gradient(115deg,#17251d,#0d1711);color:#fff;font-size:12px;font-weight:600;box-shadow:0 9px 24px rgba(27,56,37,.18),inset 0 1px rgba(255,255,255,.18);text-decoration:none}
+.home-actions .primary-action:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(27,56,37,.24)}
+.github-action{display:grid;place-items:center;width:47px;height:47px;border:1px solid var(--line);border-radius:50%;background:var(--surface-strong);color:var(--text);box-shadow:0 7px 24px rgba(25,50,32,.08);transition:transform .2s,color .2s}
+.github-action:hover{transform:translateY(-2px);color:var(--accent)}
+.home-card-slot{position:relative;z-index:1;width:min(430px,44vw);height:clamp(205px,29vh,290px);margin:-1px auto 0;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.home-card-slot .lanyard{position:relative;width:100%;height:100%;z-index:2;overflow:visible}
+.home-card-slot .lanyard-canvas{display:block;width:100%;height:100%;outline:none}
+.card-glow{position:absolute;z-index:0;left:50%;top:55%;width:75%;height:65%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(91,177,127,.22),rgba(91,177,127,.06) 45%,transparent 72%);filter:blur(18px);pointer-events:none}
+.portfolio-nav{position:absolute;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:5px;padding:6px;border:1px solid rgba(104,132,111,.19);border-radius:22px;background:var(--nav-bg);box-shadow:0 12px 42px rgba(31,60,39,.10),inset 0 1px rgba(255,255,255,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateX(-50%)}
+.nav-link{display:flex;align-items:center;justify-content:center;gap:8px;min-width:112px;padding:12px 17px;border:0;border-radius:16px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.nav-link:hover{color:var(--text);background:var(--accent-soft)}
+.nav-link.active{background:linear-gradient(135deg,rgba(220,239,223,.95),rgba(239,248,239,.92));color:#345a3d;box-shadow:inset 0 0 0 1px rgba(77,134,88,.20),0 3px 12px rgba(49,95,60,.07)}
+:root[data-theme="dark"] .nav-link.active{background:rgba(117,165,126,.2);color:#d1ebd4}
+.portfolio-footer{position:absolute;z-index:2;left:clamp(20px,3vw,42px);bottom:25px;display:flex;justify-content:space-between;width:calc(100% - clamp(40px,6vw,84px));color:var(--soft);font:8px 'DM Mono',monospace;letter-spacing:.1em;pointer-events:none}
+.content-view{width:min(1040px,100%);margin:0 auto}
+@media(max-width:760px){
+ .portfolio-shell{padding:74px 13px 94px}
+ .portfolio-controls{top:14px;left:14px;gap:7px}
+ .portfolio-controls .theme-toggle,.github-control{width:38px;height:38px;border-radius:13px}
+ .home-title{font-size:clamp(43px,10.5vw,72px);margin-top:13px}
+ .home-description{max-width:480px;font-size:11px;margin-top:12px}
+ .home-actions{margin-top:14px}
+ .home-actions .primary-action{padding:11px 16px;font-size:11px}
+ .github-action{width:42px;height:42px}
+ .home-card-slot{width:min(400px,76vw);height:clamp(185px,27vh,240px);margin-top:0}
+ .portfolio-nav{width:calc(100% - 18px);gap:2px;padding:5px;border-radius:17px}
+ .nav-link{flex:1;min-width:0;flex-direction:column;gap:5px;padding:9px 3px;font-size:8px;border-radius:12px}
+ .nav-link svg{width:16px;height:16px}
+ .portfolio-footer{bottom:75px;left:15px;width:calc(100% - 30px);font-size:6px}
+ .content-view{max-height:100%;overflow-y:auto;padding:10px 2px 12px;scrollbar-width:thin}
+}
+@media(max-width:420px){
+ .home-title{font-size:clamp(39px,10.5vw,54px)}
+ .greeting-pill{font-size:13px;padding:8px 13px}
+ .home-description{max-width:340px;font-size:10px}
+ .home-card-slot{width:84vw;height:clamp(175px,25vh,215px)}
+ .portfolio-footer span:last-child{display:none}
+}
+@media(max-height:740px) and (min-width:761px){
+ .portfolio-shell{padding-top:12px;padding-bottom:90px}
+ .home-title{font-size:clamp(48px,6vw,76px)}
+ .home-card-slot{height:clamp(175px,25vh,220px)}
+ .greeting-pill{padding:8px 14px}
+ .home-description{margin-top:10px}
+ .home-actions{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.portfolio-view,.greeting-pill .wave{animation:none}.nav-link,.github-action,.home-actions .primary-action{transition:none}}
