@@ -1,0 +1,147 @@
+.falling-text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.falling-text[data-trigger='click']:not([data-phase]) {
+  cursor: pointer;
+}
+
+.falling-text__text {
+  max-width: 100%;
+  padding: 1em;
+  box-sizing: border-box;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.falling-text__group {
+  white-space: nowrap;
+}
+
+.falling-text__piece {
+  display: inline-block;
+  white-space: pre;
+}
+
+.falling-text__piece[data-highlight] {
+  color: var(--falling-text-accent);
+  font-weight: 600;
+}
+
+.falling-text__piece--tile {
+  margin: 0.14em 0.06em;
+  padding: 0.24em 0.56em;
+  border-radius: 0.42em;
+  background: var(--falling-text-tile);
+  box-shadow:
+    inset 0 0 0 1px var(--falling-text-tile-edge),
+    inset 0 1px 0 var(--falling-text-tile-highlight),
+    var(--falling-text-tile-shadow);
+  color: var(--falling-text-tile-ink);
+  line-height: 1.2;
+}
+
+.falling-text__piece--tile[data-highlight] {
+  background: var(--falling-text-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    var(--falling-text-tile-shadow);
+  color: var(--falling-text-accent-ink);
+}
+
+.falling-text[data-phase] .falling-text__piece {
+  will-change: transform;
+}
+
+.falling-text[data-draggable][data-phase='falling'] .falling-text__piece {
+  touch-action: none;
+}
+
+.falling-text[data-draggable][data-phase='falling']:not([data-dragging]) .falling-text__piece {
+  cursor: grab;
+}
+
+.falling-text[data-dragging],
+.falling-text[data-dragging] .falling-text__piece {
+  cursor: grabbing;
+}
+
+.falling-text--wireframes .falling-text__piece {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+
+
+/* Portfolio role-title sizing and alignment */
+.merci-about-role {
+  width: min(900px, 100%);
+  height: clamp(112px, 13vw, 164px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+.merci-about-role .falling-text {
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  overflow: visible;
+  padding: 0;
+  color: #eaf1f5;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.merci-about-role .falling-text__text {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.16em 0.04em;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: nowrap;
+}
+.merci-about-role .falling-text__piece {
+  color: #eaf1f5;
+  transition: color 180ms ease;
+}
+.merci-about-role .falling-text__piece[data-highlight] {
+  color: #a9d8f2;
+}
+.merci-about-role .falling-text[data-trigger='hover']:not([data-phase]) {
+  cursor: grab;
+}
+@media (max-width: 680px) {
+  .merci-about-role {
+    width: 100%;
+    height: 104px;
+    min-height: 104px;
+  }
+  .merci-about-role .falling-text {
+    min-height: 104px;
+  }
+  .merci-about-role .falling-text__text {
+    white-space: nowrap;
+  }
+}
+@media (max-height: 650px) {
+  .merci-about-role {
+    height: 96px;
+    min-height: 96px;
+  }
+  .merci-about-role .falling-text {
+    min-height: 96px;
+  }
+}
