@@ -80,3 +80,22 @@ a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-height:650px) and (min-width:681px){
  .merci-hero-copy{bottom:24px}
 }
+
+
+/* Full-viewport Lanyard canvas: no narrow stage or clipped card */
+.merci-frame{isolation:isolate;overflow:hidden}
+.merci-nav-wrap{position:absolute;top:clamp(10px,1.2vh,18px);left:0;right:0;z-index:20;pointer-events:none}
+.merci-nav{pointer-events:auto}
+.merci-hero{position:static;display:block;flex:1;min-height:0;padding:0;overflow:visible}
+.merci-lanyard-stage{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;max-width:none!important;margin:0!important;z-index:2;pointer-events:auto}
+.merci-lanyard-stage .lanyard{position:absolute;inset:0;width:100%!important;height:100%!important;overflow:visible}
+.merci-lanyard-stage .lanyard-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.merci-hero-copy{position:fixed;z-index:12;right:0;bottom:clamp(28px,6vh,58px);left:0;display:flex;justify-content:center;max-width:none;pointer-events:none}
+.merci-actions{margin:0;pointer-events:auto}
+.merci-location{z-index:21;bottom:13px;pointer-events:none}
+@media(max-width:680px){
+ .merci-nav-wrap{top:10px;padding:0 8px}
+ .merci-lanyard-stage{inset:0!important;width:100vw!important;height:100svh!important}
+ .merci-hero-copy{bottom:clamp(28px,7vh,52px)}
+ .merci-location{bottom:10px;font-size:6px}
+}
