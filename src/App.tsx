@@ -184,7 +184,7 @@ export default function App() {
                 glow={false}
               />
             </div>
-            <div className="merci-about-role" aria-label="Software Developer"></div>
+            <div className="merci-about-role" aria-label="Software Developer">Software Developer</div>
             <div className="merci-about-copy-wrap">
               <FallingText
                 text="I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools."
