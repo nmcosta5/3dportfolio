@@ -32,17 +32,12 @@ export default function App() {
         scrollTrigger: {
           trigger: track,
           start: "top top",
-          end: "bottom bottom",
+          end: () => "+=" + window.innerHeight * 9,
           scrub: 1.15,
           invalidateOnRefresh: true,
           onUpdate: self => {
-            const progress = self.progress;
-            const visible = progress >= 0.92;
+            const visible = self.progress >= 0.92;
             setShowProjects(current => current === visible ? current : visible);
-            const projectStart = 0.92;
-            const projectEnd = 0.995;
-            const nextProjectProgress = Math.max(0, Math.min(1, (progress - projectStart) / (projectEnd - projectStart)));
-            setProjectProgress(current => Math.abs(current - nextProjectProgress) > 0.002 ? nextProjectProgress : current);
           }
         }
       });
@@ -129,8 +124,21 @@ export default function App() {
           duration: 0.22,
           ease: "power2.out"
         }, 0.67)
-        // Give the showcase enough pinned travel for two complete passes.
-        .to({}, { duration: 0.075 }, 0.92);
+        // Complete the About sequence, then hold the frame for the project scene.
+        .to({}, { duration: 0.08 }, 0.92);
+
+      // The frame remains pinned while this second trigger gives the projects
+      // a long, independent scroll runway after the About animation completes.
+      ScrollTrigger.create({
+        trigger: track,
+        start: () => track.offsetTop + window.innerHeight * 8.28,
+        end: () => track.offsetTop + track.offsetHeight - window.innerHeight,
+        invalidateOnRefresh: true,
+        onUpdate: self => {
+          const nextProgress = Math.max(0, Math.min(1, self.progress));
+          setProjectProgress(current => Math.abs(current - nextProgress) > 0.001 ? nextProgress : current);
+        }
+      });
     }, track);
 
     return () => context.revert();
@@ -279,8 +287,9 @@ export default function App() {
               ]}
               preset="liquid"
               intro="rise"
-              cardHeight={0.66}
-              gap={12}
+              cardHeight={0.84}
+              fit="natural"
+              gap={18}
               squeeze={0.2}
               focusOnClick={false}
               captureWheel={false}
