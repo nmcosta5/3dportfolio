@@ -156,16 +156,16 @@ export default function App() {
               <ParticleText
                 key={`particle-${textAnimationKey}`}
                 text="Nzabana Merci"
-                particleSize={2}
-                density={4}
+                particleSize={2.2}
+                density={3}
                 color="#eaf1f5"
                 highlightColor="#8eb9d2"
                 highlightMode="motion"
                 shape="circle"
                 intro="spiral"
-                scatter={210}
-                gatherDuration={2100}
-                stagger={220}
+                scatter={280}
+                gatherDuration={1900}
+                stagger={180}
                 clickBurst
                 burstStrength={0.8}
                 pointerRepel={28}
