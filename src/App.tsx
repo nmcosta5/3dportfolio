@@ -34,56 +34,66 @@ export default function App() {
       });
 
       timeline
+        // Clear the card out of the text area first. The copy only appears
+        // once the card has travelled beyond the top edge of the viewport.
         .to(".merci-lanyard-stage", {
-          y: () => -Math.min(window.innerHeight * 0.17, 150),
-          scale: 0.88,
+          y: () => -window.innerHeight * 1.18,
+          scale: 0.92,
           ease: "none"
         }, 0)
         .to(".merci-hero-copy", {
-          y: -34,
+          y: -28,
           autoAlpha: 0,
           ease: "none"
-        }, 0.08)
+        }, 0.04)
         .fromTo(".merci-about-panel", {
           autoAlpha: 0,
-          y: 58
+          y: 48
         }, {
           autoAlpha: 1,
           y: 0,
           ease: "none"
-        }, 0.34)
+        }, 0.58)
         .fromTo(".merci-about-kicker", {
-          y: 16,
+          y: 14,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
           ease: "none"
-        }, 0.39)
+        }, 0.63)
         .fromTo(".merci-about-title", {
-          y: 22,
+          y: 24,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
           ease: "none"
-        }, 0.46)
+        }, 0.69)
+        .fromTo(".merci-about-role", {
+          y: 18,
+          autoAlpha: 0
+        }, {
+          y: 0,
+          autoAlpha: 1,
+          ease: "none"
+        }, 0.76)
         .fromTo(".merci-about-copy", {
-          y: 20,
+          y: 18,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
           ease: "none"
-        }, 0.59)
+        }, 0.82)
         .fromTo(".merci-about-meta", {
-          y: 16,
+          y: 14,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
           ease: "none"
-        }, 0.7);
+        }, 0.9);
     }, track);
 
     return () => context.revert();
