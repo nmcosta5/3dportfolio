@@ -197,7 +197,8 @@ export default function App() {
                 guides={false}
                 labels={false}
                 draggable={false}
-                sweep\n                speed={0.58}
+                sweep
+                speed={0.58}
                 selection={false}
               />
             </div>
