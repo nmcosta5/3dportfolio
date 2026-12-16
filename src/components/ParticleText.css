@@ -1,1 +1,6 @@
 .particle-text{position:relative;display:block;width:100%;height:100%;min-height:1.15em;overflow:visible;isolation:isolate;touch-action:pan-y}.particle-text__canvas{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}.particle-text__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Hero typography: cool mineral tones with a restrained blue-green highlight. */
+.hero-title{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}.hero-particle-text{display:block;width:min(430px,calc(100vw - 130px));height:clamp(48px,6.4vw,76px);min-width:0;position:relative}.hero-particle-text .particle-text{min-height:0;height:100%;overflow:visible}.hero-particle-text .particle-text__canvas{overflow:visible}.hero-title .hero-brand-mark{flex:none}.hero-title .wave{flex:none;color:var(--hero-particle-highlight)}
+:root{--hero-particle-base:#27343b;--hero-particle-highlight:#72a9b5}
+:root[data-theme="dark"]{--hero-particle-base:#e6edf0;--hero-particle-highlight:#8dc6d1}
+@media(max-width:640px){.hero-title{gap:2px}.hero-particle-text{width:min(290px,calc(100vw - 112px));height:clamp(42px,10vw,56px)}.hero-title .hero-brand-mark{width:24px;height:24px}}
