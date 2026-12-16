@@ -772,3 +772,12 @@ body { overscroll-behavior:none; }
  .home-actions{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-view,.greeting-pill .wave{animation:none}.nav-link,.github-action,.home-actions .primary-action{transition:none}}
+
+
+/* Full-portfolio React Bits GridMotion background */
+.portfolio-grid-background{position:fixed;z-index:0;inset:0;overflow:hidden;opacity:.68;pointer-events:none}
+.portfolio-grid-background::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 24%,transparent 72%,var(--bg) 100%),linear-gradient(90deg,var(--bg) 0%,transparent 18%,transparent 82%,var(--bg) 100%);pointer-events:none}
+.portfolio-grid-background .grid-motion{background:transparent}
+.portfolio-grid-background .grid-motion__tile{box-shadow:inset 0 0 0 1px var(--gm-border),0 12px 34px rgba(0,0,0,.04)}
+@media(max-width:760px){.portfolio-grid-background{opacity:.52}.portfolio-grid-background .grid-motion__tile-wrap{height:100px}}
+@media(prefers-reduced-motion:reduce){.portfolio-grid-background{opacity:.38}}
