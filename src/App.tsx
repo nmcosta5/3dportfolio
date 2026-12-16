@@ -20,6 +20,7 @@ export default function App() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [textAnimationKey, setTextAnimationKey] = useState(0);
   const [showProjects, setShowProjects] = useState(false);
+  const [projectProgress, setProjectProgress] = useState(0);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -34,10 +35,15 @@ export default function App() {
           end: "bottom bottom",
           scrub: 1.15,
           invalidateOnRefresh: true,
-          onUpdate: self => setShowProjects(current => {
-            const next = self.progress >= 0.84;
-            return current === next ? current : next;
-          })
+          onUpdate: self => {
+            const progress = self.progress;
+            const visible = progress >= 0.82 && progress < 0.985;
+            setShowProjects(current => current === visible ? current : visible);
+            const projectStart = 0.835;
+            const projectEnd = 0.975;
+            const nextProjectProgress = Math.max(0, Math.min(1, (progress - projectStart) / (projectEnd - projectStart)));
+            setProjectProgress(current => Math.abs(current - nextProjectProgress) > 0.002 ? nextProjectProgress : current);
+          }
         }
       });
 
@@ -123,8 +129,8 @@ export default function App() {
           duration: 0.22,
           ease: "power2.out"
         }, 0.67)
-        // Leave a final scroll runway so the carousel can be explored with the wheel.
-        .to({}, { duration: 0.11 }, 0.89);
+        // Reserve a long, continuous scroll runway for all five projects.
+        .to({}, { duration: 0.16 }, 0.84);
     }, track);
 
     return () => context.revert();
@@ -259,7 +265,7 @@ export default function App() {
           <div className="merci-projects-heading">
             <p className="merci-projects-kicker">SELECTED WORK <span>— 2024 / 2026</span></p>
             <h2>Projects<span>.</span></h2>
-            <p className="merci-projects-hint">Drag to explore · Select a card to focus</p>
+            <p className="merci-projects-hint">SCROLL TO EXPLORE · FIVE PROJECTS</p>
           </div>
           <div className="merci-projects-carousel">
             {showProjects && <FlexCarousel
@@ -275,7 +281,9 @@ export default function App() {
               cardHeight={0.5}
               gap={12}
               squeeze={0.2}
-              focusOnClick
+              focusOnClick={false}
+              captureWheel={false}
+              scrollProgress={projectProgress}
               captions
               style={{ width: "100%", height: "100%" }}
             />}
@@ -284,5 +292,11 @@ export default function App() {
         <span className="merci-location">RWANDA · AVAILABLE FOR REMOTE COLLABORATION</span>
       </main>
     </div>
+    <section className="merci-next-panel" aria-label="Next section">
+      <p className="merci-next-kicker">WHAT'S NEXT</p>
+      <h2>Let’s build something <span>meaningful.</span></h2>
+      <p>Have an idea, a project, or an opportunity in mind?</p>
+      <a href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight size={16} /></a>
+    </section>
   );
 }
