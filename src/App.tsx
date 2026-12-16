@@ -35,67 +35,77 @@ export default function App() {
       });
 
       timeline
-        .call(() => setTextAnimationKey(value => value + 1), [], 0.57)
-        // Clear the card out of the text area first. The copy only appears
-        // once the card has travelled beyond the top edge of the viewport.
+        .call(() => setTextAnimationKey(value => value + 1), [], 0.50)
+        // Let the card keep travelling upward while the About panel descends
+        // into the space it leaves behind.
         .to(".merci-lanyard-stage", {
           y: () => -window.innerHeight * 1.18,
           scale: 0.92,
+          duration: 0.82,
           ease: "none"
         }, 0)
         .to(".merci-hero-copy", {
           y: -28,
           autoAlpha: 0,
-          ease: "none"
+          duration: 0.24,
+          ease: "power2.in"
         }, 0.04)
         .fromTo(".merci-about-panel", {
           autoAlpha: 0,
-          y: 48
+          yPercent: -16,
+          scale: 0.985
         }, {
           autoAlpha: 1,
-          y: 0,
-          ease: "none"
-        }, 0.58)
+          yPercent: 0,
+          scale: 1,
+          duration: 0.42,
+          ease: "power2.out"
+        }, 0.44)
         .fromTo(".merci-about-kicker", {
-          y: 14,
+          y: -12,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
-          ease: "none"
-        }, 0.63)
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.52)
         .fromTo(".merci-about-title", {
-          y: 24,
+          y: -18,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
-          ease: "none"
-        }, 0.69)
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.58)
         .fromTo(".merci-about-role", {
-          y: 18,
+          y: -12,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
-          ease: "none"
-        }, 0.76)
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.64)
         .fromTo(".merci-about-copy", {
-          y: 18,
+          y: -10,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
-          ease: "none"
-        }, 0.82)
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.70)
         .fromTo(".merci-about-meta", {
-          y: 14,
+          y: -8,
           autoAlpha: 0
         }, {
           y: 0,
           autoAlpha: 1,
-          ease: "none"
-        }, 0.9);
+          duration: 0.28,
+          ease: "power2.out"
+        }, 0.76);
     }, track);
 
     return () => context.revert();
