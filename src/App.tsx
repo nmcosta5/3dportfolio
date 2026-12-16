@@ -57,7 +57,7 @@ export default function App() {
           ease: "none"
         }, 0.16)
         .fromTo(".merci-about-kicker", {
-          y: 78,
+          y: () => Math.min(160, window.innerHeight * 0.18),
           autoAlpha: 0
         }, {
           y: 0,
@@ -67,7 +67,7 @@ export default function App() {
         }, 0.18)
         .call(() => setTextAnimationKey(value => value + 1), [], 0.29)
         .fromTo(".merci-about-title", {
-          y: 84,
+          y: () => Math.min(150, window.innerHeight * 0.16),
           autoAlpha: 0
         }, {
           y: 0,
@@ -76,7 +76,7 @@ export default function App() {
           ease: "power2.out"
         }, 0.29)
         .fromTo(".merci-about-role", {
-          y: 66,
+          y: () => Math.min(120, window.innerHeight * 0.13),
           autoAlpha: 0
         }, {
           y: 0,
@@ -85,7 +85,7 @@ export default function App() {
           ease: "power2.out"
         }, 0.41)
         .fromTo(".merci-about-copy", {
-          y: 54,
+          y: () => Math.min(100, window.innerHeight * 0.11),
           autoAlpha: 0
         }, {
           y: 0,
@@ -94,7 +94,7 @@ export default function App() {
           ease: "power2.out"
         }, 0.54)
         .fromTo(".merci-about-meta", {
-          y: 42,
+          y: () => Math.min(80, window.innerHeight * 0.09),
           autoAlpha: 0
         }, {
           y: 0,
