@@ -366,13 +366,13 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-next-panel>a:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:#fff}
 
 
-/* Larger project cards and a deliberate two-pass scroll sequence. */
-.merci-scroll-track{height:700svh}
+/* Larger project cards; reveal only after the full About sequence has completed. */
+.merci-scroll-track{height:900svh}
 .merci-projects-panel{padding-top:clamp(70px,8vh,96px);padding-bottom:clamp(36px,5vh,60px)}
 .merci-projects-carousel{height:clamp(440px,70vh,720px);margin-top:clamp(18px,2.8vh,32px)}
 .merci-projects-carousel .flex-carousel{--flex-carousel-half:33%;}
 @media(max-width:680px){
- .merci-scroll-track{height:640svh}
+ .merci-scroll-track{height:800svh}
  .merci-projects-panel{padding:88px 10px 40px}
  .merci-projects-carousel{height:clamp(420px,68vh,620px);margin-top:16px}
 }
