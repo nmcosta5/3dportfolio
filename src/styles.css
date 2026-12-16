@@ -283,3 +283,9 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 @media(max-width:680px){
   .merci-about-role .curved-loop-jacket{transform:translateY(-33px)}
 }
+
+/* Additional 10px upward adjustment. */
+.merci-about-role .curved-loop-jacket{transform:translateY(-57px)}
+@media(max-width:680px){
+  .merci-about-role .curved-loop-jacket{transform:translateY(-43px)}
+}
