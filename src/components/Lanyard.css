@@ -1,7 +1,12 @@
-.lanyard{position:relative;width:100%;height:100%;min-height:390px;overflow:hidden;touch-action:pan-y;cursor:grab;isolation:isolate}
-.lanyard:before{content:"";position:absolute;inset:8% 8% 5%;border-radius:48%;background:radial-gradient(ellipse,rgba(151,181,159,.22),rgba(151,181,159,0) 68%);pointer-events:none}
-.lanyard-canvas{display:block;width:100%;height:100%;outline:none}
-.lanyard:active{cursor:grabbing}
-@media(max-width:820px){.lanyard{height:470px;min-height:360px}}
-@media(max-width:640px){.lanyard{height:430px;min-height:340px}}
-@media(prefers-reduced-motion:reduce){.lanyard{cursor:default}}
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
