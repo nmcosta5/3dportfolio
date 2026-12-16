@@ -2207,3 +2207,18 @@ img,canvas,svg{max-width:100%}
   .assistant-response-content .profile-facts>div{padding:10px}
   .assistant-response-content .profile-facts strong{font-size:10px}
 }
+
+
+/* GlassSurface navigation */
+.section-nav-glass{position:fixed;z-index:10;left:50%;bottom:34px;transform:translateX(-50%);overflow:hidden;}
+.section-nav-glass .glass-surface__content{padding:5px;}
+.section-nav{position:relative;inset:auto;left:auto;bottom:auto;transform:none;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;padding:0;background:transparent;border:0;border-radius:inherit;box-shadow:none;backdrop-filter:none;}
+.nav-item{position:relative;flex:1;min-width:0;height:48px;padding:0 13px;gap:7px;border:1px solid transparent;border-radius:14px;background:transparent;color:light-dark(#6d7972,#aab8b0);font-size:11px;font-weight:550;letter-spacing:.01em;white-space:nowrap;transition:background .24s ease,color .24s ease,border-color .24s ease,transform .2s ease;}
+.nav-item:hover{background:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.08));color:light-dark(#28342e,#f1f6f2);}
+.nav-item:active{transform:scale(.96);}
+.nav-item.active{background:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.15));border-color:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.16));color:light-dark(#25342c,#f4faf6);box-shadow:0 3px 12px rgba(27,40,32,.08),inset 0 1px rgba(255,255,255,.72);}
+.nav-item.active:after{content:"";position:absolute;bottom:5px;left:50%;width:13px;height:2px;border-radius:2px;transform:translateX(-50%);background:light-dark(#78998a,#a4cfc0);}
+.nav-number{font:8px var(--mono);opacity:.58;}
+@media(max-width:640px){.section-nav-glass{bottom:30px;width:calc(100% - 26px)!important;height:59px!important;}.section-nav-glass .glass-surface__content{padding:4px;}.section-nav{gap:2px;}.nav-item{height:47px;padding:0 3px;gap:3px;font-size:9px;border-radius:12px;}.nav-number{font-size:6px;}}
+@media(max-width:370px){.nav-item{font-size:8px;}.nav-number{display:none;}}
+@media(max-height:760px) and (min-width:641px){.section-nav-glass{bottom:25px;}}
