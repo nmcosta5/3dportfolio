@@ -5,24 +5,58 @@ import "./TechStackSection.css";
 
 const categories = [
   {
-    id: "frontend", index: "01", name: "Frontend", descriptor: "Interfaces & experience", headline: "Build the experience.",
-    summary: "Component-driven interfaces, thoughtful motion and responsive product experiences. This is where I turn product ideas into clear, usable screens.",
+    id: "languages", index: "01", name: "Languages", descriptor: "Programming & markup", headline: "The languages I work with.",
+    summary: "A practical mix of languages used across my web applications, APIs, desktop software, automation scripts and database-backed projects.",
     projects: [
-      { label: "Nexora", href: "https://nexora-07sj.onrender.com" },
-      { label: "Agasobanuye Free" },
-      { label: "Portfolio", href: "https://github.com/nmcosta5/3dportfolio" }
+      { label: "Portfolio", href: "https://github.com/nmcosta5/3dportfolio" },
+      { label: "Merci Player", href: "https://github.com/nmcosta5/Media-Player" },
+      { label: "NexaControl" },
+      { label: "HMIS" }
     ],
     skills: [
-      { name: "React", role: "UI architecture", detail: "Build reusable interfaces with component composition, state and clear UI boundaries." },
-      { name: "TypeScript", role: "Typed application code", detail: "Model props, data and application state with types that make changes safer." },
-      { name: "JavaScript", role: "Application logic", detail: "Power interactions, browser APIs, asynchronous workflows and client-side behaviour." },
-      { name: "HTML5", role: "Semantic structure", detail: "Give interfaces meaningful structure and accessible content." },
-      { name: "CSS3", role: "Visual systems", detail: "Create responsive layouts, motion, visual hierarchy and custom component styling." },
-      { name: "Tailwind CSS", role: "Utility styling", detail: "Compose consistent responsive interfaces with a utility-first styling workflow." },
-      { name: "Vite", role: "Frontend tooling", detail: "Run fast development workflows and production builds for modern web projects." },
-      { name: "Motion", role: "Interface animation", detail: "Add controlled transitions and feedback to interactive UI experiences." }
+      { name: "JavaScript", role: "Web & application logic", detail: "Used for browser interfaces, Node.js services, interactive experiences and application behaviour." },
+      { name: "TypeScript", role: "Typed application development", detail: "Used across React applications, 3D projects and the NexaControl desktop interface." },
+      { name: "Rust", role: "Systems programming", detail: "Used for NexaControl's native desktop core and permission-controlled system integration." },
+      { name: "Python", role: "Scripting & model tooling", detail: "Used for local model preparation and supporting AI workflows." },
+      { name: "PHP", role: "Server-side web development", detail: "Used in the HMIS and Spend Wise PHP/MySQL projects." },
+      { name: "SQL", role: "Relational data querying", detail: "Used with MySQL-backed inventory, authentication and management systems." },
+      { name: "HTML5", role: "Semantic web structure", detail: "The document and interface structure for browser-based applications." },
+      { name: "CSS3", role: "Layout & visual styling", detail: "Used for responsive layouts, component styling, transitions and custom visual systems." }
     ],
-    snippetTitle: "A typed React component", snippetLanguage: "TSX",
+    snippetTitle: "A typed JavaScript example", snippetLanguage: "TS",
+    snippet: [
+      "type DeveloperStack = {",
+      "  languages: string[];",
+      "  focus: string;",
+      "};",
+      "",
+      "const myStack: DeveloperStack = {",
+      "  languages: [",
+      "    "JavaScript", "TypeScript", "Rust",",
+      "    "Python", "PHP", "SQL"",
+      "  ],",
+      "  focus: "Building useful software"",
+      "};"
+    ].join("\n")
+  },
+  {
+    id: "frontend", index: "02", name: "Frontend & UI", descriptor: "Web interfaces & motion", headline: "Shape the experience.",
+    summary: "Responsive interfaces, component-driven architecture and carefully composed motion across portfolio, productivity and web application projects.",
+    projects: [
+      { label: "Portfolio", href: "https://github.com/nmcosta5/3dportfolio" },
+      { label: "Nexora", href: "https://nexora-07sj.onrender.com" },
+      { label: "Merci Player", href: "https://github.com/nmcosta5/Media-Player" }
+    ],
+    skills: [
+      { name: "React", role: "UI architecture", detail: "Build interfaces from reusable components, state and composable application views." },
+      { name: "Vite", role: "Frontend tooling", detail: "Run fast development workflows and production builds for modern web projects." },
+      { name: "Tailwind CSS", role: "Utility-first styling", detail: "Build consistent responsive layouts and component styling with utility classes." },
+      { name: "Framer Motion", role: "Interface animation", detail: "Create transitions and scroll-linked motion in React interfaces." },
+      { name: "GSAP", role: "Motion sequencing", detail: "Coordinate timelines and scroll-triggered animation sequences in the portfolio." },
+      { name: "React Router", role: "Client-side routing", detail: "Structure multi-view React applications with route-based navigation." },
+      { name: "Lucide React", role: "Interface iconography", detail: "Use consistent SVG icons across navigation, controls and product interfaces." }
+    ],
+    snippetTitle: "A reusable React component", snippetLanguage: "TSX",
     snippet: [
       "type ProjectCardProps = {",
       "  title: string;",
@@ -31,7 +65,7 @@ const categories = [
       "",
       "export function ProjectCard({ title, technologies }: ProjectCardProps) {",
       "  return (",
-      "    <article className=\"project-card\">",
+      "    <article className="project-card">",
       "      <h3>{title}</h3>",
       "      <ul>{technologies.map((item) => <li key={item}>{item}</li>)}</ul>",
       "    </article>",
@@ -40,32 +74,35 @@ const categories = [
     ].join("\n")
   },
   {
-    id: "backend", index: "02", name: "Backend & Data", descriptor: "Services, APIs & storage", headline: "Make products work.",
-    summary: "The service layer behind real interfaces: API routes, application data, authentication and integrations that connect features end to end.",
+    id: "backend", index: "03", name: "Backend & Data", descriptor: "APIs, databases & services", headline: "Connect the whole product.",
+    summary: "Server-side logic, data models, authentication and real-time services that make full-stack applications work beyond the interface.",
     projects: [
-      { label: "Nexora", href: "https://github.com/nmcosta5/Nexora" },
-      { label: "Coster GPT" },
-      { label: "Cooperative system" }
+      { label: "Nexora", href: "https://nexora-07sj.onrender.com" },
+      { label: "Backend API" },
+      { label: "E-Duka" },
+      { label: "SIMS Inventory" }
     ],
     skills: [
-      { name: "Node.js", role: "JavaScript runtime", detail: "Build server-side tools and application services with the JavaScript ecosystem." },
-      { name: "Express", role: "HTTP services", detail: "Create API routes, middleware and server-side request workflows." },
-      { name: "REST APIs", role: "Service integration", detail: "Design predictable endpoints and connect frontends with external services." },
-      { name: "Firebase", role: "Application backend", detail: "Work with hosted data, authentication and application services in product builds." },
-      { name: "MySQL", role: "Relational data", detail: "Structure relational records and work with SQL-backed application data." },
-      { name: "MongoDB", role: "Document data", detail: "Model flexible document-oriented data for application features." },
-      { name: "Supabase", role: "Backend platform", detail: "Use a Postgres-based platform and integrated backend services for web products." }
+      { name: "Node.js", role: "JavaScript runtime", detail: "Build server-side tools, services and API applications in the JavaScript ecosystem." },
+      { name: "Express.js", role: "HTTP server framework", detail: "Create API routes, middleware and server-side request workflows." },
+      { name: "REST APIs", role: "Service integration", detail: "Build and consume structured endpoints between frontends and backend services." },
+      { name: "MySQL", role: "Relational database", detail: "Model and query relational data for inventory, authentication and management systems." },
+      { name: "MongoDB", role: "Document database", detail: "Use document-based data models in marketplace and sales management applications." },
+      { name: "Firebase", role: "Application services", detail: "Integrate hosted data, authentication and application services in web projects." },
+      { name: "Socket.IO", role: "Real-time communication", detail: "Support live messaging and event-driven communication between clients and servers." },
+      { name: "JWT", role: "Authentication", detail: "Implement token-based authentication and protected API routes." }
     ],
-    snippetTitle: "An Express health route", snippetLanguage: "JS",
+    snippetTitle: "An Express API route", snippetLanguage: "JS",
     snippet: [
-      "import express from \"express\";",
+      "import express from "express";",
       "",
       "const app = express();",
+      "app.use(express.json());",
       "",
-      "app.get(\"/api/health\", (_req, res) => {",
+      "app.get("/api/health", (_req, res) => {",
       "  res.json({",
       "    ok: true,",
-      "    service: \"portfolio-api\"",
+      "    service: "portfolio-api"",
       "  });",
       "});",
       "",
@@ -73,20 +110,21 @@ const categories = [
     ].join("\n")
   },
   {
-    id: "desktop", index: "03", name: "Desktop & Systems", descriptor: "Native apps & system work", headline: "Go beyond the browser.",
-    summary: "Desktop software that connects modern interfaces with native capabilities, local files and operating-system workflows.",
+    id: "desktop", index: "04", name: "Desktop & Systems", descriptor: "Native apps & OS integration", headline: "Build beyond the browser.",
+    summary: "Desktop applications that combine web interfaces with native capabilities, local media, device access and operating-system workflows.",
     projects: [
       { label: "NexaControl" },
       { label: "Merci Player", href: "https://github.com/nmcosta5/Media-Player" }
     ],
     skills: [
-      { name: "Rust", role: "Systems programming", detail: "Use a memory-safe systems language for native logic and security-sensitive operations." },
-      { name: "Tauri 2", role: "Native desktop shell", detail: "Connect a web UI to a lightweight native desktop application." },
-      { name: "Electron", role: "Cross-platform desktop", detail: "Package web technologies into installable desktop applications." },
-      { name: "Python", role: "Scripting & tooling", detail: "Use Python for supporting scripts, model preparation and developer automation." },
-      { name: "Windows integration", role: "Operating-system workflows", detail: "Explore desktop capabilities such as input control, devices and local application workflows." }
+      { name: "Rust", role: "Native application core", detail: "Build the native core and safety-sensitive system workflows in NexaControl." },
+      { name: "Tauri 2", role: "Desktop application shell", detail: "Connect a React interface to a native Rust desktop application." },
+      { name: "Electron", role: "Desktop application runtime", detail: "Package React and web technologies into installable Windows desktop software." },
+      { name: "WebView2", role: "Windows web runtime", detail: "Run web-based desktop interfaces inside the Windows application shell." },
+      { name: "CPAL", role: "Audio device access", detail: "Work with native microphone capture and audio input in Rust desktop software." },
+      { name: "Node.js", role: "Desktop tooling", detail: "Support desktop development workflows, scripts and application-side services." }
     ],
-    snippetTitle: "A small Rust function", snippetLanguage: "RUST",
+    snippetTitle: "A small Rust data type", snippetLanguage: "RUST",
     snippet: [
       "#[derive(Debug)]",
       "struct AppStatus {",
@@ -103,51 +141,25 @@ const categories = [
     ].join("\n")
   },
   {
-    id: "interactive", index: "04", name: "3D & Interactive", descriptor: "Real-time visuals & physics", headline: "Make interaction tangible.",
-    summary: "Real-time 3D scenes, physics-driven gameplay and camera-based interaction across browser experiences and experimental projects.",
+    id: "ai", index: "05", name: "3D, AI & Vision", descriptor: "Real-time graphics & applied AI", headline: "Make software respond to the world.",
+    summary: "Interactive 3D scenes, physics-driven gameplay, computer vision and AI integrations—from browser experiments to offline-first desktop features.",
     projects: [
       { label: "Slingshot Game" },
-      { label: "Slingshot New" },
-      { label: "Hill Climb Game" }
+      { label: "Slingshot Valley" },
+      { label: "NexaControl" },
+      { label: "Coster GPT" }
     ],
     skills: [
-      { name: "Three.js", role: "3D rendering", detail: "Create interactive 3D scenes, materials, cameras and visual environments." },
-      { name: "React Three Fiber", role: "React-based 3D", detail: "Build declarative 3D scenes that fit naturally into React applications." },
-      { name: "Rapier Physics", role: "3D physics", detail: "Add rigid-body dynamics, collisions and physics-driven interactions." },
-      { name: "MediaPipe", role: "Vision & tracking", detail: "Use pretrained vision tasks for gesture and hand-tracking interactions." },
-      { name: "Matter.js", role: "2D physics", detail: "Power physics-based browser games with bodies, constraints and collisions." },
-      { name: "Godot", role: "Game development", detail: "Explore game scenes, input systems and gameplay logic with the Godot engine." },
-      { name: "GSAP", role: "Motion sequencing", detail: "Coordinate timelines and scroll-linked animation sequences." }
-    ],
-    snippetTitle: "A Matter.js physics world", snippetLanguage: "JS",
-    snippet: [
-      "import { Engine, Bodies, Composite } from \"matter-js\";",
-      "",
-      "const engine = Engine.create();",
-      "const ground = Bodies.rectangle(",
-      "  400, 390, 800, 20, { isStatic: true }",
-      ");",
-      "",
-      "Composite.add(engine.world, ground);",
-      "Engine.update(engine, 1000 / 60);"
-    ].join("\n")
-  },
-  {
-    id: "ai", index: "05", name: "AI & Automation", descriptor: "Applied AI & local models", headline: "Build smarter workflows.",
-    summary: "AI integrations and offline-first experiments—from model-powered product features to local inference, speech and computer vision.",
-    projects: [
-      { label: "NexaControl", href: "https://github.com/nmcosta5/Nexa-Control" },
-      { label: "Nexora", href: "https://github.com/nmcosta5/Nexora" },
-      { label: "Coster GPT", href: "https://github.com/nmcosta5/Coster-GPT" }
-    ],
-    skills: [
-      { name: "Google GenAI", role: "Generative AI APIs", detail: "Integrate generative model capabilities into product workflows and application features." },
-      { name: "Hugging Face Transformers", role: "Model tooling", detail: "Work with pretrained models and on-device inference pipelines." },
+      { name: "Three.js", role: "3D rendering", detail: "Create real-time 3D scenes, materials, cameras and visual environments." },
+      { name: "React Three Fiber", role: "React-based 3D", detail: "Build declarative 3D scenes inside React applications." },
+      { name: "Rapier Physics", role: "3D physics engine", detail: "Add rigid-body dynamics, collisions and physics-driven game interactions." },
+      { name: "Matter.js", role: "2D physics engine", detail: "Power browser games with rigid bodies, constraints and collision simulation." },
+      { name: "MediaPipe", role: "Computer vision", detail: "Use pretrained hand and gesture recognition for camera-based interactions." },
+      { name: "Google GenAI", role: "Generative AI integration", detail: "Connect generative AI capabilities to application features and workflows." },
       { name: "Ollama", role: "Local model runtime", detail: "Run and connect to local language models through a loopback service." },
-      { name: "sherpa-onnx", role: "Speech inference", detail: "Explore local speech recognition pipelines with ONNX-based runtimes." },
-      { name: "ONNX", role: "Model runtime format", detail: "Prepare and run interoperable machine-learning models in local workflows." },
-      { name: "MediaPipe", role: "On-device vision", detail: "Use hand and gesture recognition to connect camera input with application interactions." },
-      { name: "Automation", role: "Workflow design", detail: "Connect tools and repeatable workflows while keeping permissions and user control explicit." }
+      { name: "Hugging Face Transformers", role: "Pretrained model tooling", detail: "Work with pretrained models and local inference workflows." },
+      { name: "sherpa-onnx", role: "Speech recognition runtime", detail: "Explore offline speech-recognition pipelines with ONNX-based models." },
+      { name: "ONNX", role: "Machine-learning runtime format", detail: "Prepare and run interoperable machine-learning models in local workflows." }
     ],
     snippetTitle: "A local Ollama request", snippetLanguage: "JS",
     snippet: [
@@ -226,16 +238,16 @@ export default function TechStackSection() {
       <div className="merci-tech-inner">
         <header className="merci-tech-heading">
           <div>
-            <p className="merci-tech-kicker">THE TOOLBOX / BUILT THROUGH PROJECTS</p>
+            <p className="merci-tech-kicker">TECHNICAL TOOLKIT / LANGUAGES & SKILLS</p>
             <h2 id="merci-tech-title">The stack behind <span>the work.</span></h2>
           </div>
-          <p className="merci-tech-intro">A practical toolkit shaped by the products, experiments and systems I build—not just a list of logos.</p>
+          <p className="merci-tech-intro">Languages, frameworks and systems I have used across my own web, desktop, AI and game-development projects.</p>
         </header>
 
         <div className="merci-tech-layout">
           <div className="merci-tech-visual-column">
             <div className="merci-tech-visual-label">
-              <span>INTERACTIVE STACK CARDS</span>
+              <span>INTERACTIVE TECHNOLOGY CARDS</span>
               <span>HOVER / SELECT</span>
             </div>
             <div className="merci-tech-bounce-stage">
@@ -273,7 +285,7 @@ export default function TechStackSection() {
                 </button>
               ))}
             </div>
-            <p className="merci-tech-visual-footnote">Select any card to explore the technologies I use in that area.</p>
+            <p className="merci-tech-visual-footnote">Select a card to explore the languages and technologies used across that part of my work.</p>
           </div>
 
           <div className="merci-tech-workspace">
@@ -287,13 +299,13 @@ export default function TechStackSection() {
               <div className="merci-tech-projects">
                 <span>PROJECT CONTEXT</span>
                 {category.projects.map(project => (
-                  {project.href ? (
+                  project.href ? (
                     <a key={project.label} href={project.href} target="_blank" rel="noreferrer">
                       {project.label}<ArrowUpRight size={12} />
                     </a>
                   ) : (
                     <span key={project.label} className="merci-tech-project-tag">{project.label}</span>
-                  )}
+                  )
                 ))}
               </div>
             </div>
