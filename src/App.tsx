@@ -233,6 +233,7 @@ function PortfolioApp() {
             <Lanyard
               frontImage={portfolio.profile.heroImage}
               backImage={portfolio.profile.heroBackImage}
+              strapImage={undefined}
               imageFit="cover"
               orientation="portrait"
               size={0.54}
@@ -248,6 +249,7 @@ function PortfolioApp() {
               breeze={0}
               interactive
               intro={false}
+              style={{}}
             />
           </div>
           <div className="merci-hero-copy">
@@ -285,6 +287,7 @@ function PortfolioApp() {
                 fontWeight={800}
                 fontFamily="Outfit, sans-serif"
                 glow={false}
+                style={{}}
               />
             </div>
             <div className="merci-about-role" aria-label="Software Developer">
@@ -305,7 +308,8 @@ function PortfolioApp() {
                 refoldAngle={45}
                 perspective={700}
                 creaseShading={0.55}
-                fontSize="clamp(2.1rem, 5.4vw, 4.4rem)"
+                fontSize={72}
+                style={{ "--fold-text-font-size": "clamp(2.1rem, 5.4vw, 4.4rem)" }}
                 fontWeight={800}
                 color="#eaf1f5"
               />
