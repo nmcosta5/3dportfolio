@@ -128,18 +128,71 @@ export default function App() {
         // Complete the About sequence, then hold the frame for the project scene.
         .to({}, { duration: 0.08 }, 0.92);
 
-      // The frame remains pinned while this second trigger gives the projects
-      // a long, independent scroll runway after the About animation completes.
+      // Each scene replaces the previous one inside the same sticky viewport.
+      // The project carousel gets its own scroll range, followed by the tech strip
+      // and then the contact scene.
+      const isCompact = () => window.matchMedia("(max-width: 680px)").matches;
+      const techSection = track.querySelector(".merci-tech-section");
+      const techViewport = track.querySelector(".merci-tech-viewport");
+      const techStrip = track.querySelector(".merci-tech-grid");
+
       ScrollTrigger.create({
         trigger: track,
         start: () => track.offsetTop + window.innerHeight * 8.28,
-        end: () => track.offsetTop + track.offsetHeight - window.innerHeight,
+        end: () => track.offsetTop + window.innerHeight * (isCompact() ? 11.2 : 13.05),
         invalidateOnRefresh: true,
         onUpdate: self => {
           const nextProgress = Math.max(0, Math.min(1, self.progress));
           setProjectProgress(current => Math.abs(current - nextProgress) > 0.001 ? nextProgress : current);
         }
       });
+
+      if (techSection && techViewport && techStrip) {
+        const techStart = () => track.offsetTop + window.innerHeight * (isCompact() ? 11.4 : 13.25);
+        const techDistance = () => Math.max(0, techStrip.scrollWidth - techViewport.clientWidth);
+
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: track,
+            start: () => techStart() - window.innerHeight * 0.18,
+            end: () => techStart() + techDistance() + window.innerHeight * 0.9,
+            scrub: 1,
+            invalidateOnRefresh: true
+          }
+        })
+          .to(".merci-projects-panel", {
+            autoAlpha: 0,
+            duration: 0.12,
+            ease: "none"
+          }, 0)
+          .fromTo(".merci-tech-section", {
+            autoAlpha: 0,
+            y: 26
+          }, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.14,
+            ease: "power2.out"
+          }, 0.02)
+          .set(".merci-tech-section", { pointerEvents: "auto" }, 0.08)
+          .to(".merci-tech-section", {
+            autoAlpha: 0,
+            y: -20,
+            duration: 0.1,
+            ease: "none"
+          }, 0.86)
+          .set(".merci-tech-section", { pointerEvents: "none" }, 0.98)
+          .fromTo(".merci-next-panel", {
+            autoAlpha: 0,
+            y: 30
+          }, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.12,
+            ease: "power2.out"
+          }, 0.88)
+          .set(".merci-next-panel", { pointerEvents: "auto" }, 0.9);
+      }
     }, track);
 
     return () => context.revert();
@@ -303,16 +356,16 @@ export default function App() {
             />}
           </div>
         </section>
+        <TechStackSection />
+        <section className="merci-next-panel" aria-label="Contact">
+          <p className="merci-next-kicker">WHAT'S NEXT</p>
+          <h2>Let’s build something <span>meaningful.</span></h2>
+          <p>Have an idea, a project, or an opportunity in mind?</p>
+          <a href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight size={16} /></a>
+        </section>
         <span className="merci-location">RWANDA · AVAILABLE FOR REMOTE COLLABORATION</span>
       </main>
     </div>
-    <TechStackSection />
-    <section className="merci-next-panel" aria-label="Next section">
-      <p className="merci-next-kicker">WHAT'S NEXT</p>
-      <h2>Let’s build something <span>meaningful.</span></h2>
-      <p>Have an idea, a project, or an opportunity in mind?</p>
-      <a href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight size={16} /></a>
-    </section>
     </>
   );
 }
