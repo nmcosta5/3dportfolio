@@ -1,3 +1,6 @@
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./TechStackSection.css";
 
 const technologies = [
@@ -8,21 +11,18 @@ const technologies = [
   { name: "PHP", slug: "php", color: "777BB4" },
   { name: "HTML5", slug: "html5", color: "E34F26" },
   { name: "CSS3", slug: "css", color: "1572B6" },
-
   { name: "React", slug: "react", color: "61DAFB" },
   { name: "Vite", slug: "vite", color: "646CFF" },
   { name: "Tailwind CSS", slug: "tailwindcss", color: "06B6D4" },
   { name: "Framer Motion", slug: "framer", color: "0055FF" },
   { name: "GSAP", slug: "greensock", color: "88CE02" },
   { name: "React Router", slug: "reactrouter", color: "CA4245" },
-
   { name: "Node.js", slug: "nodedotjs", color: "5FA04E" },
   { name: "Express", slug: "express", color: "FFFFFF" },
   { name: "MySQL", slug: "mysql", color: "4479A1" },
   { name: "MongoDB", slug: "mongodb", color: "47A248" },
   { name: "Firebase", slug: "firebase", color: "DD2C00" },
   { name: "Socket.IO", slug: "socketdotio", color: "FFFFFF" },
-
   { name: "Tauri", slug: "tauri", color: "FFC131" },
   { name: "Electron", slug: "electron", color: "47848F" },
   { name: "Three.js", slug: "threedotjs", color: "FFFFFF" },
@@ -30,12 +30,10 @@ const technologies = [
   { name: "React Three Fiber", slug: "react", color: "61DAFB" },
   { name: "Rapier Physics", slug: "rust", color: "DEA584" },
   { name: "MediaPipe", slug: "google", color: "4285F4" },
-
   { name: "Google GenAI", slug: "googlegemini", color: "8E75B2" },
   { name: "Ollama", slug: "ollama", color: "FFFFFF" },
   { name: "Hugging Face", slug: "huggingface", color: "FFD21E" },
   { name: "ONNX", slug: "onnx", color: "005CED" },
-
   { name: "Git", slug: "git", color: "F05032" },
   { name: "GitHub", slug: "github", color: "FFFFFF" },
   { name: "npm", slug: "npm", color: "CB3837" },
@@ -45,33 +43,87 @@ const technologies = [
 ];
 
 export default function TechStackSection() {
+  const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+
+    if (!section || !viewport || !track) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Keep the strip manually scrollable when reduced motion is preferred.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+    if (getDistance() <= 0) return;
+
+    const context = gsap.context(() => {
+      gsap.to(track, {
+        x: () => -getDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => "+=" + getDistance(),
+          pin: section,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+    }, section);
+
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      cancelAnimationFrame(refreshFrame);
+      context.revert();
+    };
+  }, []);
+
   return (
-    <section className="merci-tech-section" id="tech-stack" aria-labelledby="merci-tech-title">
+    <section
+      className="merci-tech-section"
+      id="tech-stack"
+      ref={sectionRef}
+      aria-labelledby="merci-tech-title"
+    >
       <div className="merci-tech-inner">
         <header className="merci-tech-heading">
           <p>TECHNOLOGIES</p>
           <h2 id="merci-tech-title">My tech stack<span>.</span></h2>
         </header>
 
-        <div className="merci-tech-grid" aria-label="Programming languages and technologies">
-          {technologies.map((technology) => (
-            <div
-              className="merci-tech-card"
-              key={technology.name}
-              role="img"
-              tabIndex={0}
-              aria-label={technology.name}
-              title={technology.name}
-              data-name={technology.name}
-            >
-              <img
-                src={technology.src || `https://cdn.simpleicons.org/${technology.slug}/${technology.color}`}
-                alt=""
-                loading="lazy"
-                draggable="false"
-              />
-            </div>
-          ))}
+        <div
+          className="merci-tech-viewport"
+          ref={viewportRef}
+          aria-label="Programming languages and technologies"
+        >
+          <div className="merci-tech-grid" ref={trackRef}>
+            {technologies.map((technology) => (
+              <div
+                className="merci-tech-card"
+                key={technology.name}
+                role="img"
+                tabIndex={0}
+                aria-label={technology.name}
+                title={technology.name}
+                data-name={technology.name}
+              >
+                <img
+                  src={technology.src || `https://cdn.simpleicons.org/${technology.slug}/${technology.color}`}
+                  alt=""
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
