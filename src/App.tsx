@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, CalendarDays, Github } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import Lanyard from "./components/Lanyard.jsx";
 import ParticleText from "./components/ParticleText.jsx";
 import FallingText from "./components/FallingText.jsx";
@@ -24,13 +25,105 @@ function PortfolioApp() {
   const [textAnimationKey, setTextAnimationKey] = useState(0);
   const [showProjects, setShowProjects] = useState(false);
   const [projectProgress, setProjectProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+  const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
+
+  const getSceneScrollPosition = (section: string) => {
+    const track = trackRef.current;
+    if (!track) return window.scrollY;
+
+    const height = window.innerHeight;
+    const compact = window.matchMedia("(max-width: 680px)").matches;
+    const viewport = track.querySelector<HTMLElement>(".merci-tech-viewport");
+    const strip = track.querySelector<HTMLElement>(".merci-tech-grid");
+    const techDistance = viewport && strip
+      ? Math.max(0, strip.scrollWidth - viewport.clientWidth)
+      : 0;
+    const techStart = track.offsetTop + height * (compact ? 11.4 : 13.25);
+
+    switch (section) {
+      case "about":
+        return track.offsetTop + height * 4.3;
+      case "work":
+        return track.offsetTop + height * 10.25;
+      case "tech-stack":
+        return techStart + techDistance * 0.42;
+      case "contact":
+        return techStart + techDistance * 0.88 + height * 0.84;
+      default:
+        return track.offsetTop;
+    }
+  };
+
+  const navigateToScene = (section: string) => {
+    scrollTweenRef.current?.kill();
+    setActiveSection(section);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    scrollTweenRef.current = gsap.to(window, {
+      duration: reducedMotion ? 0.01 : 1.35,
+      ease: "power3.inOut",
+      scrollTo: { y: getSceneScrollPosition(section), autoKill: true },
+      overwrite: "auto",
+      onComplete: () => window.history.replaceState(null, "", "#" + section)
+    });
+  };
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
     const track = trackRef.current;
     if (!track) return;
 
+    const syncActiveNavigation = () => {
+      const height = window.innerHeight;
+      const compact = window.matchMedia("(max-width: 680px)").matches;
+      const viewport = track.querySelector<HTMLElement>(".merci-tech-viewport");
+      const strip = track.querySelector<HTMLElement>(".merci-tech-grid");
+      const techDistance = viewport && strip
+        ? Math.max(0, strip.scrollWidth - viewport.clientWidth)
+        : 0;
+      const techStart = height * (compact ? 11.4 : 13.25);
+      const scrollPosition = window.scrollY - track.offsetTop;
+
+      let nextSection = "home";
+      if (scrollPosition >= techStart + techDistance * 0.88 + height * 0.78) {
+        nextSection = "contact";
+      } else if (scrollPosition >= techStart - height * 0.14) {
+        nextSection = "tech-stack";
+      } else if (scrollPosition >= height * 8.25) {
+        nextSection = "work";
+      } else if (scrollPosition >= height * 1.45) {
+        nextSection = "about";
+      }
+
+      setActiveSection(current => current === nextSection ? current : nextSection);
+    };
+
+    window.addEventListener("scroll", syncActiveNavigation, { passive: true });
+    window.addEventListener("resize", syncActiveNavigation);
+    syncActiveNavigation();
+
     const context = gsap.context(() => {
+      gsap.fromTo(".merci-nav", {
+        y: -16,
+        autoAlpha: 0,
+        scale: 0.97
+      }, {
+        y: 0,
+        autoAlpha: 1,
+        scale: 1,
+        duration: 0.82,
+        delay: 0.08,
+        ease: "power3.out"
+      });
+      gsap.from(".merci-links a", {
+        y: -7,
+        autoAlpha: 0,
+        duration: 0.48,
+        delay: 0.2,
+        stagger: 0.065,
+        ease: "power2.out"
+      });
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: track,
@@ -206,7 +299,22 @@ function PortfolioApp() {
       }
     }, track);
 
-    return () => context.revert();
+    const validSections = ["home", "about", "work", "tech-stack", "contact"];
+    const initialHash = window.location.hash.slice(1);
+    const initialHashFrame = validSections.includes(initialHash)
+      ? requestAnimationFrame(() => {
+          window.scrollTo({ top: getSceneScrollPosition(initialHash), behavior: "auto" });
+          syncActiveNavigation();
+        })
+      : 0;
+
+    return () => {
+      if (initialHashFrame) cancelAnimationFrame(initialHashFrame);
+      window.removeEventListener("scroll", syncActiveNavigation);
+      window.removeEventListener("resize", syncActiveNavigation);
+      scrollTweenRef.current?.kill();
+      context.revert();
+    };
   }, []);
 
   return (
@@ -216,19 +324,53 @@ function PortfolioApp() {
         <div className="merci-sky" aria-hidden="true" />
         <header className="merci-nav-wrap">
           <nav className="merci-nav" aria-label="Main navigation">
-            <a className="merci-avatar" href={portfolio.profile.githubUrl} aria-label="Home"></a>
+            <a
+              className="merci-avatar"
+              href="#home"
+              aria-label="Go to home"
+              onClick={event => {
+                event.preventDefault();
+                navigateToScene("home");
+              }}
+            >
+              <span>NM</span>
+            </a>
             <div className="merci-links">
-              {links.map(link => (
-                <a key={link.label} href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label}</a>
-              ))}
+              {links.map(link => {
+                const section = link.href.startsWith("#") ? link.href.slice(1) : "";
+                const isSceneLink = ["home", "about", "work", "tech-stack", "contact"].includes(section);
+                const isActive = isSceneLink && activeSection === section;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className={isActive ? "is-active" : undefined}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={event => {
+                      if (!isSceneLink) return;
+                      event.preventDefault();
+                      navigateToScene(section);
+                    }}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </div>
-            <a className="merci-nav-cta" href={"mailto:" + portfolio.contact.email + "?subject=" + encodeURIComponent(portfolio.contact.subject)}>
+            <a
+              className="merci-nav-cta"
+              href={"mailto:" + portfolio.contact.email + "?subject=" + encodeURIComponent(portfolio.contact.subject)}
+              aria-label="Book a call"
+              title="Book a call"
+            >
               <CalendarDays size={17} strokeWidth={1.8} /> <span>Book a call</span>
             </a>
           </nav>
         </header>
 
-        <section className="merci-hero" aria-label="Introduction">
+        <section className="merci-hero" id="home" aria-label="Introduction">
           <div className="merci-lanyard-stage">
             <Lanyard
               frontImage={portfolio.profile.heroImage}
@@ -260,7 +402,7 @@ function PortfolioApp() {
           </div>
         </section>
 
-        <section className="merci-about-panel" aria-label="About me">
+        <section className="merci-about-panel" id="about" aria-label="About me">
           <div className="merci-about-content">
             <p className="merci-about-kicker">{portfolio.profile.kicker} <span>— {portfolio.profile.location}</span></p>
             <div className="merci-about-title">
@@ -339,7 +481,7 @@ function PortfolioApp() {
             </div>
           </div>
         </section>
-        <section className="merci-projects-panel" aria-label="Selected projects">
+        <section className="merci-projects-panel" id="work" aria-label="Selected projects">
           <div className="merci-projects-heading">
             <p className="merci-projects-kicker">SELECTED WORK <span>— {portfolio.appearance.projectDateLabel}</span></p>
             <h2>Projects<span>.</span></h2>
@@ -372,7 +514,7 @@ function PortfolioApp() {
           </div>
         </section>
         <TechStackSection />
-        <section className="merci-next-panel" aria-label="Contact">
+        <section className="merci-next-panel" id="contact" aria-label="Contact">
           <p className="merci-next-kicker">{portfolio.contact.kicker}</p>
           <h2>{portfolio.contact.title} <span>{portfolio.contact.accentTitle}</span></h2>
           <p>{portfolio.contact.description}</p>
