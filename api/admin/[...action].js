@@ -11,7 +11,8 @@ const MAX_UPLOAD_BYTES = 2_800_000;
 const attempts = new Map();
 
 function send(res, status, payload) {
-  res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store, max-age=0");
   return res.end(JSON.stringify(payload));
 }
