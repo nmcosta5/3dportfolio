@@ -149,8 +149,8 @@ function validatePortfolio(config) {
     return "The portfolio contains too many items.";
   }
   if (typeof config.contact.email !== "string" ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(config.contact.email)) return "Enter a valid contact email.";
-  if (config.profile.githubUrl && !/^https:\\/\\//i.test(config.profile.githubUrl)) return "The profile link must use HTTPS.";
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.contact.email)) return "Enter a valid contact email.";
+  if (config.profile.githubUrl && !/^https:\/\//i.test(config.profile.githubUrl)) return "The profile link must use HTTPS.";
   const projectIds = new Set();
   for (const project of config.projects) {
     if (!/^[a-z0-9-]{2,64}$/.test(project.id || "")) return "Each project needs a valid lowercase ID.";
