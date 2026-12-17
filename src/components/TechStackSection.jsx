@@ -171,44 +171,28 @@ const categories = [
 
 const toolbelt = ["Git", "GitHub", "npm", "pnpm", "VS Code", "Vercel", "Render"];
 
-function escapeSvg(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
-  })[char]);
-}
-
-function makeCardImage(category, index) {
-  const accents = ["#8cc8e8", "#a4b9d2", "#b2c7d5", "#9eabd8", "#a9c5e4"];
-  const accent = accents[index % accents.length];
-  const tags = category.skills.slice(0, 4).map(skill => skill.name).join("  /  ");
-  const titleSize = category.name.length > 17 ? 38 : 46;
-  const svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">',
-    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#152432"/><stop offset=".56" stop-color="#0b141d"/><stop offset="1" stop-color="#05090e"/></linearGradient>',
-    '<radialGradient id="glow"><stop offset="0" stop-color="' + accent + '" stop-opacity=".3"/><stop offset="1" stop-color="' + accent + '" stop-opacity="0"/></radialGradient>',
-    '<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c9deed" stroke-opacity=".09" stroke-width="1"/></pattern></defs>',
-    '<rect width="520" height="520" rx="30" fill="url(#bg)"/><rect width="520" height="520" rx="30" fill="url(#grid)"/>',
-    '<circle cx="392" cy="155" r="210" fill="url(#glow)"/>',
-    '<path d="M36 384C146 310 258 440 484 316" stroke="' + accent + '" stroke-opacity=".32" stroke-width="2" fill="none"/>',
-    '<path d="M36 400C146 326 258 456 484 332" stroke="' + accent + '" stroke-opacity=".12" stroke-width="1" fill="none"/>',
-    '<rect x="34" y="34" width="58" height="4" rx="2" fill="' + accent + '"/>',
-    '<text x="34" y="68" fill="#d6e4ed" fill-opacity=".62" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">STACK / ' + category.index + '</text>',
-    '<text x="34" y="180" fill="#f5f8fa" font-family="Arial,sans-serif" font-size="' + titleSize + '" font-weight="700" letter-spacing="-1.5">' + escapeSvg(category.name.toUpperCase()) + '</text>',
-    '<text x="36" y="222" fill="' + accent + '" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">' + escapeSvg(category.descriptor.toUpperCase()) + '</text>',
-    '<path d="M36 260H484" stroke="#d8e6ef" stroke-opacity=".19"/>',
-    '<text x="36" y="308" fill="#f0f5f8" font-family="Arial,sans-serif" font-size="19">' + escapeSvg(category.headline) + '</text>',
-    '<text x="36" y="390" fill="#c4d1da" fill-opacity=".82" font-family="Arial,sans-serif" font-size="16">' + escapeSvg(tags) + '</text>',
-    '<text x="36" y="470" fill="#d5e2ea" fill-opacity=".42" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">NZABANA MERCI / 2026</text>',
-    '<circle cx="470" cy="56" r="8" fill="' + accent + '" fill-opacity=".8"/>',
-    '</svg>'
-  ].join("");
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-const cardImages = categories.map((category, index) => ({
-  src: makeCardImage(category, index),
-  alt: category.name + " technology stack card"
-}));
+const cardImages = [
+  {
+    src: "https://images.unsplash.com/photo-1724152312974-d4d48b8b36fd?w=480&h=480&fit=crop",
+    alt: "Frontend development workspace — React, TypeScript and web UI"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1762846818262-33c197852fa8?w=480&h=480&fit=crop",
+    alt: "Backend and data systems technology"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1721407964262-f9864b562453?w=480&h=480&fit=crop",
+    alt: "Desktop and systems development"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1776394254711-4a0d7345269a?w=480&h=480&fit=crop",
+    alt: "Interactive 3D and game development"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1763440519433-5467759054fc?w=480&h=480&fit=crop",
+    alt: "AI and automation technology"
+  }
+];
 
 export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState(0);
