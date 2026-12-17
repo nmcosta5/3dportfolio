@@ -502,3 +502,140 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
     pointer-events:auto;
   }
 }
+
+
+/* Scene-aware glass navigation: animated entry, responsive active state and clear focus. */
+.merci-nav{
+  position:relative;
+  border-color:rgba(224,239,249,.2);
+  background:linear-gradient(135deg,rgba(42,50,57,.84),rgba(17,23,29,.78));
+  box-shadow:0 14px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.merci-nav:hover{
+  border-color:rgba(224,239,249,.32);
+  box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.merci-avatar{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 12px rgba(0,0,0,.16);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;
+}
+.merci-avatar span{
+  position:relative;
+  z-index:1;
+  font:800 13px/1 'Outfit',sans-serif;
+  letter-spacing:-.08em;
+}
+.merci-avatar:hover{
+  transform:translateY(-2px) rotate(-4deg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 7px 20px rgba(0,0,0,.24);
+}
+.merci-links{
+  gap:clamp(3px,.55vw,9px);
+  padding:3px;
+}
+.merci-links a{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:37px;
+  padding:0 clamp(9px,1.05vw,14px);
+  border-radius:10px;
+  color:rgba(244,248,251,.7);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.1em;
+  transition:color .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.merci-links a::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border:1px solid rgba(173,211,234,.2);
+  border-radius:inherit;
+  background:linear-gradient(140deg,rgba(142,185,210,.2),rgba(255,255,255,.055));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 16px rgba(0,0,0,.12);
+  opacity:0;
+  transform:scale(.88);
+  transition:opacity .32s ease,transform .42s cubic-bezier(.2,.8,.2,1),border-color .32s ease;
+}
+.merci-links a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:5px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:var(--merci-accent,#8eb9d2);
+  box-shadow:0 0 10px var(--merci-accent,#8eb9d2);
+  opacity:0;
+  transform:translate(-50%,3px) scale(.5);
+  transition:opacity .28s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.merci-links a:hover,
+.merci-links a[aria-current="location"]{
+  color:#fff;
+}
+.merci-links a:hover{
+  transform:translateY(-1px);
+}
+.merci-links a:hover::before,
+.merci-links a[aria-current="location"]::before{
+  opacity:1;
+  transform:scale(1);
+}
+.merci-links a[aria-current="location"]::before{
+  border-color:rgba(174,214,239,.34);
+  background:linear-gradient(140deg,rgba(142,185,210,.25),rgba(255,255,255,.08));
+}
+.merci-links a[aria-current="location"]::after{
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+}
+.merci-links a:focus-visible,
+.merci-avatar:focus-visible,
+.merci-nav-cta:focus-visible{
+  outline:2px solid var(--merci-accent,#8eb9d2);
+  outline-offset:4px;
+}
+.merci-nav-cta{
+  box-shadow:0 3px 12px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,background .35s ease;
+}
+.merci-nav-cta:hover{
+  transform:translateY(-2px) scale(1.025);
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.8);
+}
+@media(max-width:680px){
+  .merci-nav{gap:6px;padding:5px}
+  .merci-avatar{width:34px;height:34px}
+  .merci-links{min-width:0;flex:1;justify-content:space-between;gap:2px;padding:2px}
+  .merci-links a{
+    flex:1;
+    min-width:0;
+    min-height:34px;
+    padding:0 clamp(4px,1.25vw,9px);
+    font-size:clamp(7px,1.8vw,9px);
+    letter-spacing:.055em;
+  }
+  .merci-links a::after{bottom:4px}
+  .merci-nav-cta{width:36px;min-width:36px;min-height:36px;padding:0}
+  .merci-nav-cta span{display:none}
+}
+@media(max-width:390px){
+  .merci-nav{gap:4px}
+  .merci-avatar{width:31px;height:31px}
+  .merci-avatar span{font-size:11px}
+  .merci-links a{font-size:7px;padding:0 3px;letter-spacing:.025em}
+  .merci-nav-cta{width:33px;min-width:33px;min-height:33px}
+}
+@media(prefers-reduced-motion:reduce){
+  .merci-nav,.merci-nav *{animation:none!important;transition:none!important}
+}
