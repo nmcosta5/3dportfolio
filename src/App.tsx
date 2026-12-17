@@ -160,10 +160,13 @@ export default function App() {
             invalidateOnRefresh: true
           }
         })
-          .to(".merci-projects-panel", {
+          .fromTo(".merci-projects-panel", {
+            autoAlpha: 1
+          }, {
             autoAlpha: 0,
             duration: 0.12,
-            ease: "none"
+            ease: "none",
+            immediateRender: false
           }, 0)
           .fromTo(".merci-tech-section", {
             autoAlpha: 0,
@@ -172,14 +175,19 @@ export default function App() {
             autoAlpha: 1,
             y: 0,
             duration: 0.14,
-            ease: "power2.out"
+            ease: "power2.out",
+            immediateRender: false
           }, 0.02)
           .set(".merci-tech-section", { pointerEvents: "auto" }, 0.08)
-          .to(".merci-tech-section", {
+          .fromTo(".merci-tech-section", {
+            autoAlpha: 1,
+            y: 0
+          }, {
             autoAlpha: 0,
             y: -20,
             duration: 0.1,
-            ease: "none"
+            ease: "none",
+            immediateRender: false
           }, 0.86)
           .set(".merci-tech-section", { pointerEvents: "none" }, 0.98)
           .fromTo(".merci-next-panel", {
@@ -189,7 +197,8 @@ export default function App() {
             autoAlpha: 1,
             y: 0,
             duration: 0.12,
-            ease: "power2.out"
+            ease: "power2.out",
+            immediateRender: false
           }, 0.88)
           .set(".merci-next-panel", { pointerEvents: "auto" }, 0.9);
       }
