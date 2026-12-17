@@ -1,0 +1,314 @@
+{
+  "profile": {
+    "name": "Nzabana Merci",
+    "role": "Software Developer",
+    "kicker": "A LITTLE ABOUT ME",
+    "location": "RWANDA",
+    "bio": "I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools.",
+    "heroImage": "/IMG-20250726-WA0034.jpg",
+    "heroBackImage": "/profile-card-back.svg",
+    "githubUrl": "https://github.com/nmcosta5",
+    "availability": "RWANDA · AVAILABLE FOR REMOTE COLLABORATION"
+  },
+  "navigation": [
+    {
+      "label": "WORK",
+      "href": "https://github.com/nmcosta5",
+      "external": true
+    },
+    {
+      "label": "SERVICES",
+      "href": "mailto:nmcost5@gmail.com?subject=Development%20inquiry",
+      "external": false
+    },
+    {
+      "label": "ABOUT",
+      "href": "https://github.com/nmcosta5",
+      "external": true
+    },
+    {
+      "label": "STACK",
+      "href": "#tech-stack",
+      "external": false
+    },
+    {
+      "label": "CONTACT",
+      "href": "mailto:nmcost5@gmail.com",
+      "external": false
+    }
+  ],
+  "contact": {
+    "email": "nmcost5@gmail.com",
+    "subject": "Let's work together",
+    "heroPrimaryLabel": "Book a call",
+    "heroSecondaryLabel": "See my work",
+    "kicker": "WHAT'S NEXT",
+    "title": "Let’s build something",
+    "accentTitle": "meaningful.",
+    "description": "Have an idea, a project, or an opportunity in mind?",
+    "buttonLabel": "Start a conversation"
+  },
+  "projects": [
+    {
+      "id": "agasobanuye-free",
+      "title": "Agasobanuye Free",
+      "subtitle": "Streaming platform",
+      "alt": "Dark streaming interface on a laptop screen",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85&auto=format&fit=crop",
+      "href": "https://github.com/nmcosta5/Agsobanuye-New",
+      "description": "A streaming platform project.",
+      "tags": [
+        "React",
+        "Web"
+      ],
+      "featured": true,
+      "files": []
+    },
+    {
+      "id": "sonora",
+      "title": "Sonora",
+      "subtitle": "Music experience",
+      "alt": "Audio production studio with mixing equipment",
+      "image": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=85&auto=format&fit=crop",
+      "href": "https://github.com/nmcosta5/Sonora",
+      "description": "A music-focused digital experience.",
+      "tags": [
+        "React",
+        "Audio"
+      ],
+      "featured": true,
+      "files": []
+    },
+    {
+      "id": "slingshot-game",
+      "title": "Slingshot Game",
+      "subtitle": "Gesture-controlled game",
+      "alt": "Gaming setup with a glowing monitor",
+      "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85&auto=format&fit=crop",
+      "href": "https://github.com/nmcosta5/slingshotgame",
+      "description": "A gesture-controlled game prototype.",
+      "tags": [
+        "Three.js",
+        "MediaPipe"
+      ],
+      "featured": true,
+      "files": []
+    },
+    {
+      "id": "nexora",
+      "title": "Nexora",
+      "subtitle": "Digital toolkit",
+      "alt": "Mobile application interface displayed on a phone",
+      "image": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&q=85&auto=format&fit=crop",
+      "href": "https://nexora-07sj.onrender.com",
+      "description": "A collection of practical digital tools.",
+      "tags": [
+        "React",
+        "TypeScript"
+      ],
+      "featured": true,
+      "files": []
+    },
+    {
+      "id": "vocalpiano",
+      "title": "VocalPiano",
+      "subtitle": "Voice and piano",
+      "alt": "Musician performing with a keyboard",
+      "image": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1400&q=85&auto=format&fit=crop",
+      "href": "https://github.com/nmcosta5/Vocal-Piano",
+      "description": "A voice and piano interaction project.",
+      "tags": [
+        "Audio",
+        "Web"
+      ],
+      "featured": true,
+      "files": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "JavaScript",
+      "slug": "javascript",
+      "color": "F7DF1E"
+    },
+    {
+      "name": "TypeScript",
+      "slug": "typescript",
+      "color": "3178C6"
+    },
+    {
+      "name": "Rust",
+      "slug": "rust",
+      "color": "DEA584"
+    },
+    {
+      "name": "Python",
+      "slug": "python",
+      "color": "3776AB"
+    },
+    {
+      "name": "PHP",
+      "slug": "php",
+      "color": "777BB4"
+    },
+    {
+      "name": "HTML5",
+      "slug": "html5",
+      "color": "E34F26"
+    },
+    {
+      "name": "CSS3",
+      "slug": "css",
+      "color": "1572B6"
+    },
+    {
+      "name": "React",
+      "slug": "react",
+      "color": "61DAFB"
+    },
+    {
+      "name": "Vite",
+      "slug": "vite",
+      "color": "646CFF"
+    },
+    {
+      "name": "Tailwind CSS",
+      "slug": "tailwindcss",
+      "color": "06B6D4"
+    },
+    {
+      "name": "Framer Motion",
+      "slug": "framer",
+      "color": "0055FF"
+    },
+    {
+      "name": "GSAP",
+      "slug": "greensock",
+      "color": "88CE02"
+    },
+    {
+      "name": "React Router",
+      "slug": "reactrouter",
+      "color": "CA4245"
+    },
+    {
+      "name": "Node.js",
+      "slug": "nodedotjs",
+      "color": "5FA04E"
+    },
+    {
+      "name": "Express",
+      "slug": "express",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "MySQL",
+      "slug": "mysql",
+      "color": "4479A1"
+    },
+    {
+      "name": "MongoDB",
+      "slug": "mongodb",
+      "color": "47A248"
+    },
+    {
+      "name": "Firebase",
+      "slug": "firebase",
+      "color": "DD2C00"
+    },
+    {
+      "name": "Socket.IO",
+      "slug": "socketdotio",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "Tauri",
+      "slug": "tauri",
+      "color": "FFC131"
+    },
+    {
+      "name": "Electron",
+      "slug": "electron",
+      "color": "47848F"
+    },
+    {
+      "name": "Three.js",
+      "slug": "threedotjs",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "Matter.js",
+      "slug": "javascript",
+      "color": "F7DF1E"
+    },
+    {
+      "name": "React Three Fiber",
+      "slug": "react",
+      "color": "61DAFB"
+    },
+    {
+      "name": "Rapier Physics",
+      "slug": "rust",
+      "color": "DEA584"
+    },
+    {
+      "name": "MediaPipe",
+      "slug": "google",
+      "color": "4285F4"
+    },
+    {
+      "name": "Google GenAI",
+      "slug": "googlegemini",
+      "color": "8E75B2"
+    },
+    {
+      "name": "Ollama",
+      "slug": "ollama",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "Hugging Face",
+      "slug": "huggingface",
+      "color": "FFD21E"
+    },
+    {
+      "name": "ONNX",
+      "slug": "onnx",
+      "color": "005CED"
+    },
+    {
+      "name": "Git",
+      "slug": "git",
+      "color": "F05032"
+    },
+    {
+      "name": "GitHub",
+      "slug": "github",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "npm",
+      "slug": "npm",
+      "color": "CB3837"
+    },
+    {
+      "name": "VS Code",
+      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
+    },
+    {
+      "name": "Vercel",
+      "slug": "vercel",
+      "color": "FFFFFF"
+    },
+    {
+      "name": "Render",
+      "slug": "render",
+      "color": "46E3B7"
+    }
+  ],
+  "appearance": {
+    "accent": "#8eb9d2",
+    "background": "#03070b",
+    "projectDateLabel": "2024 / 2026"
+  }
+}
