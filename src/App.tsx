@@ -7,12 +7,13 @@ import ParticleText from "./components/ParticleText.jsx";
 import FallingText from "./components/FallingText.jsx";
 import FoldText from "./components/FoldText.jsx";
 import FlexCarousel from "./components/FlexCarousel.jsx";
+import TechStackSection from "./components/TechStackSection.jsx";
 
 const links = [
   { label: "WORK", href: "https://github.com/nmcosta5", external: true },
   { label: "SERVICES", href: "mailto:nmcost5@gmail.com?subject=Development%20inquiry" },
   { label: "ABOUT", href: "https://github.com/nmcosta5", external: true },
-  { label: "NOTES", href: "https://github.com/nmcosta5?tab=repositories", external: true },
+  { label: "STACK", href: "#tech-stack" },
   { label: "CONTACT", href: "mailto:nmcost5@gmail.com" }
 ];
 
@@ -305,6 +306,7 @@ export default function App() {
         <span className="merci-location">RWANDA · AVAILABLE FOR REMOTE COLLABORATION</span>
       </main>
     </div>
+    <TechStackSection />
     <section className="merci-next-panel" aria-label="Next section">
       <p className="merci-next-kicker">WHAT'S NEXT</p>
       <h2>Let’s build something <span>meaningful.</span></h2>
