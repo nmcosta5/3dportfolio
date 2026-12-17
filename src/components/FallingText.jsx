@@ -47,6 +47,32 @@ const springEase = () =>
     ? SPRING
     : 'cubic-bezier(0.34, 1.4, 0.64, 1)';
 
+/**
+ * @param {{
+ *   text?: string,
+ *   highlightWords?: string[],
+ *   highlightClass?: string,
+ *   trigger?: string,
+ *   variant?: string,
+ *   split?: string,
+ *   gravity?: number,
+ *   bounciness?: number,
+ *   scatter?: number,
+ *   stagger?: number,
+ *   order?: string,
+ *   draggable?: boolean,
+ *   mouseConstraintStiffness?: number,
+ *   cursorPush?: number,
+ *   restoreDelay?: number,
+ *   fontSize?: string | number,
+ *   accentColor?: string,
+ *   theme?: string,
+ *   backgroundColor?: string,
+ *   wireframes?: boolean,
+ *   className?: string,
+ *   style?: object
+ * }} props
+ */
 const FallingText = ({
   text = '',
   highlightWords = [],
