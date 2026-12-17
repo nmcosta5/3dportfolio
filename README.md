@@ -47,3 +47,27 @@ The project can be deployed to Vercel, Netlify or any static hosting provider. F
 ---
 
 Designed and built by **Nzabana Merci** · Rwanda · 2026
+
+## Private admin dashboard
+
+Open /nmcosta to manage the portfolio content. The dashboard supports profile and hero copy, navigation, contact details, the horizontal technology strip, featured projects, project covers and downloadable attachments.
+
+Portfolio content is stored in src/data/portfolio.json. Uploaded project assets are stored under public/uploads/projects/. Saving dashboard changes writes a commit to the main branch; the connected hosting project can then build and publish the new version.
+
+### One-time Vercel setup
+
+The admin API is server-side. Add these environment variables to the Vercel project (Project Settings → Environment Variables):
+
+| Variable | Purpose |
+| --- | --- |
+| ADMIN_PASSWORD | A strong, unique password for /nmcosta |
+| ADMIN_SESSION_SECRET | A cryptographically random secret with at least 32 characters |
+| GITHUB_TOKEN | A GitHub fine-grained personal access token with Contents: Read and write access to nmcosta5/3dportfolio |
+
+Do not place these secrets in React code, src/data/portfolio.json, or any committed .env file. After adding or changing environment variables, redeploy the Vercel project.
+
+The dashboard uses a signed, HTTP-only, SameSite=Strict session cookie with an eight-hour expiry. Login attempts are rate-limited. Uploads currently accept PNG, JPG, WebP, GIF, PDF, ZIP, Markdown, TXT and CSV files up to 2.8 MB each. Executable web files such as HTML and JavaScript are deliberately not accepted as public uploads.
+
+### Local development
+
+The visual dashboard is available at http://localhost:5173/nmcosta, but the admin API is a Vercel serverless function. Sign-in and GitHub publishing require a Vercel deployment with the three server-side environment variables configured.
