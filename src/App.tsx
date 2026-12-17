@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, CalendarDays, Github } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,16 +8,18 @@ import FallingText from "./components/FallingText.jsx";
 import FoldText from "./components/FoldText.jsx";
 import FlexCarousel from "./components/FlexCarousel.jsx";
 import TechStackSection from "./components/TechStackSection.jsx";
+import AdminDashboard from "./components/AdminDashboard.jsx";
+import portfolio from "./data/portfolio.json";
 
-const links = [
-  { label: "WORK", href: "https://github.com/nmcosta5", external: true },
-  { label: "SERVICES", href: "mailto:nmcost5@gmail.com?subject=Development%20inquiry" },
-  { label: "ABOUT", href: "https://github.com/nmcosta5", external: true },
-  { label: "STACK", href: "#tech-stack" },
-  { label: "CONTACT", href: "mailto:nmcost5@gmail.com" }
-];
+const links = portfolio.navigation;
 
 export default function App() {
+  const route = window.location.pathname.replace(/\\/+$/, "") || "/";
+  return route === "/nmcosta" ? <AdminDashboard /> : <PortfolioApp />;
+}
+
+function PortfolioApp() {
+  const themeStyle = { "--merci-accent": portfolio.appearance.accent } as CSSProperties;
   const trackRef = useRef<HTMLDivElement>(null);
   const [textAnimationKey, setTextAnimationKey] = useState(0);
   const [showProjects, setShowProjects] = useState(false);
@@ -209,7 +211,7 @@ export default function App() {
 
   return (
     <>
-    <div className="merci-scroll-track" ref={trackRef}>
+    <div className="merci-scroll-track" ref={trackRef} style={themeStyle}>
       <main className="merci-frame">
         <div className="merci-sky" aria-hidden="true" />
         <header className="merci-nav-wrap">
@@ -229,8 +231,8 @@ export default function App() {
         <section className="merci-hero" aria-label="Introduction">
           <div className="merci-lanyard-stage">
             <Lanyard
-              frontImage="/IMG-20250726-WA0034.jpg"
-              backImage="/profile-card-back.svg"
+              frontImage={portfolio.profile.heroImage}
+              backImage={portfolio.profile.heroBackImage}
               imageFit="cover"
               orientation="portrait"
               size={0.54}
@@ -250,19 +252,19 @@ export default function App() {
           </div>
           <div className="merci-hero-copy">
             <div className="merci-actions">
-              <a className="merci-primary" href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together"><CalendarDays size={17} /> Book a call</a>
-              <a className="merci-secondary" href="https://github.com/nmcosta5" target="_blank" rel="noreferrer"><Github size={16} /> See my work <ArrowUpRight size={14} /></a>
+              <a className="merci-primary" href={"mailto:" + portfolio.contact.email + "?subject=" + encodeURIComponent(portfolio.contact.subject)}><CalendarDays size={17} /> {portfolio.contact.heroPrimaryLabel}</a>
+              <a className="merci-secondary" href={portfolio.profile.githubUrl} target="_blank" rel="noreferrer"><Github size={16} /> {portfolio.contact.heroSecondaryLabel} <ArrowUpRight size={14} /></a>
             </div>
           </div>
         </section>
 
         <section className="merci-about-panel" aria-label="About me">
           <div className="merci-about-content">
-            <p className="merci-about-kicker">A LITTLE ABOUT ME <span>— RWANDA</span></p>
+            <p className="merci-about-kicker">{portfolio.profile.kicker} <span>— {portfolio.profile.location}</span></p>
             <div className="merci-about-title">
               <ParticleText
                 key={`particle-${textAnimationKey}`}
-                text="Nzabana Merci"
+                text={portfolio.profile.name}
                 particleSize={2.2}
                 density={5}
                 color="#f4f7fa"
@@ -287,7 +289,7 @@ export default function App() {
             </div>
             <div className="merci-about-role" aria-label="Software Developer">
               <FoldText
-                text="Software Developer"
+                text={portfolio.profile.role}
                 foldStyle="paper"
                 splitBy="char"
                 hinge="top"
@@ -310,7 +312,7 @@ export default function App() {
             </div>
             <div className="merci-about-copy-wrap">
               <FallingText
-                text="I’m a software development student at RP Tumba College in Rwanda, focused on building useful, thoughtful digital products. I enjoy turning ideas into clean web experiences and exploring desktop software, automation and local AI tools."
+                text={portfolio.profile.bio}
                 highlightWords={["software", "digital", "web", "desktop", "AI"]}
                 trigger="hover"
                 split="words"
@@ -335,19 +337,19 @@ export default function App() {
         </section>
         <section className="merci-projects-panel" aria-label="Selected projects">
           <div className="merci-projects-heading">
-            <p className="merci-projects-kicker">SELECTED WORK <span>— 2024 / 2026</span></p>
+            <p className="merci-projects-kicker">SELECTED WORK <span>— {portfolio.appearance.projectDateLabel}</span></p>
             <h2>Projects<span>.</span></h2>
             <p className="merci-projects-hint">SCROLL TO EXPLORE · TWO PASSES</p>
           </div>
           <div className="merci-projects-carousel">
             {showProjects && <FlexCarousel
-              items={[
-                { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85&auto=format&fit=crop", alt: "Dark streaming interface on a laptop screen", title: "Agasobanuye Free", subtitle: "Streaming platform", href: "https://github.com/nmcosta5/Agsobanuye-New" },
-                { src: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1400&q=85&auto=format&fit=crop", alt: "Audio production studio with mixing equipment", title: "Sonora", subtitle: "Music experience", href: "https://github.com/nmcosta5/Sonora" },
-                { src: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85&auto=format&fit=crop", alt: "Gaming setup with a glowing monitor", title: "Slingshot Game", subtitle: "Gesture-controlled game", href: "https://github.com/nmcosta5/slingshotgame" },
-                { src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1400&q=85&auto=format&fit=crop", alt: "Mobile application interface displayed on a phone", title: "Nexora", subtitle: "Digital toolkit", href: "https://nexora-07sj.onrender.com" },
-                { src: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1400&q=85&auto=format&fit=crop", alt: "Musician performing with a keyboard", title: "VocalPiano", subtitle: "Voice and piano", href: "https://github.com/nmcosta5/Vocal-Piano" }
-              ]}
+              items={portfolio.projects.filter(project => project.featured).map(project => ({
+                src: project.image,
+                alt: project.alt || project.title,
+                title: project.title,
+                subtitle: project.subtitle,
+                href: project.href
+              }))}
               preset="liquid"
               intro="rise"
               cardHeight={0.84}
@@ -367,12 +369,12 @@ export default function App() {
         </section>
         <TechStackSection />
         <section className="merci-next-panel" aria-label="Contact">
-          <p className="merci-next-kicker">WHAT'S NEXT</p>
-          <h2>Let’s build something <span>meaningful.</span></h2>
-          <p>Have an idea, a project, or an opportunity in mind?</p>
-          <a href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight size={16} /></a>
+          <p className="merci-next-kicker">{portfolio.contact.kicker}</p>
+          <h2>{portfolio.contact.title} <span>{portfolio.contact.accentTitle}</span></h2>
+          <p>{portfolio.contact.description}</p>
+          <a href={"mailto:" + portfolio.contact.email + "?subject=" + encodeURIComponent(portfolio.contact.subject)}>{portfolio.contact.buttonLabel} <ArrowUpRight size={16} /></a>
         </section>
-        <span className="merci-location">RWANDA · AVAILABLE FOR REMOTE COLLABORATION</span>
+        <span className="merci-location">{portfolio.profile.availability}</span>
       </main>
     </div>
     </>
