@@ -336,7 +336,7 @@
 .admin-tech-editor-row .admin-input{min-height:35px;padding:8px;font-size:8px}
 .admin-nav-editor{display:grid}
 .admin-nav-editor-row{
-  display:grid;grid-template-columns:30px minmax(110px,.55fr) minmax(180px,1.2fr) minmax(90px,.35fr);
+  display:grid;grid-template-columns:30px minmax(110px,.55fr) minmax(180px,1.2fr) minmax(90px,.35fr) 30px;
   align-items:end;gap:13px;padding:15px 0;border-top:1px solid rgba(180,208,225,.07);
 }
 .admin-order-number{padding-bottom:12px;color:#657b89;font-size:8px}
@@ -436,7 +436,8 @@
   .admin-field-wide{grid-column:auto}
   .admin-upload-grid{grid-template-columns:1fr}
   .admin-nav-editor-row{grid-template-columns:24px 1fr 1fr;gap:9px}
-  .admin-nav-editor-row .admin-toggle-row{grid-column:2/-1;justify-content:flex-start}
+  .admin-nav-editor-row .admin-toggle-row{grid-column:2/4;justify-content:flex-start}
+  .admin-nav-editor-row>.admin-danger-icon{grid-column:3;grid-row:3;justify-self:start}
   .admin-tech-editor-row{grid-template-columns:34px 1fr 1fr 28px;gap:8px}
   .admin-tech-editor-row .admin-field:nth-of-type(4),.admin-tech-editor-row .admin-field:nth-of-type(5){grid-column:span 1}
   .admin-tech-editor-row .admin-field:nth-of-type(4){grid-column:2}
