@@ -164,6 +164,26 @@ export default function AdminDashboard() {
     setDirty(true);
   }
 
+  function addNavigation() {
+    if (content.navigation.length >= 8) {
+      notify("The header is limited to eight navigation links.", "error");
+      return;
+    }
+    setContent(current => ({
+      ...current,
+      navigation: [...current.navigation, { label: "NEW LINK", href: "#", external: false }]
+    }));
+    setDirty(true);
+  }
+
+  function removeNavigation(index) {
+    setContent(current => ({
+      ...current,
+      navigation: current.navigation.filter((_, itemIndex) => itemIndex !== index)
+    }));
+    setDirty(true);
+  }
+
   async function handleLogin(event) {
     event.preventDefault();
     setBusy(true);
@@ -554,7 +574,7 @@ export default function AdminDashboard() {
 
           {section === "navigation" ? (
             <section className="admin-panel admin-form-panel">
-              <div className="admin-panel-heading"><div><h3>Header navigation</h3><p>Change labels, destinations and link behavior.</p></div><Globe2 size={19} /></div>
+              <div className="admin-panel-heading"><div><h3>Header navigation</h3><p>Change labels, destinations and link behavior.</p></div><button className="admin-primary-button" onClick={addNavigation}><Plus size={15} /> Add link</button></div>
               <div className="admin-nav-editor">
                 {content.navigation.map((item, index) => (
                   <div className="admin-nav-editor-row" key={index}>
@@ -562,6 +582,7 @@ export default function AdminDashboard() {
                     <Field label="Label"><TextInput value={item.label} onChange={event => updateNavigation(index, { label: event.target.value.toUpperCase() })} /></Field>
                     <Field label="Destination"><TextInput value={item.href} onChange={event => updateNavigation(index, { href: event.target.value })} /></Field>
                     <Toggle checked={item.external} onChange={value => updateNavigation(index, { external: value })} label="New tab" />
+                    <button className="admin-danger-icon" onClick={() => removeNavigation(index)} title="Remove link"><Trash2 size={15} /></button>
                   </div>
                 ))}
               </div>
