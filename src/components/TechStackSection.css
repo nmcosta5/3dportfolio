@@ -141,6 +141,12 @@
   .merci-tech-card::after{font-size:9px;padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .merci-tech-grid{overflow-x:auto;will-change:auto}
+  .merci-tech-viewport{
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+  }
+  .merci-tech-viewport::-webkit-scrollbar{display:none}
+  .merci-tech-grid{will-change:auto}
   .merci-tech-card,.merci-tech-card img,.merci-tech-card::after{transition:none}
 }
