@@ -215,23 +215,24 @@ export default function TechStackSection() {
             <div className="merci-tech-bounce-stage">
               <BounceCards
                 images={cardImages}
-                containerWidth="100%"
-                containerHeight={330}
-                cardSize={190}
-                spread={68}
+                containerWidth={500}
+                containerHeight={320}
+                cardSize={200}
+                spread={85}
                 rotation={10}
                 arc={0}
-                pushDistance={145}
-                hoverScale={1.07}
-                bounciness={0.62}
-                animationDelay={0.25}
-                animationStagger={0.075}
-                borderWidth={3}
-                borderColor="#d8e8f2"
-                radius={22}
+                pushDistance={160}
+                hoverScale={1.06}
+                bounciness={0.6}
+                animationDelay={0.5}
+                animationStagger={0.06}
+                borderWidth={5}
+                borderColor="#ffffff"
+                radius={25}
                 shadow
                 enableHover
                 onCardClick={selectCategory}
+                style={{ width: "100%", maxWidth: "500px" }}
               />
             </div>
             <div className="merci-tech-card-selector" role="group" aria-label="Choose a technology group">
