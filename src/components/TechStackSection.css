@@ -1,20 +1,24 @@
 .merci-tech-section{
   position:relative;
   isolation:isolate;
-  min-height:68svh;
-  overflow:visible;
-  padding:clamp(78px,10vh,124px) clamp(18px,5vw,76px) clamp(72px,9vh,112px);
+  display:flex;
+  align-items:center;
+  width:100%;
+  height:100svh;
+  min-height:620px;
+  overflow:hidden;
+  padding:clamp(72px,9vh,112px) 0;
   color:#f2f6f9;
   background:
-    radial-gradient(ellipse 62% 60% at 50% 45%,rgba(39,78,102,.2),transparent 72%),
+    radial-gradient(ellipse 62% 60% at 50% 48%,rgba(39,78,102,.2),transparent 72%),
     #03070b;
 }
 .merci-tech-inner{
-  width:min(1120px,100%);
+  width:100%;
   margin:0 auto;
 }
 .merci-tech-heading{
-  margin:0 0 clamp(28px,4vh,42px);
+  margin:0 18px clamp(54px,8vh,88px);
   text-align:center;
 }
 .merci-tech-heading p{
@@ -30,20 +34,28 @@
   letter-spacing:-.065em;
 }
 .merci-tech-heading h2 span{color:#8eb9d2}
-.merci-tech-grid{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:clamp(13px,2vw,22px);
+.merci-tech-viewport{
+  width:100%;
   overflow:visible;
+}
+.merci-tech-grid{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:clamp(13px,1.8vw,22px);
+  width:max-content;
+  padding:0 clamp(24px,7vw,110px) 30px;
+  will-change:transform;
 }
 .merci-tech-card{
   position:relative;
   z-index:0;
   display:flex;
+  flex:0 0 clamp(76px,7.2vw,100px);
   align-items:center;
   justify-content:center;
+  width:clamp(76px,7.2vw,100px);
   aspect-ratio:1;
-  min-width:0;
   border:1px solid rgba(174,204,223,.13);
   border-radius:17px;
   background:linear-gradient(145deg,rgba(20,34,45,.88),rgba(7,14,20,.94));
@@ -68,8 +80,8 @@
 .merci-tech-card::after{
   content:attr(data-name);
   position:absolute;
+  top:-39px;
   left:50%;
-  bottom:-11px;
   z-index:5;
   max-width:calc(100% + 54px);
   padding:7px 10px;
@@ -107,21 +119,28 @@
   transform:translate(-50%,0);
 }
 @media(max-width:900px){
-  .merci-tech-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .merci-tech-card{border-radius:15px}
 }
 @media(max-width:620px){
-  .merci-tech-section{min-height:auto;padding:64px 16px 76px}
-  .merci-tech-heading{margin-bottom:28px}
+  .merci-tech-section{
+    min-height:560px;
+    padding:64px 0;
+  }
+  .merci-tech-heading{margin:0 16px 56px}
   .merci-tech-heading h2{font-size:clamp(1.9rem,9vw,2.7rem)}
-  .merci-tech-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .merci-tech-card{border-radius:13px}
+  .merci-tech-grid{
+    gap:12px;
+    padding:0 20px 28px;
+  }
+  .merci-tech-card{
+    flex-basis:76px;
+    width:76px;
+    border-radius:13px;
+  }
   .merci-tech-card img{width:34px;height:34px}
   .merci-tech-card::after{font-size:9px;padding:6px 8px}
 }
-@media(max-width:360px){
-  .merci-tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 @media(prefers-reduced-motion:reduce){
+  .merci-tech-grid{overflow-x:auto;will-change:auto}
   .merci-tech-card,.merci-tech-card img,.merci-tech-card::after{transition:none}
 }
