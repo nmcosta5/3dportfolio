@@ -158,6 +158,7 @@ function validatePortfolio(config) {
     if (projectIds.has(project.id)) return "Project IDs must be unique.";
     projectIds.add(project.id);
     if (!project.title || typeof project.title !== "string" || project.title.length > 120) return "Every project needs a title under 120 characters.";
+    if (project.featured && !project.image) return "Featured projects need a cover image.";
     if (!safeWebUrl(project.href) || !safeWebUrl(project.image, true)) return "A project contains an unsupported link.";
     if (!Array.isArray(project.files || []) || (project.files || []).length > 20) return "Project files must be a list of up to 20 attachments.";
     for (const file of project.files || []) {
