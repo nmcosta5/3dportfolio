@@ -50,29 +50,28 @@ export default function TechStackSection() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const viewport = viewportRef.current;
-    const track = trackRef.current;
+    const strip = trackRef.current;
+    const pageTrack = section?.closest(".merci-scroll-track");
 
-    if (!section || !viewport || !track) return;
+    if (!section || !viewport || !strip || !pageTrack) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // Keep the strip manually scrollable when reduced motion is preferred.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-    if (getDistance() <= 0) return;
+    const getDistance = () => Math.max(0, strip.scrollWidth - viewport.clientWidth);
+    const getStart = () => {
+      const compact = window.matchMedia("(max-width: 680px)").matches;
+      return pageTrack.offsetTop + window.innerHeight * (compact ? 11.4 : 13.25);
+    };
 
     const context = gsap.context(() => {
-      gsap.to(track, {
+      gsap.to(strip, {
         x: () => -getDistance(),
         ease: "none",
         scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => "+=" + getDistance(),
-          pin: section,
+          trigger: pageTrack,
+          start: getStart,
+          end: () => getStart() + getDistance(),
           scrub: 1,
-          anticipatePin: 1,
           invalidateOnRefresh: true
         }
       });
