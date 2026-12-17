@@ -214,7 +214,7 @@ const FallingText = ({
       }
       draw(accumulator / STEP);
       const settled = pieces.every(piece => piece.released && (piece.body.isSleeping || piece.body.speed < 0.05));
-      if (s.restoreDelay > 0 && settled && !drag) {
+      if (s.restoreDelay > 0 && settled && !drag && !inside) {
         quietSince ??= now;
         if (now - quietSince > s.restoreDelay * 1000) {
           restore();
@@ -346,7 +346,7 @@ const FallingText = ({
         const to = `translate3d(${piece.x0}px, ${piece.y0}px, 0) rotate(0rad)`;
         piece.element.style.transform = to;
         return piece.element.animate([{ transform: from }, { transform: to }], {
-          duration: 760,
+          duration: 520,
           delay: Math.min(index * 14, 360),
           easing,
           fill: 'backwards'
