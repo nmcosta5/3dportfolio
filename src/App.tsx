@@ -14,7 +14,7 @@ import portfolio from "./data/portfolio.json";
 const links = portfolio.navigation;
 
 export default function App() {
-  const route = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const route = window.location.pathname.replace(/\/+$/, "") || "/";
   return route === "/nmcosta" ? <AdminDashboard /> : <PortfolioApp />;
 }
 
@@ -216,7 +216,7 @@ function PortfolioApp() {
         <div className="merci-sky" aria-hidden="true" />
         <header className="merci-nav-wrap">
           <nav className="merci-nav" aria-label="Main navigation">
-            <a className="merci-avatar" href="https://github.com/nmcosta5" aria-label="Home"></a>
+            <a className="merci-avatar" href={portfolio.profile.githubUrl} aria-label="Home"></a>
             <div className="merci-links">
               {links.map(link => (
                 <a key={link.label} href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label}</a>
