@@ -85,6 +85,7 @@ export default function AdminDashboard() {
   const [booting, setBooting] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
   const [setupRequired, setSetupRequired] = useState(false);
+  const [connectionError, setConnectionError] = useState("");
   const [password, setPassword] = useState("");
   const [content, setContent] = useState(null);
   const [section, setSection] = useState("overview");
@@ -126,7 +127,7 @@ export default function AdminDashboard() {
         if (status.authenticated) await loadPortfolio();
       })
       .catch(error => {
-        if (active) notify(error.message, "error");
+        if (active) setConnectionError(error.message || "The admin API is unavailable.");
       })
       .finally(() => { if (active) setBooting(false); });
     return () => { active = false; };
@@ -317,7 +318,13 @@ export default function AdminDashboard() {
           <div className="admin-brand-mark"><ShieldCheck size={23} /></div>
           <p className="admin-eyebrow">PRIVATE WORKSPACE · NM</p>
           <h1>Welcome <span>back.</span></h1>
-          {setupRequired ? (
+          {connectionError ? (
+            <div className="admin-setup-notice">
+              <strong>Admin API unavailable</strong>
+              <p>The dashboard interface loaded, but its secure server endpoint did not respond. For local testing, run the project with Vercel CLI and local environment variables; on the hosted site, check that the latest deployment includes the admin API.</p>
+              <small>{connectionError}</small>
+            </div>
+          ) : setupRequired ? (
             <div className="admin-setup-notice">
               <strong>Admin setup required</strong>
               <p>Add these server-side environment variables to your Vercel project before signing in:</p>
