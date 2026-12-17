@@ -53,7 +53,8 @@
 .merci-tech-category h3{margin:17px 0 8px;color:#f2f7fa;font:600 clamp(1.55rem,2.3vw,2.2rem)/1.04 'Outfit',sans-serif;letter-spacing:-.045em}
 .merci-tech-category>p{max-width:640px;margin:0;color:rgba(218,231,240,.62);font:400 11px/1.8 'DM Mono',monospace}
 .merci-tech-projects{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:18px;padding-top:15px;border-top:1px solid rgba(198,220,234,.1)}
-.merci-tech-projects>span{width:100%;margin-bottom:2px;font-size:8px}
+.merci-tech-projects>span:not(.merci-tech-project-tag){width:100%;margin-bottom:2px;font-size:8px}
+.merci-tech-projects .merci-tech-project-tag{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:7px;background:rgba(161,198,221,.08);color:rgba(228,239,246,.78);font:400 9px 'DM Mono',monospace}
 .merci-tech-projects a{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:7px;background:rgba(161,198,221,.08);color:rgba(228,239,246,.78);font:400 9px 'DM Mono',monospace;transition:background .2s,color .2s}
 .merci-tech-projects a:hover{background:rgba(142,185,210,.2);color:#fff}
 .merci-tech-skills{padding:17px 19px}
