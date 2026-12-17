@@ -12,19 +12,19 @@
   },
   "navigation": [
     {
-      "label": "WORK",
-      "href": "https://github.com/nmcosta5",
-      "external": true
-    },
-    {
-      "label": "SERVICES",
-      "href": "mailto:nmcost5@gmail.com?subject=Development%20inquiry",
+      "label": "HOME",
+      "href": "#home",
       "external": false
     },
     {
       "label": "ABOUT",
-      "href": "https://github.com/nmcosta5",
-      "external": true
+      "href": "#about",
+      "external": false
+    },
+    {
+      "label": "WORK",
+      "href": "#work",
+      "external": false
     },
     {
       "label": "STACK",
@@ -33,7 +33,7 @@
     },
     {
       "label": "CONTACT",
-      "href": "mailto:nmcost5@gmail.com",
+      "href": "#contact",
       "external": false
     }
   ],
