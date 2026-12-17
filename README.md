@@ -70,4 +70,10 @@ The dashboard uses a signed, HTTP-only, SameSite=Strict session cookie with an e
 
 ### Local development
 
-The visual dashboard is available at http://localhost:5173/nmcosta, but the admin API is a Vercel serverless function. Sign-in and GitHub publishing require a Vercel deployment with the three server-side environment variables configured.
+The visual dashboard is available at http://localhost:5173/nmcosta when using Vite, but the admin API is a Vercel serverless function. To test sign-in and GitHub publishing locally, use Vercel CLI with the three server-side variables available in your local Vercel environment:
+
+```bash
+npx vercel dev
+```
+
+Never commit a local environment file containing these secrets.
