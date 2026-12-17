@@ -7,7 +7,7 @@ const technologies = [
   { name: "Python", slug: "python", color: "3776AB" },
   { name: "PHP", slug: "php", color: "777BB4" },
   { name: "HTML5", slug: "html5", color: "E34F26" },
-  { name: "CSS3", slug: "css3", color: "1572B6" },
+  { name: "CSS3", slug: "css", color: "1572B6" },
 
   { name: "React", slug: "react", color: "61DAFB" },
   { name: "Vite", slug: "vite", color: "646CFF" },
@@ -39,7 +39,7 @@ const technologies = [
   { name: "Git", slug: "git", color: "F05032" },
   { name: "GitHub", slug: "github", color: "FFFFFF" },
   { name: "npm", slug: "npm", color: "CB3837" },
-  { name: "VS Code", slug: "visualstudiocode", color: "007ACC" },
+  { name: "VS Code", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
   { name: "Vercel", slug: "vercel", color: "FFFFFF" },
   { name: "Render", slug: "render", color: "46E3B7" }
 ];
@@ -65,7 +65,7 @@ export default function TechStackSection() {
               data-name={technology.name}
             >
               <img
-                src={`https://cdn.simpleicons.org/${technology.slug}/${technology.color}`}
+                src={technology.src || `https://cdn.simpleicons.org/${technology.slug}/${technology.color}`}
                 alt=""
                 loading="lazy"
                 draggable="false"
