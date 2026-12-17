@@ -38,7 +38,7 @@
   font:600 clamp(2rem,4vw,3.35rem)/1 'Outfit',sans-serif;
   letter-spacing:-.065em;
 }
-.merci-tech-heading h2 span{color:#8eb9d2}
+.merci-tech-heading h2 span{color:var(--merci-accent, #8eb9d2)}
 .merci-tech-viewport{
   width:100%;
   overflow:hidden;
