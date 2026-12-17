@@ -120,7 +120,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-about-role .tech-text{height:100%;touch-action:pan-y}
 .merci-about-copy{max-width:650px;margin:0;color:rgba(237,243,247,.82);font:400 clamp(13px,1.35vw,16px)/1.85 'DM Mono',monospace;letter-spacing:-.025em}
 .merci-about-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;color:rgba(178,204,220,.72);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.14em}
-.merci-about-meta i{width:3px;height:3px;border-radius:50%;background:#8eb9d2;opacity:.7}
+.merci-about-meta i{width:3px;height:3px;border-radius:50%;background:var(--merci-accent, #8eb9d2);opacity:.7}
 @media(max-width:680px){
  .merci-scroll-track{height:280svh}
  .merci-frame{min-height:100svh}
@@ -207,7 +207,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
   color:rgba(237,243,247,.86);
   transition:color 160ms ease;
 }
-.merci-about-copy-wrap .falling-text__piece[data-highlight]{color:#8eb9d2}
+.merci-about-copy-wrap .falling-text__piece[data-highlight]{color:var(--merci-accent, #8eb9d2)}
 .merci-about-copy-wrap .falling-text[data-phase='falling']{cursor:grabbing}
 @media(max-width:680px){
   .merci-about-role{font-size:clamp(1.8rem,8vw,2.8rem)}
@@ -327,7 +327,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-projects-kicker{margin:0 0 8px;color:rgba(190,216,231,.66);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.2em}
 .merci-projects-kicker span{color:rgba(190,216,231,.38);margin-left:8px}
 .merci-projects-heading h2{margin:0;color:#f5f8fa;font:800 clamp(2.4rem,5.4vw,4.5rem)/.98 'Outfit',sans-serif;letter-spacing:-.065em}
-.merci-projects-heading h2 span{color:#8eb9d2}
+.merci-projects-heading h2 span{color:var(--merci-accent, #8eb9d2)}
 .merci-projects-hint{margin:10px 0 0;color:rgba(221,234,242,.46);font:400 9px/1.5 'DM Mono',monospace;letter-spacing:.08em}
 .merci-projects-carousel{position:relative;width:100%;height:clamp(340px,58vh,560px);margin:clamp(12px,2vh,24px) auto 0;pointer-events:auto}
 .merci-projects-carousel .flex-carousel{border-radius:22px}
@@ -360,7 +360,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 }
 .merci-next-kicker{position:relative;margin:0 0 18px;color:rgba(190,216,231,.62);font:400 10px/1.5 'DM Mono',monospace;letter-spacing:.22em}
 .merci-next-panel h2{position:relative;max-width:900px;margin:0;color:#f2f6f8;font:700 clamp(2.5rem,7vw,6.4rem)/.98 'Outfit',sans-serif;letter-spacing:-.065em}
-.merci-next-panel h2 span{color:#8eb9d2}
+.merci-next-panel h2 span{color:var(--merci-accent, #8eb9d2)}
 .merci-next-panel>p:not(.merci-next-kicker){position:relative;margin:22px 0;color:rgba(222,234,242,.58);font:400 13px/1.7 'DM Mono',monospace}
 .merci-next-panel>a{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:13px 18px;border:1px solid rgba(225,239,248,.48);border-radius:11px;color:#f3f7fa;font:400 12px 'DM Mono',monospace;transition:background .2s,border-color .2s,transform .2s}
 .merci-next-panel>a:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);border-color:#fff}
@@ -378,7 +378,7 @@ body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 .merci-projects-kicker{font-size:10px;letter-spacing:.24em;margin-bottom:12px}
 .merci-projects-heading h2{font-size:clamp(3.4rem,7.4vw,6.8rem);letter-spacing:-.075em}
 .merci-projects-hint{margin-top:15px;font-size:10px;letter-spacing:.2em}
-.merci-projects-hint span{color:#8eb9d2;padding:0 5px}
+.merci-projects-hint span{color:var(--merci-accent, #8eb9d2);padding:0 5px}
 .merci-projects-carousel{
   flex:1;
   min-height:0;
