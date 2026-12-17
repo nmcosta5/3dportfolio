@@ -207,7 +207,7 @@ export default function AdminDashboard() {
       await adminRequest("content", { method: "PUT", body: JSON.stringify({ content }) });
       setDirty(false);
       setSavedAt(new Date());
-      notify("Changes committed to GitHub. Your hosting provider can now build the update.");
+      notify("Changes committed to GitHub. Vercel can build the update when the project is active.");
     } catch (error) {
       notify(error.message, "error");
     } finally {
@@ -347,7 +347,7 @@ export default function AdminDashboard() {
               </form>
             </>
           )}
-          <div className="admin-login-foot"><span>ENCRYPTED SESSION</span><span>PRIVATE · 8 HOURS</span></div>
+          <div className="admin-login-foot"><span>SIGNED SESSION</span><span>PRIVATE · 8 HOURS</span></div>
         </section>
       </main>
     );
@@ -365,7 +365,6 @@ export default function AdminDashboard() {
   }
 
   const sectionMeta = NAV_ITEMS.find(item => item.id === section) || NAV_ITEMS[0];
-  const SectionIcon = sectionMeta.icon;
 
   return (
     <main className="admin-shell">
