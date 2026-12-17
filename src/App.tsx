@@ -470,7 +470,7 @@ function PortfolioApp() {
                 order="sequence"
                 draggable
                 cursorPush={0.65}
-                restoreDelay={4}
+                restoreDelay={2}
                 accentColor="#8eb9d2"
                 theme="dark"
                 backgroundColor="transparent"
