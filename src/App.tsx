@@ -412,7 +412,7 @@ function PortfolioApp() {
                 particleSize={2.2}
                 density={5}
                 color="#f4f7fa"
-                highlightColor="#70c8ff"
+                highlightColor="#ff3b1f"
                 highlightMode="motion"
                 shape="circle"
                 intro="fade"
@@ -421,14 +421,14 @@ function PortfolioApp() {
                 stagger={0}
                 clickBurst={false}
                 burstStrength={0}
-                pointerRepel={20}
-                repelRadius={104}
+                pointerRepel={34}
+                repelRadius={125}
                 idleDrift={0}
                 trigger="mount"
                 fontSize="clamp(3.5rem, 9vw, 8rem)"
                 fontWeight={800}
                 fontFamily="Outfit, sans-serif"
-                glow={false}
+                glow={true}
                 style={{}}
               />
             </div>
