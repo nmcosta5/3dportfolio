@@ -8,8 +8,8 @@ const categories = [
     id: "frontend", index: "01", name: "Frontend", descriptor: "Interfaces & experience", headline: "Build the experience.",
     summary: "Component-driven interfaces, thoughtful motion and responsive product experiences. This is where I turn product ideas into clear, usable screens.",
     projects: [
-      { label: "Nexora", href: "https://github.com/nmcosta5/Nexora" },
-      { label: "Agasobanuye Free", href: "https://github.com/nmcosta5/Agsobanuye-New" },
+      { label: "Nexora", href: "https://nexora-07sj.onrender.com" },
+      { label: "Agasobanuye Free" },
       { label: "Portfolio", href: "https://github.com/nmcosta5/3dportfolio" }
     ],
     skills: [
@@ -44,8 +44,8 @@ const categories = [
     summary: "The service layer behind real interfaces: API routes, application data, authentication and integrations that connect features end to end.",
     projects: [
       { label: "Nexora", href: "https://github.com/nmcosta5/Nexora" },
-      { label: "Coster GPT", href: "https://github.com/nmcosta5/Coster-GPT" },
-      { label: "Cooperative system", href: "https://github.com/nmcosta5/Cooperative-Management-System" }
+      { label: "Coster GPT" },
+      { label: "Cooperative system" }
     ],
     skills: [
       { name: "Node.js", role: "JavaScript runtime", detail: "Build server-side tools and application services with the JavaScript ecosystem." },
@@ -76,7 +76,7 @@ const categories = [
     id: "desktop", index: "03", name: "Desktop & Systems", descriptor: "Native apps & system work", headline: "Go beyond the browser.",
     summary: "Desktop software that connects modern interfaces with native capabilities, local files and operating-system workflows.",
     projects: [
-      { label: "NexaControl", href: "https://github.com/nmcosta5/Nexa-Control" },
+      { label: "NexaControl" },
       { label: "Merci Player", href: "https://github.com/nmcosta5/Media-Player" }
     ],
     skills: [
@@ -106,9 +106,9 @@ const categories = [
     id: "interactive", index: "04", name: "3D & Interactive", descriptor: "Real-time visuals & physics", headline: "Make interaction tangible.",
     summary: "Real-time 3D scenes, physics-driven gameplay and camera-based interaction across browser experiences and experimental projects.",
     projects: [
-      { label: "Slingshot Game", href: "https://github.com/nmcosta5/slingshotgame" },
-      { label: "Slingshot New", href: "https://github.com/nmcosta5/slingshotnew" },
-      { label: "Hill Climb Game", href: "https://github.com/nmcosta5/2d-hill-climb-game" }
+      { label: "Slingshot Game" },
+      { label: "Slingshot New" },
+      { label: "Hill Climb Game" }
     ],
     skills: [
       { name: "Three.js", role: "3D rendering", detail: "Create interactive 3D scenes, materials, cameras and visual environments." },
@@ -287,9 +287,13 @@ export default function TechStackSection() {
               <div className="merci-tech-projects">
                 <span>PROJECT CONTEXT</span>
                 {category.projects.map(project => (
-                  <a key={project.label} href={project.href} target="_blank" rel="noreferrer">
-                    {project.label}<ArrowUpRight size={12} />
-                  </a>
+                  {project.href ? (
+                    <a key={project.label} href={project.href} target="_blank" rel="noreferrer">
+                      {project.label}<ArrowUpRight size={12} />
+                    </a>
+                  ) : (
+                    <span key={project.label} className="merci-tech-project-tag">{project.label}</span>
+                  )}
                 ))}
               </div>
             </div>
