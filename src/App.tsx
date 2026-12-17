@@ -222,7 +222,7 @@ function PortfolioApp() {
                 <a key={link.label} href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label}</a>
               ))}
             </div>
-            <a className="merci-nav-cta" href="mailto:nmcost5@gmail.com?subject=Let%27s%20work%20together">
+            <a className="merci-nav-cta" href={"mailto:" + portfolio.contact.email + "?subject=" + encodeURIComponent(portfolio.contact.subject)}>
               <CalendarDays size={17} strokeWidth={1.8} /> <span>Book a call</span>
             </a>
           </nav>
