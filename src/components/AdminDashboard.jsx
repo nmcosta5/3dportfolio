@@ -240,7 +240,7 @@ export default function AdminDashboard() {
       href: "",
       description: "",
       tags: [],
-      featured: true,
+      featured: false,
       files: []
     };
     setContent(current => ({ ...current, projects: [...current.projects, project] }));
