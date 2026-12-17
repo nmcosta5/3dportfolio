@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/nmcosta",
+      "destination": "/index.html"
+    }
+  ]
+}
