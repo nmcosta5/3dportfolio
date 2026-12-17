@@ -3,6 +3,10 @@
     {
       "source": "/nmcosta",
       "destination": "/index.html"
+    },
+    {
+      "source": "/nmcosta/",
+      "destination": "/index.html"
     }
   ]
 }
