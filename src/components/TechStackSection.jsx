@@ -24,20 +24,8 @@ const categories = [
       { name: "CSS3", role: "Layout & visual styling", detail: "Used for responsive layouts, component styling, transitions and custom visual systems." }
     ],
     snippetTitle: "A typed JavaScript example", snippetLanguage: "TS",
-    snippet: [
-      "type DeveloperStack = {",
-      "  languages: string[];",
-      "  focus: string;",
-      "};",
-      "",
-      "const myStack: DeveloperStack = {",
-      "  languages: [",
-      "    "JavaScript", "TypeScript", "Rust",",
-      "    "Python", "PHP", "SQL"",
-      "  ],",
-      "  focus: "Building useful software"",
-      "};"
-    ].join("\n")
+    snippet: "type DeveloperStack = {\n  languages: string[];\n  focus: string;\n};\n\nconst myStack: DeveloperStack = {\n  languages: [\n    \"JavaScript\", \"TypeScript\", \"Rust\",\n    \"Python\", \"PHP\", \"SQL\"\n  ],\n  focus: \"Building useful software\"\n};"
+
   },
   {
     id: "frontend", index: "02", name: "Frontend & UI", descriptor: "Web interfaces & motion", headline: "Shape the experience.",
@@ -57,21 +45,8 @@ const categories = [
       { name: "Lucide React", role: "Interface iconography", detail: "Use consistent SVG icons across navigation, controls and product interfaces." }
     ],
     snippetTitle: "A reusable React component", snippetLanguage: "TSX",
-    snippet: [
-      "type ProjectCardProps = {",
-      "  title: string;",
-      "  technologies: string[];",
-      "};",
-      "",
-      "export function ProjectCard({ title, technologies }: ProjectCardProps) {",
-      "  return (",
-      "    <article className="project-card">",
-      "      <h3>{title}</h3>",
-      "      <ul>{technologies.map((item) => <li key={item}>{item}</li>)}</ul>",
-      "    </article>",
-      "  );",
-      "}"
-    ].join("\n")
+    snippet: "type ProjectCardProps = {\n  title: string;\n  technologies: string[];\n};\n\nexport function ProjectCard({ title, technologies }: ProjectCardProps) {\n  return (\n    <article className=\"project-card\">\n      <h3>{title}</h3>\n      <ul>{technologies.map((item) => <li key={item}>{item}</li>)}</ul>\n    </article>\n  );\n}"
+
   },
   {
     id: "backend", index: "03", name: "Backend & Data", descriptor: "APIs, databases & services", headline: "Connect the whole product.",
@@ -93,21 +68,8 @@ const categories = [
       { name: "JWT", role: "Authentication", detail: "Implement token-based authentication and protected API routes." }
     ],
     snippetTitle: "An Express API route", snippetLanguage: "JS",
-    snippet: [
-      "import express from "express";",
-      "",
-      "const app = express();",
-      "app.use(express.json());",
-      "",
-      "app.get("/api/health", (_req, res) => {",
-      "  res.json({",
-      "    ok: true,",
-      "    service: "portfolio-api"",
-      "  });",
-      "});",
-      "",
-      "app.listen(3000);"
-    ].join("\n")
+    snippet: "import express from \"express\";\n\nconst app = express();\napp.use(express.json());\n\napp.get(\"/api/health\", (_req, res) => {\n  res.json({\n    ok: true,\n    service: \"portfolio-api\"\n  });\n});\n\napp.listen(3000);"
+
   },
   {
     id: "desktop", index: "04", name: "Desktop & Systems", descriptor: "Native apps & OS integration", headline: "Build beyond the browser.",
@@ -186,23 +148,23 @@ const toolbelt = ["Git", "GitHub", "npm", "pnpm", "VS Code", "Vercel", "Render"]
 const cardImages = [
   {
     src: "https://images.unsplash.com/photo-1724152312974-d4d48b8b36fd?w=480&h=480&fit=crop",
-    alt: "Frontend development workspace — React, TypeScript and web UI"
+    alt: "Programming languages and software development"
   },
   {
     src: "https://images.unsplash.com/photo-1762846818262-33c197852fa8?w=480&h=480&fit=crop",
-    alt: "Backend and data systems technology"
+    alt: "Frontend interface and UI development"
   },
   {
     src: "https://images.unsplash.com/photo-1721407964262-f9864b562453?w=480&h=480&fit=crop",
-    alt: "Desktop and systems development"
+    alt: "Backend APIs and database development"
   },
   {
     src: "https://images.unsplash.com/photo-1776394254711-4a0d7345269a?w=480&h=480&fit=crop",
-    alt: "Interactive 3D and game development"
+    alt: "Desktop software and systems programming"
   },
   {
     src: "https://images.unsplash.com/photo-1763440519433-5467759054fc?w=480&h=480&fit=crop",
-    alt: "AI and automation technology"
+    alt: "3D graphics, AI and computer vision"
   }
 ];
 
