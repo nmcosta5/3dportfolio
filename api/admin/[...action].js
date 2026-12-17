@@ -80,7 +80,7 @@ function clearSessionCookie(res, secure) {
 
 function sameOrigin(req) {
   const origin = req.headers.origin;
-  if (!origin) return true;
+  if (!origin) return false;
   try {
     return new URL(origin).host === req.headers.host;
   } catch {
@@ -148,11 +148,17 @@ function validatePortfolio(config) {
   if (config.projects.length > 50 || config.technologies.length > 80 || config.navigation.length > 8) {
     return "The portfolio contains too many items.";
   }
+  if (typeof config.contact.email !== "string" ||
+      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(config.contact.email)) return "Enter a valid contact email.";
+  if (config.profile.githubUrl && !/^https:\\/\\//i.test(config.profile.githubUrl)) return "The profile link must use HTTPS.";
+  const projectIds = new Set();
   for (const project of config.projects) {
     if (!/^[a-z0-9-]{2,64}$/.test(project.id || "")) return "Each project needs a valid lowercase ID.";
-    if (!project.title || typeof project.title !== "string") return "Every project needs a title.";
+    if (projectIds.has(project.id)) return "Project IDs must be unique.";
+    projectIds.add(project.id);
+    if (!project.title || typeof project.title !== "string" || project.title.length > 120) return "Every project needs a title under 120 characters.";
     if (!safeWebUrl(project.href) || !safeWebUrl(project.image, true)) return "A project contains an unsupported link.";
-    if (!Array.isArray(project.files || [])) return "Project files must be a list.";
+    if (!Array.isArray(project.files || []) || (project.files || []).length > 20) return "Project files must be a list of up to 20 attachments.";
     for (const file of project.files || []) {
       if (!safeWebUrl(file.url, true)) return "A project file contains an unsupported link.";
     }
@@ -163,6 +169,8 @@ function validatePortfolio(config) {
   for (const item of config.technologies) {
     if (!item.name || (!item.slug && !item.src)) return "Each technology needs a name and an icon source.";
     if (item.src && !safeWebUrl(item.src)) return "A technology icon contains an unsupported link.";
+    if (item.slug && !/^[a-z0-9-]+$/.test(item.slug)) return "Technology icon slugs may only contain lowercase letters, numbers and hyphens.";
+    if (item.color && !/^[0-9a-f]{6}$/i.test(item.color)) return "Technology colors must be six-digit hex values without the #.";
   }
   if (config.profile.heroImage && !safeWebUrl(config.profile.heroImage, true)) return "The profile image link is not supported.";
   if (config.profile.heroBackImage && !safeWebUrl(config.profile.heroBackImage, true)) return "The profile back image link is not supported.";
@@ -222,7 +230,7 @@ export default async function handler(req, res) {
 
   if (req.method === "GET" && action === "session") {
     if (!secret) return send(res, 200, { authenticated: false, setupRequired: true });
-    return send(res, 200, { authenticated: verifySession(req, secret), setupRequired: !password || !token });
+    return send(res, 200, { authenticated: verifySession(req, secret), setupRequired: !password || !token || secret.length < 32 });
   }
 
   if (req.method === "POST" && action === "login") {
